@@ -60,6 +60,12 @@ export function retrieveRelevantChunks(query: string, topK = 4): RAGDocumentChun
 
     // 3. Domain Concept Boosting
     if (
+      (qLower.includes('metrichawk') || qLower.includes('product intelligence') || qLower.includes('srm') || qLower.includes('cuped') || qLower.includes('cupac') || qLower.includes('msprt') || qLower.includes('attribution') || qLower.includes('claim verifier') || qLower.includes('ltv') || qLower.includes('telemetry')) &&
+      chunk.id === 'project-metrichawk'
+    ) {
+      score += 50;
+    }
+    if (
       (qLower.includes('procurax') || qLower.includes('supply chain') || qLower.includes('bom')) &&
       chunk.id === 'project-procurax'
     ) {
@@ -160,6 +166,17 @@ export function synthesizeLocalGroundedRAGAnswer(
   const primary = retrievedChunks[0];
   const qLower = query.toLowerCase();
 
+  // 0. MetricHawk
+  if (qLower.includes('metrichawk') || qLower.includes('product intelligence') || qLower.includes('srm') || qLower.includes('cuped') || qLower.includes('msprt') || primary.id === 'project-metrichawk') {
+    return {
+      text: `In **MetricHawk**, I built and deployed an end-to-end product analytics and experiment-governance platform using **Next.js 15** (38 routes), **FastAPI**, and **PostgreSQL** so teams can validate data quality before KPIs, A/B test results, and AI summaries reach decision-makers.\n\nI designed a **5-stage dependency pipeline** (Data Quality → ML Cohorts → Causal Experimentation → Attribution → AI Synthesis) that automatically suppresses unsafe variance reduction and blocks unreliable winner claims when upstream schema drift (PSI / Jensen-Shannon divergence) or instrumentation faults occur. For causal integrity, I engineered stratified SRM detection (Bonferroni-Holm chi-square), SMD covariate balance, ITT vs. CACE analysis, CUPED/CUPAC variance reduction, and always-valid mSPRT sequential testing, alongside Fader-Hardie sBG LTV forecasting, L2 logistic activation drivers, and telemetry-weighted Markov-Shapley attribution.\n\nTo eliminate numeric hallucinations, I built a fail-closed AI claim verifier that reconciles every number against stored runs, secured with PostgreSQL Row-Level Security, HMAC-hashed ingestion keys, PII quarantine, SSRF-safe web scanning, and **71 automated backend and SDK tests**!`,
+      sourceLink: { label: 'Explore MetricHawk Live App', url: 'https://metrichawk.vercel.app/' },
+      suggestedFollowUps: [],
+      retrievedChunks,
+      providerUsed: 'local-rag'
+    };
+  }
+
   // 1. ProcuraX
   if (qLower.includes('procurax') || primary.id === 'project-procurax') {
     return {
@@ -229,7 +246,7 @@ export function synthesizeLocalGroundedRAGAnswer(
   // 7. Why hire Parth / Background / Value Proposition
   if (qLower.includes('why hire') || qLower.includes('hire') || qLower.includes('who are you') || qLower.includes('about') || primary.id === 'parth-bio-overview' || primary.id === 'why-hire-parth') {
     return {
-      text: `I bring a rare blend that connects deep engineering execution with quantitative business acumen: a Computer Engineering degree paired with a PGDM in Business Analytics from **JAGSoM, Bengaluru**.\n\nAcross **29 verified software deployments**, I have engineered autonomous multi-agent AI systems, edge-computed computer vision invigilation platforms, and quantitative investment valuation models. I write production-ready code in TypeScript, React 19, Next.js, Python, and FastAPI, while knowing how to model unit economics, analyze user retention, and ensure software delivers measurable business outcomes.\n\nWith 49 professional certifications and a published quantitative research paper, I can step in on day one and build reliable, scalable AI products for your team. I am actively interviewing for full-time engineering and product roles worldwide!`,
+      text: `I bring a rare blend that connects deep engineering execution with quantitative business acumen: a Computer Engineering degree paired with a PGDM in Business Analytics from **JAGSoM, Bengaluru**.\n\nAcross **30 verified software deployments**, I have engineered autonomous multi-agent AI systems, edge-computed computer vision invigilation platforms, and quantitative investment valuation models. I write production-ready code in TypeScript, React 19, Next.js, Python, and FastAPI, while knowing how to model unit economics, analyze user retention, and ensure software delivers measurable business outcomes.\n\nWith 49 professional certifications and a published quantitative research paper, I can step in on day one and build reliable, scalable AI products for your team. I am actively interviewing for full-time engineering and product roles worldwide!`,
       sourceLink: { label: 'Connect on LinkedIn', url: 'https://www.linkedin.com/in/parth--ahuja/' },
       suggestedFollowUps: [],
       retrievedChunks,

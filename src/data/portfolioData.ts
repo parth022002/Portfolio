@@ -100,10 +100,10 @@ export const PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/parth--ahuja/",
     linktree: "https://linktr.ee/parthahuja",
     stats: [
-      { label: "Projects Completed", value: "29" },
+      { label: "Projects Completed", value: "30" },
       { label: "Verified Certifications", value: "49+" },
       { label: "Ranked Core Skills", value: "100" },
-      { label: "Code Repositories", value: "25+" },
+      { label: "Code Repositories", value: "28+" },
     ]
   },
 

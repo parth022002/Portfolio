@@ -13,13 +13,19 @@ export const TechMarquee: React.FC = () => {
     { 
       type: 'MILESTONE', 
       badge: 'VERIFIED REPO', 
-      label: '29 Verified Systems • 20 Live Production Demos • 27 GitHub Repos' 
+      label: '30 Verified Systems • 22 Live Production Demos • 28 GitHub Repos' 
     },
     // 2. Primary Target Role
     { 
       type: 'ROLE', 
       badge: 'CAREER PROFILE', 
       label: 'Full-Stack AI Engineer' 
+    },
+    // 2b. Flagship Project 0 (MetricHawk)
+    { 
+      type: 'PROJECT', 
+      badge: 'PRODUCT INTELLIGENCE', 
+      label: 'MetricHawk • Experiment Governance, SRM++ Preflight & Fail-Closed AI Claims' 
     },
     // 3. Flagship Project 1 (ProcuraX)
     { 

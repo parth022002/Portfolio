@@ -6,6 +6,9 @@
 
 // Curated high-impact spoken executive summaries for Parth's flagship achievements
 const PRESET_HUMAN_DIALOGUES: Record<string, string> = {
+  metrichawk:
+    "In MetricHawk, I engineered an end-to-end product analytics and experiment governance platform across thirty-eight Next.js routes, FastAPI, and PostgreSQL. I built a five-stage fail-closed dependency pipeline featuring stratified SRM checks, CUPED variance reduction, always-valid sequential testing, sBG lifetime value forecasting, Markov-Shapley attribution, and a numeric claim verifier backed by seventy-one automated tests.",
+
   procurax:
     "In ProcuraX, I engineered an autonomous multi-agent AI procurement platform to solve complex multi-tier supply chain disruptions before factory lines halt. I architected LangGraph state graphs and FastAPI to predict Bill-of-Materials exposure and evaluate supplier switching costs in under one point four seconds with ninety-nine point four percent accuracy.",
 
@@ -34,7 +37,7 @@ const PRESET_HUMAN_DIALOGUES: Record<string, string> = {
     "During my Business Analytics internship at OASIS Infobyte, I engineered interactive Tableau KPI executive dashboards and automated SQL extraction pipelines, transforming multi-million row datasets to optimize stock turnover and identify key revenue drivers.",
 
   hire:
-    "As a Full-Stack AI Engineer with an analytics degree from JAGSoM, I combine deep technical expertise in computer vision, agentic workflows, and cloud architecture with sharp business strategy. Having built twenty-nine verified software systems and earned forty-nine professional certifications, I can immediately step in to build and scale production AI applications for your team.",
+    "As a Full-Stack AI Engineer with an analytics degree from JAGSoM, I combine deep technical expertise in computer vision, agentic workflows, and cloud architecture with sharp business strategy. Having built thirty verified software systems and earned forty-nine professional certifications, I can immediately step in to build and scale production AI applications for your team.",
 
   skills:
     "My technical foundation spans Full-Stack Engineering, Generative AI, and Business Analytics. I build production systems using TypeScript, React nineteen, Next.js, and Python, paired with FastAPI, PyTorch, LangChain, FAISS, and WebRTC on the AI side, alongside SQL, Tableau, and financial modeling for business impact."
@@ -47,6 +50,7 @@ export function synthesizeHumanSpokenResponse(query: string, rawAnswer: string):
   const combined = `${query} ${rawAnswer}`.toLowerCase();
 
   // 1. Check for flagship matches across both query and answer content
+  if (combined.includes('metrichawk') || combined.includes('cuped') || combined.includes('msprt') || combined.includes('product intelligence')) return PRESET_HUMAN_DIALOGUES.metrichawk;
   if (combined.includes('procurax')) return PRESET_HUMAN_DIALOGUES.procurax;
   if (combined.includes('marketscope') || combined.includes('dupont') || combined.includes('valuation')) return PRESET_HUMAN_DIALOGUES.marketscope;
   if (combined.includes('proctorshield') || combined.includes('proctor')) return PRESET_HUMAN_DIALOGUES.proctorshield;
@@ -111,7 +115,7 @@ export function synthesizeHumanSpokenResponse(query: string, rawAnswer: string):
     .filter((s) => s.length > 20 && !s.startsWith('http') && !s.includes('|'));
 
   if (rawSentences.length === 0) {
-    return "I have engineered twenty-nine verified systems across Generative AI, Full-Stack applications, and Business Analytics. Feel free to explore my projects or ask me about any specific technical design.";
+    return "I have engineered thirty verified systems across Generative AI, Product Intelligence, Full-Stack applications, and Business Analytics. Feel free to explore my projects or ask me about any specific technical design.";
   }
 
   // Take the top 2-3 most substantial sentences

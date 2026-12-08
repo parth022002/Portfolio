@@ -2,8 +2,86 @@ import type { Project } from './portfolioData';
 
 export const COMPLETED_PROJECTS: Project[] = [
   {
-    "id": "procurax",
+    "id": "metrichawk",
     "number": "01",
+    "title": "MetricHawk",
+    "tagline": "Product Intelligence, Experiment Governance & Telemetry Assurance Platform",
+    "category": "Business Analytics & Strategy",
+    "status": "Live Demo",
+    "importanceLevel": "Level 1",
+    "projectType": "PERSONAL",
+    "img": "/Feature Project/MetricHawk - Product Intelligence Platform/01_landing_hero.jpg",
+    "images": [
+      "/Feature Project/MetricHawk - Product Intelligence Platform/01_landing_hero.jpg",
+      "/Feature Project/MetricHawk - Product Intelligence Platform/02_workspace_overview.jpg",
+      "/Feature Project/MetricHawk - Product Intelligence Platform/03_all_in_one_autopilot.jpg",
+      "/Feature Project/MetricHawk - Product Intelligence Platform/04_web_audit_sdk.jpg",
+      "/Feature Project/MetricHawk - Product Intelligence Platform/05_health_ml_cohorts.jpg",
+      "/Feature Project/MetricHawk - Product Intelligence Platform/06_experiments_roi_attribution.jpg",
+      "/Feature Project/MetricHawk - Product Intelligence Platform/07_event_quality_centre.jpg",
+      "/Feature Project/MetricHawk - Product Intelligence Platform/08_experiment_preflight_gate.jpg"
+    ],
+    "imageCaptions": [
+      "MetricHawk — Landing View & HawkTrace Schema & PII Guard",
+      "MetricHawk — Workspace Control Center & Telemetry Volume Overview",
+      "MetricHawk — All-in-One Studio Auto-Pilot & Verified Executive Summary",
+      "MetricHawk — HawkAudit-Web Public Site Tracker & Contract Scanner",
+      "MetricHawk — HawkPredict-sBG Cohort Survival Forecast & Activation Funnel",
+      "MetricHawk — Experiment Integrity Check (SRM++, CACE, CUPED, mSPRT & Markov-Shapley Attribution)",
+      "MetricHawk — Event Quality Centre (HawkTrace + HawkDrift-PSI Diagnostics)",
+      "MetricHawk — Experiment Preflight Gate (Fail-Closed SRM++ Verification)"
+    ],
+    "liveUrl": "https://metrichawk.vercel.app/",
+    "githubUrl": "https://github.com/parth022002/metrichawk",
+    "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
+    "businessImpact": "Prevents flawed product decisions and false A/B winners by automatically suppressing unsafe variance reduction and blocking unreliable executive KPI summaries whenever upstream telemetry drift or instrumentation faults occur.",
+    "technicalSummary": "End-to-end product analytics and experiment-governance platform (Next.js 15 frontend with 38 routes, FastAPI backend, PostgreSQL) orchestrating a 5-stage dependency pipeline (Data Quality → ML Cohorts → Causal Experimentation → Attribution → AI Synthesis) with a read-only AI claim verifier.",
+    "problemStatement": "Product teams routinely ship bad rollouts because standard analytics suites render confident KPIs and A/B test winners over broken event schemas, sample ratio mismatch (SRM), peeking bias, and unverified AI summaries.",
+    "highlights": [
+      "5-stage dependency pipeline (Data Quality → ML Cohorts → Causal Experimentation → Attribution → AI Synthesis) that blocks downstream winner claims on upstream telemetry faults.",
+      "Stratified SRM detection (Bonferroni-Holm chi-square), SMD covariate balance, ITT vs. CACE, CUPED/CUPAC variance reduction, mSPRT sequential testing, PSI/JS drift & Fader-Hardie sBG LTV forecasting.",
+      "Read-only AI claim verifier failing closed against stored runs, secured with PostgreSQL RLS, HMAC-hashed keys, PII quarantine, SSRF-safe scanning, and 64 backend + 7 SDK tests."
+    ],
+    "solutionArchitecture": "Next.js 15 App Router (38 routes) -> FastAPI ASGI backend -> 5-Stage Governance Pipeline (HawkTrace Schema & PSI/JSD Drift, HawkPredict sBG LTV & L2 Logistic Drivers, HawkGuard-SRM++ & CUPED/CUPAC/mSPRT, Markov-Shapley Attribution, Read-Only AI Claim Verifier) -> PostgreSQL with Row-Level Security.",
+    "techStack": [
+      "Next.js 15",
+      "FastAPI",
+      "PostgreSQL (RLS)",
+      "Python",
+      "TypeScript",
+      "Causal Inference",
+      "ML & sBG LTV",
+      "TailwindCSS"
+    ],
+    "keyMetrics": [
+      {
+        "label": "Frontend Routes",
+        "value": "38 Routes"
+      },
+      {
+        "label": "Test Coverage",
+        "value": "64 Backend + 7 SDK"
+      },
+      {
+        "label": "AI Brief Grounding",
+        "value": "100% Fail-Closed"
+      }
+    ],
+    "relatedSkills": [
+      "Product Analytics",
+      "Experimentation & A/B Testing",
+      "Causal Inference",
+      "Next.js",
+      "FastAPI",
+      "PostgreSQL",
+      "Python",
+      "Data Quality",
+      "Business Analytics"
+    ]
+  },
+  {
+    "id": "procurax",
+    "number": "02",
     "title": "ProcuraX",
     "tagline": "Agentic AI for Supply Chain & Procurement Decision Intelligence",
     "category": "AI & GenAI",
@@ -73,7 +151,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "marketscope",
-    "number": "02",
+    "number": "03",
     "title": "MarketScope.io",
     "tagline": "AI-Powered Multi-Asset Investment Research & Decision Support",
     "category": "AI & GenAI",
@@ -149,7 +227,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "canteen-optimization",
-    "number": "03",
+    "number": "04",
     "title": "College Canteen Inventory, Sales & Wastage Optimization System",
     "tagline": "Operations Management & Demand Forecasting Capstone",
     "category": "Business Analytics & Strategy",
@@ -213,7 +291,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "metro-crowd-management",
-    "number": "04",
+    "number": "05",
     "title": "Queue & Crowd Management System in Bengaluru Metro Yellow Line",
     "tagline": "Operations Management & Passenger Throughput Study at Electronic City",
     "category": "Business Analytics & Strategy",
@@ -277,7 +355,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "proctorshield",
-    "number": "05",
+    "number": "06",
     "title": "ProctorShield",
     "tagline": "AI-Powered Real-Time Remote Examination Integrity System",
     "category": "AI & GenAI",
@@ -340,7 +418,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "madirae",
-    "number": "06",
+    "number": "07",
     "title": "Madirae & Co",
     "tagline": "Premium Indian Spirits & Wine Digital Brand Intelligence",
     "category": "Full Stack",
@@ -407,7 +485,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "foodcue",
-    "number": "07",
+    "number": "08",
     "title": "FoodCue",
     "tagline": "Packaged Food Label Intelligence, OCR SmartScan & Expiry Reminder",
     "category": "AI & GenAI",
@@ -471,7 +549,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "unnati",
-    "number": "08",
+    "number": "09",
     "title": "UNNATI",
     "tagline": "AI Career Capability, Resume Matching & Interview Preparation Platform",
     "category": "AI & GenAI",
@@ -550,7 +628,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "rewindverse",
-    "number": "09",
+    "number": "10",
     "title": "RewindVerse",
     "tagline": "Interactive Machine Learning Training Replay & Experiment Intelligence Platform",
     "category": "AI & GenAI",
@@ -618,7 +696,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "maskedmind",
-    "number": "10",
+    "number": "11",
     "title": "MaskedMind",
     "tagline": "SaaS Platform for Anonymous Campus Communities & Support Networks",
     "category": "Full Stack",
@@ -683,7 +761,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "data-visualization",
-    "number": "11",
+    "number": "12",
     "title": "Data Visualization",
     "tagline": "Executive BI Dashboards, ETL Pipelines & Operational Telemetry",
     "category": "Business Analytics & Strategy",
@@ -764,7 +842,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "omnirex",
-    "number": "12",
+    "number": "13",
     "title": "OmniRex",
     "tagline": "Universal Multi-PDF Analytical AI & RAG Intelligence Engine",
     "category": "AI & GenAI",
@@ -826,7 +904,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "nova",
-    "number": "13",
+    "number": "14",
     "title": "Nova",
     "tagline": "Voice Assistant & OS Automation Daemon",
     "category": "AI & GenAI",
@@ -889,7 +967,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "api-healthlab",
-    "number": "14",
+    "number": "15",
     "title": "API HealthLab",
     "tagline": "Real-Time Microservice Uptime, Latency & SSL Certificate Monitor",
     "category": "Full Stack",
@@ -958,7 +1036,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "zentrix-ai",
-    "number": "15",
+    "number": "16",
     "title": "Zentrix AI",
     "tagline": "Developer Knowledge Forum & Technical Debate Ecosystem",
     "category": "Full Stack",
@@ -1025,7 +1103,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "talentforge",
-    "number": "16",
+    "number": "17",
     "title": "TalentForge",
     "tagline": "AI Resume & Technical Interview Intelligence Engine",
     "category": "AI & GenAI",
@@ -1091,7 +1169,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "velixo",
-    "number": "17",
+    "number": "18",
     "title": "Velixo",
     "tagline": "Collaborative Agile Task Manager & Work OS",
     "category": "Full Stack",
@@ -1158,7 +1236,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "neurosync",
-    "number": "18",
+    "number": "19",
     "title": "NeuroSync AI",
     "tagline": "Multimodal Intelligence Dashboard & Human Sensory Fusion Architecture",
     "category": "AI & GenAI",
@@ -1222,7 +1300,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "vchat",
-    "number": "19",
+    "number": "20",
     "title": "VChat",
     "tagline": "Encrypted Peer-to-Peer Real-Time WebRTC Video Conferencing Engine",
     "category": "Data & Real-time",
@@ -1284,7 +1362,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "raagawave",
-    "number": "20",
+    "number": "21",
     "title": "RaagaWave",
     "tagline": "High-Fidelity Audio Streaming Engine & Virtual Soundboard",
     "category": "AI & GenAI",
@@ -1347,7 +1425,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "nexspace",
-    "number": "21",
+    "number": "22",
     "title": "NexSpace",
     "tagline": "High-Performance Next.js Social Media Platform",
     "category": "Full Stack",
@@ -1407,7 +1485,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "discord-clone",
-    "number": "22",
+    "number": "23",
     "title": "Discord Clone",
     "tagline": "Full-Stack Real-Time Voice, Video & Text Communication Hub",
     "category": "Full Stack",
@@ -1471,7 +1549,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "flexconvert",
-    "number": "23",
+    "number": "24",
     "title": "FlexConvert",
     "tagline": "Client-Side Automated 3D File, Audio & Media Transformation Platform",
     "category": "Full Stack",
@@ -1535,7 +1613,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "linkway",
-    "number": "24",
+    "number": "25",
     "title": "LinkWay",
     "tagline": "Enterprise Bio-Link & Analytics Redirection Platform",
     "category": "Full Stack",
@@ -1598,7 +1676,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "shoesavvy",
-    "number": "25",
+    "number": "26",
     "title": "ShoeSavvy",
     "tagline": "Scalable Full-Stack Footwear E-Commerce Engine & Dynamic Catalog",
     "category": "E-commerce",
@@ -1658,7 +1736,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "energizewell",
-    "number": "26",
+    "number": "27",
     "title": "EnergizeWell",
     "tagline": "Health, Fitness & Lifestyle Editorial Portal",
     "category": "Full Stack",
@@ -1719,7 +1797,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "techpulse",
-    "number": "27",
+    "number": "28",
     "title": "TechPulse",
     "tagline": "Technology News, Hardware Benchmarks & Editorial Platform",
     "category": "Full Stack",
@@ -1778,7 +1856,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "urbanhaven",
-    "number": "28",
+    "number": "29",
     "title": "UrbanHaven",
     "tagline": "Modern Interior Décor & Furniture E-Commerce Storefront",
     "category": "E-commerce",
@@ -1837,7 +1915,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "easyshop",
-    "number": "29",
+    "number": "30",
     "title": "EazyShop",
     "tagline": "Multi-Category Retail E-Commerce Portal & Vendor Inventory Hub",
     "category": "E-commerce",

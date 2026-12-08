@@ -32,7 +32,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
       sender: 'ai',
       text: preloadedProject
         ? `Hello! I am Parth's Agentic RAG Copilot. What would you like to know about **${preloadedProject.title}**? I have indexed its full architecture, multi-tier BOM calculations, business impact, and code repository.`
-        : "Hello! I am Parth Ahuja's Agentic RAG Copilot. I am strictly grounded in Parth's 29 verified engineering systems, his empirical FinTech research paper on AI advisory adoption, JAGSoM Business Analytics education, and 49+ certifications.\n\nAsk me anything about his technical architectures, algorithms, research findings, or hiring availability!"
+        : "Hello! I am Parth Ahuja's Agentic RAG Copilot. I am strictly grounded in Parth's 30 verified engineering systems, his empirical FinTech research paper on AI advisory adoption, JAGSoM Business Analytics education, and 49+ certifications.\n\nAsk me anything about his technical architectures, algorithms, research findings, or hiring availability!"
     }
   ]);
   const [input, setInput] = useState('');
@@ -106,7 +106,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
   }, [activeSpeakingIdx]);
 
   const handlePlayExecutivePitch = useCallback(() => {
-    const pitchText = "Hi! I am Parth Ahuja, a Full-Stack AI Engineer with an academic foundation in Business Analytics from JAGSoM. I specialize in building production-grade Agentic AI systems, enterprise RAG pipelines, and low-latency computer vision platforms like ProcuraX and ProctorShield. Across 29 verified software deployments and 49 industry certifications, I focus on scalable software architecture and measurable business impact. Feel free to ask me anything about my codebases, research, or hiring availability!";
+    const pitchText = "Hi! I am Parth Ahuja, a Full-Stack AI Engineer with an academic foundation in Business Analytics from JAGSoM. I specialize in building production-grade Agentic AI systems, product intelligence and experiment-governance platforms, and low-latency computer vision platforms like MetricHawk, ProcuraX, and ProctorShield. Across 30 verified software deployments and 49 industry certifications, I focus on scalable software architecture and measurable business impact. Feel free to ask me anything about my codebases, research, or hiring availability!";
     handleSpeakMessage(pitchText, -1);
   }, [handleSpeakMessage]);
 
@@ -221,6 +221,9 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
     const score = Math.min(99, Math.max(76, 68 + matched.length * 3));
 
     const recs: string[] = [];
+    if (lower.includes('experiment') || lower.includes('a/b') || lower.includes('product') || lower.includes('attribution') || lower.includes('fastapi') || lower.includes('postgresql') || lower.includes('kpi') || lower.includes('analytics')) {
+      recs.push('MetricHawk (Product Intelligence & Experiment Governance)');
+    }
     if (lower.includes('tableau') || lower.includes('analytics') || lower.includes('sql') || lower.includes('business analyst') || lower.includes('data analyst')) {
       recs.push('OASIS Infobyte Internship (Tableau KPI Dashboards & SQL)');
     }
@@ -305,7 +308,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                 </h3>
                 <span className="text-[11px] text-zinc-400 font-mono flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-                  <span>29 Verified Systems • Interactive RAG 2.5</span>
+                  <span>30 Verified Systems • Interactive RAG 2.5</span>
                 </span>
               </div>
             </div>
@@ -438,6 +441,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
               {/* Quick Modern Capability Chips (Horizontal Scrollable Glass Pills) */}
               <div className="px-4 py-1.5 flex items-center gap-2 overflow-x-auto no-scrollbar mask-fade-edges">
                 {[
+                  { label: '🦅 MetricHawk Governance', prompt: 'Tell me about MetricHawk and its 5-stage experiment governance pipeline' },
                   { label: '⚡ ProcuraX Multi-Agent', prompt: 'Tell me about ProcuraX and its supply chain architecture' },
                   { label: '📊 AI Advisory Research', prompt: 'Explain your empirical research paper on AI advisory adoption' },
                   { label: '🛡️ ProctorShield Vision', prompt: 'Tell me about ProctorShield and real-time computer vision' },

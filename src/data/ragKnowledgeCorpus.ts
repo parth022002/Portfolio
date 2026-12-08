@@ -21,7 +21,7 @@ export const RAG_KNOWLEDGE_CORPUS: RAGDocumentChunk[] = [
     content: `Parth Ahuja is a Full-Stack AI Engineer and Business Analytics Strategist based in Bengaluru, India.
 He bridges high-performance systems engineering (Python, FastAPI, LangGraph, React 19, Next.js, PyTorch, OpenCV) with quantitative data-driven product strategy.
 He holds a dual background: a Post Graduate Diploma in Management (PGDM) in Business Analytics from Jagdish Sheth School of Management (JAGSoM, Bengaluru) and a Bachelor of Engineering (B.E.) in Computer Engineering.
-Parth has architected and verified 29 production-grade engineering and analytics systems spanning Agentic AI decision intelligence, real-time computer vision exam invigilation, quantitative investment valuation models, and high-throughput web platforms.
+Parth has architected and verified 30 production-grade engineering and analytics systems spanning Product Intelligence & Experiment Governance, Agentic AI decision intelligence, real-time computer vision exam invigilation, quantitative investment valuation models, and high-throughput web platforms.
 He is open to full-time engineering and product roles worldwide (Onsite, Hybrid, and Remote in Bengaluru, India, or global relocation).
 Email: parth022002@gmail.com | LinkedIn: https://www.linkedin.com/in/parth--ahuja/ | GitHub: https://github.com/parth022002 | Linktree: https://linktr.ee/parthahuja`,
     sourceUrl: 'https://www.linkedin.com/in/parth--ahuja/',
@@ -50,7 +50,26 @@ Strategic Implication: FinTech robo-advisors must pivot from feature-centric mar
     sourceLabel: 'Download Full Research Paper (PDF)'
   },
 
-  // 3. FLAGSHIP 1: PROCURAX
+  // 3. FLAGSHIP 1: METRICHAWK
+  {
+    id: 'project-metrichawk',
+    category: 'project',
+    title: 'MetricHawk — Product Intelligence & Experiment-Governance Platform',
+    keywords: ['metrichawk', 'product intelligence', 'product analytics', 'experiment', 'a/b testing', 'srm', 'cuped', 'cupac', 'msprt', 'cace', 'sbg', 'ltv', 'markov-shapley', 'attribution', 'claim verifier', 'rls', 'data quality', 'flagship'],
+    content: `MetricHawk is Parth's Level 1 Flagship end-to-end product analytics and experiment-governance platform built with Next.js 15 (38 routes), FastAPI, and PostgreSQL.
+Problem: Analytics tools routinely render confident KPIs, A/B winners, and AI summaries on broken instrumentation, sample ratio mismatch (SRM), peeking bias, and hallucinated numbers.
+Solution Architecture:
+- 5-stage dependency pipeline (Data Quality → ML Cohorts → Causal Experimentation → Attribution → AI Synthesis) where upstream instrumentation faults automatically suppress unsafe variance reduction and block unreliable winner claims.
+- Experiment-integrity checks: stratified SRM detection (Bonferroni-Holm chi-square), covariate balance (SMD), ITT vs. CACE analysis, CUPED/CUPAC variance reduction, and always-valid sequential testing (mSPRT).
+- Analytics and ML modules: schema drift detection (PSI, Jensen-Shannon divergence), right-censored cohort retention, Fader-Hardie sBG LTV forecasting, L2 logistic activation drivers, and Markov-Shapley multi-touch attribution weighted by telemetry reliability.
+- Read-only AI claim verifier reconciling every numeric figure in an AI summary against stored analysis results, failing closed to eliminate numeric hallucinations in executive briefs.
+- Security & testing: PostgreSQL Row-Level Security (RLS) for tenant isolation, HMAC-hashed ingestion keys, PII quarantine at ingestion, SSRF-safe web scanning, and formula-injection-safe CSV exports; validated with 64 backend tests and 7 SDK tests.
+Live Demo: https://metrichawk.vercel.app/ | GitHub: https://github.com/parth022002/metrichawk`,
+    sourceUrl: 'https://metrichawk.vercel.app/',
+    sourceLabel: 'MetricHawk Live Application'
+  },
+
+  // 4. FLAGSHIP 2: PROCURAX
   {
     id: 'project-procurax',
     category: 'project',
@@ -289,7 +308,7 @@ All certificates are verified and showcased in the portfolio's dedicated interac
     keywords: ['why hire', 'interview', 'hire me', 'strengths', 'value', 'leadership', 'differentiator', 'full stack ai engineer', 'product strategist'],
     content: `Why Parth Ahuja is an exceptional hire for High-Impact AI, Full-Stack Engineering, and Product Analytics teams:
 1. Rare Dual Competency: Unlike pure software developers who lack financial business context, or pure business analysts who cannot code production systems, Parth bridges both. He writes production FastAPI/React/LangGraph code AND writes executive BRDs, econometric models, and unit economics analyses.
-2. Proven Builder Track Record: He has shipped 29 verified systems, with 20 live production demos and 27 open-source GitHub repositories.
+2. Proven Builder Track Record: He has shipped 30 verified systems, with 22 live production demos and 28 open-source GitHub repositories.
 3. Rigorous Research Foundation: He is the lead author of an empirical FinTech research paper on AI advisory adoption with validated PLS-SEM modeling (R² = 85.6%).
 4. Production-Grade Execution: All projects feature clean architectures, sub-150ms latencies, type safety (TypeScript, Pydantic), automated CI/CD, and responsive user experiences.
 5. Immediate Availability: Ready to join high-caliber teams in Bengaluru, hybrid, or remote globally.`,
