@@ -1,6 +1,24 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { X, Sparkles, Send, Bot, User, FileText, ArrowRight, ExternalLink, RefreshCw, ShieldCheck, Volume2, VolumeX, Square } from 'lucide-react';
-import { Project } from '../data/portfolioData';
+import {
+  X,
+  Sparkles,
+  Send,
+  Bot,
+  User,
+  FileText,
+  ArrowRight,
+  ExternalLink,
+  RefreshCw,
+  ShieldCheck,
+  Volume2,
+  Square,
+  Mic,
+  MicOff,
+  Copy,
+  Check,
+  Award
+} from 'lucide-react';
+import { PORTFOLIO_DATA, Project } from '../data/portfolioData';
 import { askParthCopilot, ChatMessage } from '../services/aiService';
 import { ParthAIAvatar } from './ParthAIAvatar';
 import { AIMeshState } from './ParthAIMesh';
@@ -19,6 +37,14 @@ interface Message {
   sourceLink?: { label: string; url: string };
   suggestedFollowUps?: string[];
   providerUsed?: string;
+  latencyMs?: number;
+}
+
+interface JDMatchResult {
+  score: number;
+  matchedSkills: string[];
+  recommendedProjects: { title: string; reason: string }[];
+  recommendedCerts: { title: string; issuer: string }[];
 }
 
 export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
@@ -26,29 +52,61 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
   onClose,
   preloadedProject
 }) => {
-  const [activeTab, setActiveTab] = useState<'chat' | 'jd-matcher'>('chat');
-  const [messages, setMessages] = useState<Message[]>([
-    {
+  const buildInitialGreeting = useCallback(
+    (): Message => ({
       sender: 'ai',
       text: preloadedProject
-        ? `Hello! I am Parth's Agentic RAG Copilot. What would you like to know about **${preloadedProject.title}**? I have indexed its full architecture, multi-tier BOM calculations, business impact, and code repository.`
-        : "Hello! I am Parth Ahuja's Agentic RAG Copilot. I am strictly grounded in Parth's 30 verified engineering systems, his empirical FinTech research paper on AI advisory adoption, JAGSoM Business Analytics education, and 93 verified certifications.\n\nAsk me anything about his technical architectures, algorithms, research findings, or hiring availability!"
-    }
-  ]);
+        ? `Hello! I am Parth's Agentic RAG Copilot. What would you like to know about **${preloadedProject.title}**? I have indexed its full architecture, business impact, key metrics, and source repository.`
+        : "Hello! I am Parth Ahuja's Agentic RAG Copilot v3.0. I am grounded across **30 verified engineering systems**, **93 importance-ranked certifications**, **100 ranked skills**, and my empirical FinTech research paper.\n\nAsk anything about my architectures, live deployments, certifications, or role fit!",
+      suggestedFollowUps: preloadedProject
+        ? [
+            `What architecture powers ${preloadedProject.title}?`,
+            `What measurable business impact did ${preloadedProject.title} achieve?`,
+            'How does this connect to your other Level 1 systems?'
+          ]
+        : [
+            'Tell me about MetricHawk experiment governance',
+            'Walk me through your top 93 certifications',
+            'Explain your FinTech research paper (R² = 0.856)'
+          ],
+      providerUsed: 'local-rag'
+    }),
+    [preloadedProject]
+  );
+
+  const [activeTab, setActiveTab] = useState<'chat' | 'jd-matcher'>('chat');
+  const [messages, setMessages] = useState<Message[]>([buildInitialGreeting()]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [meshState, setMeshState] = useState<AIMeshState>('idle');
   const [audioLevel, setAudioLevel] = useState<number>(0);
   const [isVoiceMuted, setIsVoiceMuted] = useState<boolean>(false);
   const [activeSpeakingIdx, setActiveSpeakingIdx] = useState<number | null>(null);
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+  const [isListeningMic, setIsListeningMic] = useState<boolean>(false);
+  const [speechSupported, setSpeechSupported] = useState<boolean>(false);
+  const recognitionRef = useRef<any>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  // Sync greeting when opening with a new preloadedProject
+  useEffect(() => {
+    if (isOpen && preloadedProject) {
+      setMessages([buildInitialGreeting()]);
+    }
+  }, [isOpen, preloadedProject, buildInitialGreeting]);
+
+  // Detect Web Speech Recognition availability for voice input
+  useEffect(() => {
+    const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    setSpeechSupported(Boolean(SpeechRec));
+  }, []);
 
   // Auto-scroll to bottom of messages
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
 
-  // Lock body scroll when drawer is open and stop active speech on unmount
+  // Lock body scroll when drawer is open and stop speech / mic on unmount
   useEffect(() => {
     if (!isOpen) return;
     const originalOverflow = document.body.style.overflow;
@@ -56,6 +114,14 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
     return () => {
       document.body.style.overflow = originalOverflow;
       speechService.stop();
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.stop();
+        } catch {
+          // Ignore stop errors
+        }
+      }
+      setIsListeningMic(false);
     };
   }, [isOpen]);
 
@@ -69,54 +135,69 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
     }
   }, [isVoiceMuted]);
 
-  const handleSpeakMessage = useCallback((text: string, idx: number) => {
-    if (activeSpeakingIdx === idx) {
-      speechService.stop();
-      setActiveSpeakingIdx(null);
-      setMeshState('idle');
-      return;
-    }
-
-    speechService.stop();
-    setActiveSpeakingIdx(idx);
-    setMeshState('speaking');
-
-    // Convert technical content into a continuous human-like first-person paragraph
-    const humanSpokenParagraph = synthesizeHumanSpokenResponse(text, text);
-
-    speechService.speak(humanSpokenParagraph, {
-      onStart: () => {
-        setMeshState('speaking');
-        setActiveSpeakingIdx(idx);
-      },
-      onEnd: () => {
-        setMeshState('idle');
+  const handleSpeakMessage = useCallback(
+    (text: string, idx: number) => {
+      if (activeSpeakingIdx === idx) {
+        speechService.stop();
         setActiveSpeakingIdx(null);
-        setAudioLevel(0);
-      },
-      onError: () => {
         setMeshState('idle');
-        setActiveSpeakingIdx(null);
-        setAudioLevel(0);
-      },
-      onWaveUpdate: (level) => {
-        setAudioLevel(level);
+        return;
       }
-    });
-  }, [activeSpeakingIdx]);
+
+      speechService.stop();
+      setActiveSpeakingIdx(idx);
+      setMeshState('speaking');
+
+      const humanSpokenParagraph = synthesizeHumanSpokenResponse(text, text);
+
+      speechService.speak(humanSpokenParagraph, {
+        onStart: () => {
+          setMeshState('speaking');
+          setActiveSpeakingIdx(idx);
+        },
+        onEnd: () => {
+          setMeshState('idle');
+          setActiveSpeakingIdx(null);
+          setAudioLevel(0);
+        },
+        onError: () => {
+          setMeshState('idle');
+          setActiveSpeakingIdx(null);
+          setAudioLevel(0);
+        },
+        onWaveUpdate: (level) => {
+          setAudioLevel(level);
+        }
+      });
+    },
+    [activeSpeakingIdx]
+  );
 
   const handlePlayExecutivePitch = useCallback(() => {
-    const pitchText = "Hi! I am Parth Ahuja, a Full-Stack AI Engineer with an academic foundation in Business Analytics from JAGSoM. I specialize in building production-grade Agentic AI systems, product intelligence and experiment-governance platforms, and low-latency computer vision platforms like MetricHawk, ProcuraX, and ProctorShield. Across 30 verified software deployments and 93 industry certifications, I focus on scalable software architecture and measurable business impact. Feel free to ask me anything about my codebases, research, or hiring availability!";
+    const pitchText =
+      "Hi! I am Parth Ahuja, a Full-Stack AI Engineer with an academic foundation in Business Analytics from JAGSoM. I specialize in building production-grade Agentic AI systems, product intelligence and experiment-governance platforms, and low-latency computer vision platforms like MetricHawk, ProcuraX, and ProctorShield. Across 30 verified software deployments and 93 industry certifications, I focus on scalable software architecture and measurable business impact. Feel free to ask me anything about my codebases, research, or hiring availability!";
     handleSpeakMessage(pitchText, -1);
   }, [handleSpeakMessage]);
 
+  const handleCopyMessage = useCallback((text: string, idx: number) => {
+    const cleanText = text.replace(/\*\*/g, '');
+    navigator.clipboard?.writeText(cleanText).then(() => {
+      setCopiedIdx(idx);
+      setTimeout(() => setCopiedIdx(null), 1800);
+    }).catch(() => {});
+  }, []);
+
+  const handleResetChat = useCallback(() => {
+    speechService.stop();
+    setActiveSpeakingIdx(null);
+    setMeshState('idle');
+    setAudioLevel(0);
+    setMessages([buildInitialGreeting()]);
+  }, [buildInitialGreeting]);
+
   // JD Matcher State
   const [jdText, setJdText] = useState('');
-  const [jdResult, setJdResult] = useState<{
-    score: number;
-    matchedSkills: string[];
-    recommendedProjects: string[];
-  } | null>(null);
+  const [jdResult, setJdResult] = useState<JDMatchResult | null>(null);
 
   if (!isOpen) return null;
 
@@ -129,13 +210,14 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
     setMeshState('thinking');
 
     const userMsg: Message = { sender: 'user', text: q };
+    const nextIdx = messages.length + 1;
     setMessages((prev) => [...prev, userMsg]);
     if (!textToSend) setInput('');
     setIsTyping(true);
 
     try {
       const history: ChatMessage[] = messages
-        .slice(-4)
+        .slice(-5)
         .map((m) => ({
           role: m.sender === 'user' ? 'user' : 'assistant',
           content: m.text
@@ -147,8 +229,6 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
         preloadedProject
       });
 
-      const nextIdx = messages.length + 1; // user message was appended, this AI msg is at nextIdx
-
       setMessages((prev) => [
         ...prev,
         {
@@ -156,13 +236,13 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
           text: result.text,
           sourceLink: result.sourceLink,
           suggestedFollowUps: result.suggestedFollowUps,
-          providerUsed: result.providerUsed
+          providerUsed: result.providerUsed,
+          latencyMs: result.latencyMs
         }
       ]);
 
       const humanSpokenParagraph = synthesizeHumanSpokenResponse(q, result.text);
 
-      // Automatically speak the synthesized human paragraph with 3D face mesh articulation
       if (!isVoiceMuted) {
         setMeshState('speaking');
         setActiveSpeakingIdx(nextIdx);
@@ -196,8 +276,8 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
         ...prev,
         {
           sender: 'ai',
-          text: "I encountered an issue retrieving that information. You can ask directly about Parth's projects (ProcuraX, MarketScope, ProctorShield), his research paper, or his technical skills.",
-          suggestedFollowUps: ['Tell me about ProcuraX', 'What are his core skills?']
+          text: "I encountered an issue retrieving that information. You can ask directly about my projects (MetricHawk, ProcuraX, MarketScope, ProctorShield), my 93 certifications, or my technical skills.",
+          suggestedFollowUps: ['Tell me about MetricHawk', 'Tell me about ProcuraX', 'What are your core skills?']
         }
       ]);
     } finally {
@@ -205,55 +285,123 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
     }
   };
 
+  const toggleVoiceMic = () => {
+    const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRec) return;
+
+    if (isListeningMic && recognitionRef.current) {
+      recognitionRef.current.stop();
+      setIsListeningMic(false);
+      return;
+    }
+
+    speechService.stop();
+    setActiveSpeakingIdx(null);
+
+    const recognition = new SpeechRec();
+    recognition.lang = 'en-US';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => setIsListeningMic(true);
+    recognition.onresult = (event: any) => {
+      const transcript = event.results?.[0]?.[0]?.transcript;
+      if (transcript && transcript.trim()) {
+        setInput(transcript.trim());
+        setTimeout(() => handleSend(transcript.trim()), 120);
+      }
+    };
+    recognition.onerror = () => setIsListeningMic(false);
+    recognition.onend = () => setIsListeningMic(false);
+
+    recognitionRef.current = recognition;
+    recognition.start();
+  };
+
+  // Dynamic JD Matcher evaluating across ALL 100 ranked skills, 30 projects, and 93 certificates
   const handleAnalyzeJD = () => {
     if (!jdText.trim()) return;
+    const lower = jdText.toLowerCase();
 
-    const keywords = [
-      'react', 'next.js', 'python', 'ai', 'machine learning', 'tensorflow',
-      'typescript', 'sql', 'webrtc', 'node', 'full stack', 'api', 'tableau',
-      'excel', 'business analyst', 'data analyst', 'product analyst',
-      'analytics', 'kpi', 'agile', 'scrum', 'requirements', 'supply chain',
-      'operations', 'rag', 'genai', 'langchain', 'mongodb', 'postgresql'
+    // 1. Match against rankedSkills + core technical phrases
+    const cleanSkill = (s: string) => s.toLowerCase().replace(/\s*\(.*?\)\s*/g, '').trim();
+    const extraTerms = [
+      'next.js', 'fastapi', 'react', 'typescript', 'python', 'sql', 'postgresql', 'power bi',
+      'tableau', 'excel', 'a/b testing', 'ab testing', 'experimentation', 'rag', 'langchain',
+      'langgraph', 'genai', 'generative ai', 'machine learning', 'tensorflow', 'opencv',
+      'webrtc', 'product management', 'business analysis', 'supply chain', 'kpi', 'agile', 'scrum'
     ];
 
-    const lower = jdText.toLowerCase();
-    const matched = keywords.filter((k) => lower.includes(k));
-    const score = Math.min(99, Math.max(76, 68 + matched.length * 3));
+    const matchedSet = new Set<string>();
+    PORTFOLIO_DATA.rankedSkills.forEach((sk) => {
+      const cleaned = cleanSkill(sk.name);
+      if (cleaned.length >= 2 && lower.includes(cleaned)) {
+        matchedSet.add(sk.name.toUpperCase());
+      }
+    });
+    extraTerms.forEach((term) => {
+      if (lower.includes(term)) {
+        matchedSet.add(term.toUpperCase());
+      }
+    });
 
-    const recs: string[] = [];
-    if (lower.includes('experiment') || lower.includes('a/b') || lower.includes('product') || lower.includes('attribution') || lower.includes('fastapi') || lower.includes('postgresql') || lower.includes('kpi') || lower.includes('analytics')) {
-      recs.push('MetricHawk (Product Intelligence & Experiment Governance)');
-    }
-    if (lower.includes('tableau') || lower.includes('analytics') || lower.includes('sql') || lower.includes('business analyst') || lower.includes('data analyst')) {
-      recs.push('OASIS Infobyte Internship (Tableau KPI Dashboards & SQL)');
-    }
-    if (lower.includes('ai') || lower.includes('vision') || lower.includes('webrtc') || lower.includes('tensorflow') || lower.includes('python')) {
-      recs.push('ProctorShield (AI Vision Invigilation & WebRTC)');
-    }
-    if (lower.includes('rag') || lower.includes('genai') || lower.includes('llm') || lower.includes('langchain') || lower.includes('document')) {
-      recs.push('Chat With PDF (RAG & FAISS Vector Search)');
-    }
-    if (lower.includes('next.js') || lower.includes('react') || lower.includes('frontend') || lower.includes('full stack')) {
-      recs.push('NexSpace (Next.js Edge Social Platform)');
-    }
-    if (lower.includes('stripe') || lower.includes('redux') || lower.includes('audio') || lower.includes('payment')) {
-      recs.push('Spotify Enterprise Clone (Audio State & Stripe)');
-    }
-    if (recs.length === 0) {
-      recs.push('ProctorShield (Flagship AI Platform)', 'NexSpace (High-Performance Next.js)', 'OASIS Infobyte (Business Analytics)');
-    }
+    const matchedSkills = Array.from(matchedSet).slice(0, 12);
+    const score = Math.min(98, Math.max(76, 66 + matchedSkills.length * 4));
+
+    // 2. Score all 30 projects dynamically
+    const scoredProjects = PORTFOLIO_DATA.projects
+      .map((p) => {
+        let pScore = p.importanceLevel === 'Level 1' ? 2 : 0;
+        const hits: string[] = [];
+        const hay = `${p.title} ${p.tagline} ${p.technicalSummary} ${p.techStack.join(' ')} ${p.relatedSkills.join(' ')}`.toLowerCase();
+        matchedSkills.forEach((ms) => {
+          const term = cleanSkill(ms);
+          if (term.length >= 2 && hay.includes(term)) {
+            pScore += 4;
+            if (hits.length < 3) hits.push(ms);
+          }
+        });
+        return { project: p, score: pScore, hits };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map((item) => ({
+        title: `${item.project.title} — ${item.project.tagline}`,
+        reason:
+          item.hits.length > 0
+            ? `Matches ${item.hits.join(', ')}`
+            : `${item.project.importanceLevel || 'Featured'} ${item.project.category} flagship`
+      }));
+
+    // 3. Score top High/Medium certificates dynamically
+    const scoredCerts = PORTFOLIO_DATA.certificates
+      .map((c) => {
+        let cScore = c.importance === 'High' ? 3 : c.importance === 'Medium' ? 1 : 0;
+        const hay = `${c.title} ${c.issuer} ${c.category} ${c.skills.join(' ')} ${c.description || ''}`.toLowerCase();
+        matchedSkills.forEach((ms) => {
+          const term = cleanSkill(ms);
+          if (term.length >= 2 && hay.includes(term)) cScore += 3;
+        });
+        return { cert: c, score: cScore };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map((item) => ({
+        title: item.cert.title,
+        issuer: item.cert.issuer
+      }));
 
     setJdResult({
       score,
-      matchedSkills: matched.length > 0 ? matched.map((m) => m.toUpperCase()) : ['BUSINESS ANALYTICS', 'PYTHON', 'SQL', 'AI SYSTEMS'],
-      recommendedProjects: recs
+      matchedSkills: matchedSkills.length > 0 ? matchedSkills : ['BUSINESS ANALYTICS', 'PYTHON', 'SQL', 'AI SYSTEMS'],
+      recommendedProjects: scoredProjects,
+      recommendedCerts: scoredCerts
     });
   };
 
   // Helper to format text with bold spans
   const formatText = (content: string) => {
     return content.split('\n').map((line, lineIdx) => {
-      // Parse markdown bold **text**
       const parts = line.split(/(\*\*.*?\*\*)/g);
       return (
         <span key={lineIdx} className="block min-h-[1.25em]">
@@ -270,6 +418,19 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
         </span>
       );
     });
+  };
+
+  const getProviderLabel = (provider?: string) => {
+    switch (provider) {
+      case 'groq':
+        return 'Groq Cloud LLM';
+      case 'openrouter':
+        return 'OpenRouter LLM';
+      case 'gemini':
+        return 'Gemini AI';
+      default:
+        return 'Grounded RAG v3.0';
+    }
   };
 
   return (
@@ -290,7 +451,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="Parth AI Copilot"
-          className="pointer-events-auto w-full sm:max-w-lg md:max-w-xl h-full sm:h-[94vh] sm:rounded-3xl bg-[#090D16]/90 backdrop-blur-3xl border-0 sm:border border-white/15 shadow-[0_25px_80px_rgba(0,0,0,0.9),0_0_50px_rgba(56,189,248,0.15)] flex flex-col overflow-hidden animate-slide-left relative"
+          className="pointer-events-auto w-full sm:max-w-lg md:max-w-xl h-full sm:h-[94vh] sm:rounded-3xl bg-[#090D16]/92 backdrop-blur-3xl border-0 sm:border border-white/15 shadow-[0_25px_80px_rgba(0,0,0,0.9),0_0_50px_rgba(56,189,248,0.15)] flex flex-col overflow-hidden animate-slide-left relative"
         >
           {/* Ambient Top Iridescent Edge Glow */}
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-sky-400 to-indigo-500 pointer-events-none" />
@@ -304,25 +465,35 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center gap-1.5 tracking-tight">
                   <span>Parth AI Copilot</span>
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse"></span>
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse" />
                 </h3>
                 <span className="text-[11px] text-zinc-400 font-mono flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-                  <span>30 Verified Systems • Interactive RAG 2.5</span>
+                  <span>30 Systems • 93 Certs • Hybrid RAG 3.0</span>
                 </span>
               </div>
             </div>
 
-            <button
-              onClick={() => {
-                speechService.stop();
-                onClose();
-              }}
-              aria-label="Close copilot"
-              className="p-2 rounded-xl text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95 cursor-pointer shadow-sm"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={handleResetChat}
+                aria-label="Reset conversation"
+                title="Start fresh conversation"
+                className="p-2 rounded-xl text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95 cursor-pointer shadow-sm"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+              </button>
+              <button
+                onClick={() => {
+                  speechService.stop();
+                  onClose();
+                }}
+                aria-label="Close copilot"
+                className="p-2 rounded-xl text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all active:scale-95 cursor-pointer shadow-sm"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           {/* Mode Tabs: Chat vs JD Matcher */}
@@ -353,7 +524,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
           {/* Body */}
           {activeTab === 'chat' ? (
             <div className="flex-1 flex flex-col overflow-hidden relative">
-              {/* Messages List with Frosted Glass Styling */}
+              {/* Messages List */}
               <div className="flex-1 p-4 overflow-y-auto space-y-4 text-xs">
                 {messages.map((m, idx) => (
                   <div
@@ -375,51 +546,102 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                         className={`p-4 rounded-2xl leading-relaxed text-xs shadow-xl transition-all ${
                           m.sender === 'user'
                             ? 'bg-gradient-to-r from-sky-600 to-indigo-600 text-white rounded-br-none shadow-sky-600/20'
-                            : 'bg-[#101524]/80 backdrop-blur-xl border border-white/10 text-zinc-200 rounded-bl-none shadow-black/40'
+                            : 'bg-[#101524]/85 backdrop-blur-xl border border-white/10 text-zinc-200 rounded-bl-none shadow-black/40'
                         }`}
                       >
+                        {m.sender === 'ai' && (
+                          <div className="mb-2 flex items-center justify-between gap-2 text-[10px] font-mono text-zinc-500">
+                            <span className="text-emerald-400/90 flex items-center gap-1">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                              {getProviderLabel(m.providerUsed)}
+                            </span>
+                            {typeof m.latencyMs === 'number' && (
+                              <span>{m.latencyMs}ms</span>
+                            )}
+                          </div>
+                        )}
+
                         <div className="space-y-1">{formatText(m.text)}</div>
 
-                        {/* Audio Listen / Stop action + External source link */}
-                        <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
-                          {m.sender === 'ai' && (
-                            <button
-                              onClick={() => handleSpeakMessage(m.text, idx)}
-                              aria-label={activeSpeakingIdx === idx ? 'Stop voice' : 'Listen to response'}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono transition-all cursor-pointer shadow-sm active:scale-95 ${
-                                activeSpeakingIdx === idx
-                                  ? 'bg-sky-500/25 text-sky-300 border border-sky-400/50 shadow-[0_0_12px_rgba(56,189,248,0.35)]'
-                                  : 'bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10'
-                              }`}
-                            >
-                              {activeSpeakingIdx === idx ? (
-                                <>
-                                  <Square className="w-3 h-3 fill-current text-sky-400" />
-                                  <span>Stop Voice</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Volume2 className="w-3.5 h-3.5 text-sky-400" />
-                                  <span>Listen</span>
-                                </>
-                              )}
-                            </button>
-                          )}
+                        {/* Audio Listen / Copy + External source link */}
+                        {m.sender === 'ai' && (
+                          <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                onClick={() => handleSpeakMessage(m.text, idx)}
+                                aria-label={activeSpeakingIdx === idx ? 'Stop voice' : 'Listen to response'}
+                                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono transition-all cursor-pointer shadow-sm active:scale-95 ${
+                                  activeSpeakingIdx === idx
+                                    ? 'bg-sky-500/25 text-sky-300 border border-sky-400/50 shadow-[0_0_12px_rgba(56,189,248,0.35)]'
+                                    : 'bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10'
+                                }`}
+                              >
+                                {activeSpeakingIdx === idx ? (
+                                  <>
+                                    <Square className="w-3 h-3 fill-current text-sky-400" />
+                                    <span>Stop Voice</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Volume2 className="w-3.5 h-3.5 text-sky-400" />
+                                    <span>Listen</span>
+                                  </>
+                                )}
+                              </button>
 
-                          {m.sourceLink && (
-                            <a
-                              href={m.sourceLink.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:text-sky-300 font-semibold transition-colors ml-auto"
-                            >
-                              <span>{m.sourceLink.label}</span>
-                              <ExternalLink className="w-3 h-3" />
-                            </a>
-                          )}
-                        </div>
+                              <button
+                                onClick={() => handleCopyMessage(m.text, idx)}
+                                aria-label="Copy response"
+                                title="Copy response"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white border border-white/10 transition-all cursor-pointer"
+                              >
+                                {copiedIdx === idx ? (
+                                  <>
+                                    <Check className="w-3 h-3 text-emerald-400" />
+                                    <span className="text-emerald-400">Copied</span>
+                                  </>
+                                ) : (
+                                  <Copy className="w-3 h-3" />
+                                )}
+                              </button>
+                            </div>
+
+                            {m.sourceLink && (
+                              <a
+                                href={m.sourceLink.url}
+                                target={m.sourceLink.url.startsWith('#') ? undefined : '_blank'}
+                                rel={m.sourceLink.url.startsWith('#') ? undefined : 'noreferrer'}
+                                onClick={() => {
+                                  if (m.sourceLink?.url.startsWith('#')) {
+                                    speechService.stop();
+                                    onClose();
+                                  }
+                                }}
+                                className="inline-flex items-center gap-1 text-[11px] text-sky-400 hover:text-sky-300 font-semibold transition-colors ml-auto"
+                              >
+                                <span>{m.sourceLink.label}</span>
+                                <ExternalLink className="w-3 h-3" />
+                              </a>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
+
+                    {/* Interactive Suggested Follow-Up Chips on latest AI response */}
+                    {m.sender === 'ai' && idx === messages.length - 1 && m.suggestedFollowUps && m.suggestedFollowUps.length > 0 && (
+                      <div className="pl-9 flex flex-wrap gap-1.5 pt-1 max-w-[92%]">
+                        {m.suggestedFollowUps.map((f, fIdx) => (
+                          <button
+                            key={fIdx}
+                            onClick={() => handleSend(f)}
+                            className="px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 hover:border-sky-400/50 text-sky-300 hover:text-white text-[10.5px] font-medium transition-all cursor-pointer active:scale-95 text-left"
+                          >
+                            ↳ {f}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 ))}
 
@@ -429,7 +651,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                       <Bot className="w-4 h-4 animate-spin-slow text-sky-400" />
                     </div>
                     <span className="flex items-center gap-1 text-[11px]">
-                      <span>Retrieving verified portfolio knowledge</span>
+                      <span>Querying hybrid backend across 30 systems & 93 certs</span>
                       <span className="animate-pulse">...</span>
                     </span>
                   </div>
@@ -438,15 +660,15 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                 <div ref={messagesEndRef} />
               </div>
 
-              {/* Quick Modern Capability Chips (Horizontal Scrollable Glass Pills) */}
+              {/* Quick Modern Capability Chips */}
               <div className="px-4 py-1.5 flex items-center gap-2 overflow-x-auto no-scrollbar mask-fade-edges">
                 {[
                   { label: '🦅 MetricHawk Governance', prompt: 'Tell me about MetricHawk and its 5-stage experiment governance pipeline' },
                   { label: '⚡ ProcuraX Multi-Agent', prompt: 'Tell me about ProcuraX and its supply chain architecture' },
+                  { label: '🎓 93 Certs & Power BI', prompt: 'Tell me about your IBM, Microsoft Power BI PL-300, and Anthropic certifications' },
                   { label: '📊 AI Advisory Research', prompt: 'Explain your empirical research paper on AI advisory adoption' },
                   { label: '🛡️ ProctorShield Vision', prompt: 'Tell me about ProctorShield and real-time computer vision' },
-                  { label: '💼 Why Hire Parth?', prompt: 'Why hire Parth Ahuja as a Full-Stack AI Engineer?' },
-                  { label: '🧠 Tech Stack', prompt: 'What is your core technical stack and toolset?' }
+                  { label: '💼 Why Hire Parth?', prompt: 'Why hire Parth Ahuja as a Full-Stack AI Engineer?' }
                 ].map((chip, cIdx) => (
                   <button
                     key={cIdx}
@@ -472,19 +694,35 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                 }}
               />
 
-              {/* Floating Frosted Glass Input Console */}
+              {/* Floating Frosted Glass Input Console with Voice Input Mic */}
               <div className="p-3.5 bg-zinc-950/40 backdrop-blur-xl border-t border-white/10 flex gap-2">
+                {speechSupported && (
+                  <button
+                    type="button"
+                    onClick={toggleVoiceMic}
+                    aria-label={isListeningMic ? 'Stop voice input' : 'Ask via microphone'}
+                    title={isListeningMic ? 'Listening... Click to stop' : 'Speak your question'}
+                    className={`px-3.5 py-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-center ${
+                      isListeningMic
+                        ? 'bg-rose-500/25 border-rose-400 text-rose-300 animate-pulse shadow-[0_0_15px_rgba(244,63,94,0.35)]'
+                        : 'bg-zinc-900/70 hover:bg-zinc-800 border-white/10 text-zinc-400 hover:text-sky-300'
+                    }`}
+                  >
+                    {isListeningMic ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                  </button>
+                )}
+
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                  placeholder="Ask about my projects, BA skills, internships..."
+                  placeholder={isListeningMic ? 'Listening to your voice...' : 'Ask about my 30 projects, 93 certs, or BA skills...'}
                   className="flex-1 px-4 py-3 rounded-2xl bg-zinc-900/60 backdrop-blur-2xl border border-white/10 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-sky-400/80 focus:ring-1 focus:ring-sky-400/50 transition-all"
                 />
                 <button
                   onClick={() => handleSend()}
-                  disabled={!input.trim()}
+                  disabled={!input.trim() || isTyping}
                   className="px-4 py-3 rounded-2xl bg-gradient-to-r from-sky-500 via-indigo-600 to-blue-600 hover:from-sky-400 hover:to-blue-500 disabled:opacity-40 text-white transition-all shadow-lg shadow-sky-500/25 active:scale-95 cursor-pointer flex items-center justify-center"
                 >
                   <Send className="w-4 h-4" />
@@ -492,15 +730,15 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
               </div>
             </div>
           ) : (
-            /* JD Matcher Tab */
+            /* Dynamic JD Matcher Tab */
             <div className="flex-1 p-5 overflow-y-auto space-y-4 text-xs">
               <div className="p-4 rounded-2xl bg-sky-950/20 border border-sky-500/20 text-zinc-300 space-y-1.5 backdrop-blur-md">
                 <div className="font-bold text-sky-400 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Recruiter Evaluation Tool</span>
+                  <span>Recruiter Role Alignment & Evidence Engine</span>
                 </div>
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
-                  Paste your role description or candidate requirements to check alignment with Parth's portfolio evidence.
+                  Paste any Job Description to dynamically score alignment across Parth's 100 ranked skills, 30 systems, and 93 verified credentials.
                 </p>
               </div>
 
@@ -508,7 +746,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                 rows={6}
                 value={jdText}
                 onChange={(e) => setJdText(e.target.value)}
-                placeholder="Paste Job Description here (e.g., We are seeking a Business Analyst / Data Analyst or AI Engineer with Python, SQL, Tableau, KPI modeling, and machine learning experience...)"
+                placeholder="Paste Job Description here (e.g., Product Analyst / Business Analyst / AI Engineer with Python, SQL, Power BI, A/B experimentation, FastAPI, Next.js, LangGraph...)"
                 className="w-full p-3.5 rounded-2xl bg-zinc-900/60 backdrop-blur-xl border border-white/10 text-white placeholder-zinc-500 text-xs focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400/50"
               />
 
@@ -521,14 +759,14 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
               </button>
 
               {jdResult && (
-                <div className="p-4 rounded-2xl bg-zinc-900/60 backdrop-blur-xl border border-emerald-500/30 space-y-3 animate-fade-in shadow-xl">
+                <div className="p-4 rounded-2xl bg-zinc-900/60 backdrop-blur-xl border border-emerald-500/30 space-y-3.5 animate-fade-in shadow-xl">
                   <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                    <span className="font-mono text-zinc-400">Match Confidence</span>
+                    <span className="font-mono text-zinc-400">Role Alignment Score</span>
                     <span className="text-xl font-bold font-mono text-emerald-400">{jdResult.score}%</span>
                   </div>
 
                   <div>
-                    <span className="text-[11px] font-mono text-zinc-400 block mb-1">Matched Requirements:</span>
+                    <span className="text-[11px] font-mono text-zinc-400 block mb-1.5">Matched Competencies:</span>
                     <div className="flex flex-wrap gap-1">
                       {jdResult.matchedSkills.map((s, i) => (
                         <span key={i} className="px-2.5 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 font-mono text-[10px] border border-emerald-500/30">
@@ -539,12 +777,30 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                   </div>
 
                   <div>
-                    <span className="text-[11px] font-mono text-zinc-400 block mb-1">Evaluate These Projects First:</span>
+                    <span className="text-[11px] font-mono text-zinc-400 block mb-1.5">Top Matching Projects:</span>
                     <div className="space-y-1.5">
                       {jdResult.recommendedProjects.map((p, i) => (
-                        <div key={i} className="text-zinc-300 text-[11px] flex items-center gap-1.5">
-                          <ArrowRight className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                          <span>{p}</span>
+                        <div key={i} className="p-2 rounded-xl bg-black/30 border border-white/5 text-zinc-200 text-[11px] space-y-0.5">
+                          <div className="flex items-center gap-1.5 font-semibold text-white">
+                            <ArrowRight className="w-3 h-3 text-sky-400 shrink-0" />
+                            <span>{p.title}</span>
+                          </div>
+                          <div className="pl-4.5 text-[10px] text-zinc-400 font-mono">{p.reason}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="text-[11px] font-mono text-zinc-400 block mb-1.5">Matching Verified Credentials:</span>
+                    <div className="space-y-1.5">
+                      {jdResult.recommendedCerts.map((c, i) => (
+                        <div key={i} className="flex items-center justify-between gap-2 text-[11px] text-zinc-300">
+                          <span className="flex items-center gap-1.5 truncate">
+                            <Award className="w-3 h-3 text-amber-400 shrink-0" />
+                            <span className="truncate">{c.title}</span>
+                          </span>
+                          <span className="text-[10px] font-mono text-zinc-500 shrink-0">{c.issuer}</span>
                         </div>
                       ))}
                     </div>

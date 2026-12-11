@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Volume2, VolumeX, Play, Pause, ArrowDown, Mail, Download, Sparkles, ChevronDown } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
@@ -9,6 +9,46 @@ export const HeroSection: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [showSoundPrompt, setShowSoundPrompt] = useState(true);
+  const [isVideoLoading, setIsVideoLoading] = useState(true);
+  const [isBuffering, setIsBuffering] = useState(false);
+  const [loadProgress, setLoadProgress] = useState(18);
+
+  // Track video load readiness & safety fallback timer so loader never lingers
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (vid && vid.readyState >= 3) {
+      setIsVideoLoading(false);
+      setIsBuffering(false);
+      setLoadProgress(100);
+      return;
+    }
+
+    const pulseInterval = setInterval(() => {
+      setLoadProgress((prev) => (prev < 88 ? Math.min(88, prev + 9) : prev));
+    }, 280);
+
+    const safetyTimeout = setTimeout(() => {
+      setIsVideoLoading(false);
+      setIsBuffering(false);
+    }, 5500);
+
+    return () => {
+      clearInterval(pulseInterval);
+      clearTimeout(safetyTimeout);
+    };
+  }, []);
+
+  const handleVideoProgress = useCallback(() => {
+    const vid = videoRef.current;
+    if (!vid || !vid.duration || vid.buffered.length === 0) return;
+    try {
+      const bufferedEnd = vid.buffered.end(vid.buffered.length - 1);
+      const pct = Math.min(100, Math.round((bufferedEnd / vid.duration) * 100));
+      if (pct > 0) setLoadProgress((prev) => Math.max(prev, pct));
+    } catch {
+      // Ignore range read errors during initial stream setup
+    }
+  }, []);
 
   // Track whether the user has unmuted audio so we can automatically restore it when returning to Hero
   const wasUnmutedByUserRef = useRef(false);
@@ -291,16 +331,104 @@ export const HeroSection: React.FC = () => {
                 loop
                 muted={isMuted}
                 playsInline
-                preload="metadata"
-                className="w-full h-full object-cover"
-                poster="/hero.png"
+                preload="auto"
+                poster="/hero-poster.jpg"
+                onLoadStart={() => setIsVideoLoading(true)}
+                onLoadedData={() => {
+                  setIsVideoLoading(false);
+                  setLoadProgress(100);
+                }}
+                onCanPlay={() => {
+                  setIsVideoLoading(false);
+                  setIsBuffering(false);
+                  setLoadProgress(100);
+                }}
+                onPlaying={() => {
+                  setIsVideoLoading(false);
+                  setIsBuffering(false);
+                  setIsPlaying(true);
+                }}
+                onWaiting={() => setIsBuffering(true)}
+                onProgress={handleVideoProgress}
+                className={`w-full h-full object-cover transition-opacity duration-500 ${
+                  isVideoLoading ? 'opacity-40' : 'opacity-100'
+                }`}
               >
                 <source src="/parth%20intro.mp4" type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
 
+              {/* Futuristic Holographic Video Loading / Buffering Animation */}
+              <AnimatePresence>
+                {(isVideoLoading || isBuffering) && (
+                  <motion.div
+                    key="hero-video-loader"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.4 }}
+                    className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#060A14]/75 backdrop-blur-md pointer-events-none px-6"
+                  >
+                    {/* Ambient Conic Aura & Radar Rings */}
+                    <div className="relative w-20 h-20 flex items-center justify-center mb-4">
+                      <span className="absolute inset-0 rounded-full border border-sky-400/35 animate-ping" />
+                      <div
+                        className="absolute -inset-1 rounded-full opacity-80 blur-[2px]"
+                        style={{
+                          background: 'conic-gradient(from 0deg, #38bdf8, #818cf8, #34d399, transparent, #38bdf8)',
+                          animation: 'spin 2.2s linear infinite',
+                        }}
+                      />
+                      <div className="relative w-16 h-16 rounded-full bg-[#090D16] border border-sky-400/40 flex items-center justify-center shadow-[0_0_25px_rgba(56,189,248,0.35)]">
+                        <div className="flex items-end gap-1 h-6">
+                          <motion.span
+                            animate={{ height: ['25%', '95%', '35%'] }}
+                            transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
+                            className="w-1 rounded-full bg-sky-400"
+                          />
+                          <motion.span
+                            animate={{ height: ['60%', '30%', '100%'] }}
+                            transition={{ duration: 0.75, repeat: Infinity, ease: 'easeInOut', delay: 0.1 }}
+                            className="w-1 rounded-full bg-indigo-400"
+                          />
+                          <motion.span
+                            animate={{ height: ['90%', '40%', '85%'] }}
+                            transition={{ duration: 0.85, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
+                            className="w-1 rounded-full bg-emerald-400"
+                          />
+                          <motion.span
+                            animate={{ height: ['35%', '85%', '25%'] }}
+                            transition={{ duration: 0.8, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
+                            className="w-1 rounded-full bg-cyan-300"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Loading Status Pill & Shimmer Track */}
+                    <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 border border-sky-500/30 text-[11px] font-mono text-sky-300 shadow-lg mb-3">
+                      <Sparkles className="w-3 h-3 text-sky-400 animate-spin-slow" />
+                      <span>
+                        {isBuffering && !isVideoLoading
+                          ? 'Syncing HD Video Stream...'
+                          : `Initializing AI Presenter (${loadProgress}%)`}
+                      </span>
+                    </div>
+
+                    <div className="w-44 h-1.5 rounded-full bg-white/10 overflow-hidden border border-white/5">
+                      <motion.div
+                        className="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 shadow-[0_0_10px_#38BDF8]"
+                        initial={{ width: '15%' }}
+                        animate={{ width: `${Math.max(20, loadProgress)}%` }}
+                        transition={{ duration: 0.3, ease: 'easeOut' }}
+                      />
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
               {/* Sound prompt banner */}
-              {showSoundPrompt && (
+              {showSoundPrompt && !isVideoLoading && (
                 <div
                   onClick={toggleMute}
                   className="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/80 hover:bg-black text-[11px] text-zinc-200 border border-white/15 backdrop-blur-md cursor-pointer animate-bounce flex items-center gap-1.5 shadow-lg"

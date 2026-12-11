@@ -1,6 +1,11 @@
-import { retrieveRelevantChunks, buildRAGSystemPrompt, synthesizeLocalGroundedRAGAnswer, RAGAnswerResult } from './ragEngine';
+import {
+  retrieveRelevantChunks,
+  buildRAGSystemPrompt,
+  synthesizeLocalGroundedRAGAnswer,
+  buildContextualFollowUps,
+  RAGAnswerResult
+} from './ragEngine';
 import { Project } from '../data/portfolioData';
-import { RAGDocumentChunk } from '../data/ragKnowledgeCorpus';
 
 export interface ChatMessage {
   role: 'user' | 'assistant' | 'system';
@@ -14,23 +19,20 @@ export interface CopilotQueryOptions {
 }
 
 /**
- * Dispatcher function for Parth's Agentic RAG Portfolio Copilot
- * Dynamically queries Groq, OpenRouter, or Gemini if keys exist,
- * otherwise falls back cleanly to the local Grounded RAG engine.
+ * Dispatcher for Parth's Hybrid Agentic RAG Copilot Backend
+ * Execution Order:
+ * 1. Vercel Serverless Backend (/api/chat) for secure multi-provider LLM orchestration (Groq -> OpenRouter -> Gemini)
+ * 2. Optional client-side env keys if running standalone frontend-only dev
+ * 3. Enhanced Local Grounded RAG v3.0 Synthesizer (indexing all 30 projects, 93 certs, 100 skills & research paper)
  */
 export async function askParthCopilot(options: CopilotQueryOptions): Promise<RAGAnswerResult> {
   const { query, chatHistory = [], preloadedProject } = options;
+  const startedAt = Date.now();
 
-  // 1. Retrieve the top relevant document chunks from verified portfolio corpus
-  const retrievedChunks = retrieveRelevantChunks(query, 4);
+  // 1. Retrieve top 5 relevant chunks across all 30 projects, 93 certificates, skills & research
+  const retrievedChunks = retrieveRelevantChunks(query, 5, preloadedProject);
   const systemPrompt = buildRAGSystemPrompt(retrievedChunks);
 
-  // 2. Detect configured API keys from environment
-  const groqKey = import.meta.env.VITE_GROQ_API_KEY;
-  const openRouterKey = import.meta.env.VITE_OPENROUTER_API_KEY;
-  const geminiKey = import.meta.env.VITE_GEMINI_API_KEY;
-
-  // Primary source link from top retrieved chunk
   const topSource = retrievedChunks[0]?.sourceUrl
     ? {
         label: retrievedChunks[0].sourceLabel || 'View Verified Source',
@@ -38,9 +40,51 @@ export async function askParthCopilot(options: CopilotQueryOptions): Promise<RAG
       }
     : undefined;
 
+  const followUps = buildContextualFollowUps(retrievedChunks);
+
   // ----------------------------------------------------
-  // A. GROQ CLOUD INFERENCE (Sub-Second Latency with 120B / 20B Models)
+  // TIER 1: SERVERLESS BACKEND API (/api/chat)
   // ----------------------------------------------------
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5500);
+
+    const apiRes = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({
+        query,
+        chatHistory: chatHistory.slice(-6),
+        systemPrompt
+      })
+    });
+    clearTimeout(timeoutId);
+
+    if (apiRes.ok) {
+      const data = await apiRes.json();
+      if (data?.text) {
+        return {
+          text: data.text,
+          sourceLink: topSource,
+          suggestedFollowUps: followUps,
+          retrievedChunks,
+          providerUsed: data.providerUsed || 'groq',
+          latencyMs: data.latencyMs || Date.now() - startedAt
+        };
+      }
+    }
+  } catch {
+    // Expected in local Vite-only dev or offline environments — proceed cleanly to next tier
+  }
+
+  // ----------------------------------------------------
+  // TIER 2: OPTIONAL CLIENT-CONFIGURED PROVIDER KEYS
+  // ----------------------------------------------------
+  const groqKey = import.meta.env.VITE_GROQ_API_KEY;
+  const openRouterKey = import.meta.env.VITE_OPENROUTER_API_KEY;
+  const geminiKey = import.meta.env.VITE_GEMINI_API_KEY;
+
   if (groqKey && groqKey.trim() !== '') {
     try {
       const messages = [
@@ -56,14 +100,13 @@ export async function askParthCopilot(options: CopilotQueryOptions): Promise<RAG
           Authorization: `Bearer ${groqKey.trim()}`
         },
         body: JSON.stringify({
-          model: 'openai/gpt-oss-120b',
+          model: 'llama-3.3-70b-versatile',
           messages,
-          temperature: 0.3,
+          temperature: 0.25,
           max_tokens: 700
         })
       });
 
-      // If 120b model encounters any issue or rate limit, automatically fallback to 20b
       if (!res.ok) {
         res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
@@ -72,9 +115,9 @@ export async function askParthCopilot(options: CopilotQueryOptions): Promise<RAG
             Authorization: `Bearer ${groqKey.trim()}`
           },
           body: JSON.stringify({
-            model: 'openai/gpt-oss-20b',
+            model: 'openai/gpt-oss-120b',
             messages,
-            temperature: 0.3,
+            temperature: 0.25,
             max_tokens: 700
           })
         });
@@ -87,20 +130,18 @@ export async function askParthCopilot(options: CopilotQueryOptions): Promise<RAG
           return {
             text,
             sourceLink: topSource,
-            suggestedFollowUps: generateSmartFollowUps(query, retrievedChunks),
+            suggestedFollowUps: followUps,
             retrievedChunks,
-            providerUsed: 'groq'
+            providerUsed: 'groq',
+            latencyMs: Date.now() - startedAt
           };
         }
       }
-    } catch (err) {
-      console.warn('Groq inference fallback triggered:', err);
+    } catch {
+      // Fallback to next provider
     }
   }
 
-  // ----------------------------------------------------
-  // B. OPENROUTER INFERENCE
-  // ----------------------------------------------------
   if (openRouterKey && openRouterKey.trim() !== '') {
     try {
       const messages = [
@@ -118,7 +159,7 @@ export async function askParthCopilot(options: CopilotQueryOptions): Promise<RAG
         body: JSON.stringify({
           model: 'meta-llama/llama-3.3-70b-instruct',
           messages,
-          temperature: 0.3,
+          temperature: 0.25,
           max_tokens: 700
         })
       });
@@ -130,23 +171,21 @@ export async function askParthCopilot(options: CopilotQueryOptions): Promise<RAG
           return {
             text,
             sourceLink: topSource,
-            suggestedFollowUps: generateSmartFollowUps(query, retrievedChunks),
+            suggestedFollowUps: followUps,
             retrievedChunks,
-            providerUsed: 'openrouter'
+            providerUsed: 'openrouter',
+            latencyMs: Date.now() - startedAt
           };
         }
       }
-    } catch (err) {
-      console.warn('OpenRouter inference fallback triggered:', err);
+    } catch {
+      // Fallback to Gemini
     }
   }
 
-  // ----------------------------------------------------
-  // C. GOOGLE GEMINI INFERENCE
-  // ----------------------------------------------------
   if (geminiKey && geminiKey.trim() !== '') {
     try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiKey.trim()}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiKey.trim()}`;
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -158,7 +197,7 @@ export async function askParthCopilot(options: CopilotQueryOptions): Promise<RAG
             }
           ],
           generationConfig: {
-            temperature: 0.3,
+            temperature: 0.25,
             maxOutputTokens: 700
           }
         })
@@ -171,56 +210,24 @@ export async function askParthCopilot(options: CopilotQueryOptions): Promise<RAG
           return {
             text,
             sourceLink: topSource,
-            suggestedFollowUps: generateSmartFollowUps(query, retrievedChunks),
+            suggestedFollowUps: followUps,
             retrievedChunks,
-            providerUsed: 'gemini'
+            providerUsed: 'gemini',
+            latencyMs: Date.now() - startedAt
           };
         }
       }
-    } catch (err) {
-      console.warn('Gemini inference fallback triggered:', err);
+    } catch {
+      // Fallback to Local Grounded RAG
     }
   }
 
   // ----------------------------------------------------
-  // D. HIGH-PRECISION LOCAL GROUNDED RAG SYNTHESIZER
-  // (Zero API key required, 100% reliable, zero downtime)
+  // TIER 3: ENHANCED LOCAL GROUNDED RAG v3.0 SYNTHESIZER
   // ----------------------------------------------------
-  return synthesizeLocalGroundedRAGAnswer(query, retrievedChunks, preloadedProject);
-}
-
-/**
- * Dynamically computes relevant follow-up questions based on retrieved knowledge
- */
-function generateSmartFollowUps(query: string, chunks: RAGDocumentChunk[]): string[] {
-  const top = chunks[0];
-  if (!top) return ['What are his core technical skills?', 'Tell me about ProcuraX', 'How can I contact Parth?'];
-
-  if (top.category === 'project') {
-    return [
-      `What problem does ${top.title.split('—')[0]} solve?`,
-      'Tell me about his other Level 1 projects',
-      'What are Parth\'s full-stack & AI skills?'
-    ];
-  }
-  if (top.category === 'research') {
-    return [
-      'What was the sample size and methodology?',
-      'How does Trust mediate AI adoption in his paper?',
-      'Tell me about MarketScope.io'
-    ];
-  }
-  if (top.category === 'experience') {
-    return [
-      'What tools did he use at OASIS Infobyte?',
-      'Tell me about College Canteen Wastage Optimization',
-      'What is his education background at JAGSoM?'
-    ];
-  }
-
-  return [
-    'Tell me about ProcuraX and Supply Chain AI',
-    'What are his key certifications?',
-    'How do I schedule an interview with Parth?'
-  ];
+  const localResult = synthesizeLocalGroundedRAGAnswer(query, retrievedChunks, preloadedProject);
+  return {
+    ...localResult,
+    latencyMs: Date.now() - startedAt
+  };
 }

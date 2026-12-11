@@ -33,6 +33,9 @@ const PRESET_HUMAN_DIALOGUES: Record<string, string> = {
   spotify:
     "In my Spotify Enterprise project, I engineered a high-fidelity streaming architecture featuring Redux Toolkit global audio state, three-track predictive preloading for zero playback stutter, and integrated automated Stripe customer billing.",
 
+  certifications:
+    "I hold ninety-three unique verified credentials strictly ranked by importance across twenty high-impact, sixty core, and thirteen foundation tiers. These include ten-course IBM professional programs in RAG, Agentic AI, AI Product Management, and AI Development, the eight-course Microsoft Power BI Data Analyst PL-300 certificate, Google Project Management, Anthropic AI Fluency, Oracle Cloud Generative AI, McKinsey Forward, and HackerRank Advanced SQL.",
+
   oasis:
     "During my Business Analytics internship at OASIS Infobyte, I engineered interactive Tableau KPI executive dashboards and automated SQL extraction pipelines, transforming multi-million row datasets to optimize stock turnover and identify key revenue drivers.",
 
@@ -58,6 +61,7 @@ export function synthesizeHumanSpokenResponse(query: string, rawAnswer: string):
   if (combined.includes('pdf') || combined.includes('chat with pdf')) return PRESET_HUMAN_DIALOGUES['chat-with-pdf'];
   if (combined.includes('nexspace')) return PRESET_HUMAN_DIALOGUES.nexspace;
   if (combined.includes('spotify')) return PRESET_HUMAN_DIALOGUES.spotify;
+  if (combined.includes('certif') || combined.includes('power bi') || combined.includes('pl-300') || combined.includes('anthropic') || combined.includes('ibm rag') || combined.includes('mckinsey')) return PRESET_HUMAN_DIALOGUES.certifications;
   if (combined.includes('oasis') || combined.includes('internship')) return PRESET_HUMAN_DIALOGUES.oasis;
   if (combined.includes('why hire') || combined.includes('hire parth') || combined.includes('role') || combined.includes('who are you') || combined.includes('about')) return PRESET_HUMAN_DIALOGUES.hire;
   if (combined.includes('skill') || combined.includes('tech stack') || combined.includes('technologies')) return PRESET_HUMAN_DIALOGUES.skills;
