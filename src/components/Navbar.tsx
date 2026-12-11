@@ -24,12 +24,22 @@ export const Navbar: React.FC = () => {
             className="flex items-center gap-2.5 group cursor-pointer"
             title="Go to Main / Hero Section"
           >
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-white/10 ring-2 ring-sky-500/20 group-hover:ring-sky-500/60 shadow-md transition-all flex items-center justify-center flex-shrink-0">
-              <img
-                src="/parth-profile.jpg"
-                alt="Parth Ahuja"
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center flex-shrink-0">
+              <div
+                className="absolute -inset-0.5 rounded-full opacity-80 group-hover:opacity-100 blur-[1px] transition-opacity pointer-events-none"
+                style={{
+                  background: 'conic-gradient(from 0deg, #38bdf8, #818cf8, #34d399, #38bdf8)',
+                  animation: 'spin 5s linear infinite',
+                }}
               />
+              <div className="relative w-full h-full rounded-full overflow-hidden border border-[#07090E] bg-zinc-900 shadow-md">
+                <img
+                  src="/parth-profile.jpg"
+                  alt="Parth Ahuja"
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#07090E] shadow-[0_0_6px_#34d399] animate-pulse" />
             </div>
             <div>
               <span className="font-bold text-white tracking-tight group-hover:text-sky-400 transition-colors text-sm sm:text-base">

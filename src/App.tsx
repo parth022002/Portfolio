@@ -1,4 +1,5 @@
-import React, { useState, Suspense, lazy } from 'react';
+import React, { useState, Suspense, lazy, useEffect } from 'react';
+import { startAnimatedFavicon } from './utils/faviconAnimator';
 import { ScrollProgress } from './components/ScrollProgress';
 import { StarfieldCanvas } from './components/StarfieldCanvas';
 import { CursorSpotlight } from './components/CursorSpotlight';
@@ -31,6 +32,10 @@ export const App: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
   const [isAiOpen, setIsAiOpen] = useState(false);
   const [preloadedAiProject, setPreloadedAiProject] = useState<Project | null>(null);
+
+  useEffect(() => {
+    return startAnimatedFavicon();
+  }, []);
 
   const handleInspectSkillFromCert = (skillName: string) => {
     setSelectedSkill(skillName);
