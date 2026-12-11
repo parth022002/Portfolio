@@ -214,7 +214,7 @@ Key Contributions:
     id: 'why-hire-parth',
     category: 'hire_me',
     title: 'Why Hire Parth Ahuja? Key Differentiators for Engineering & Product Leaders',
-    keywords: ['why hire', 'interview', 'hire me', 'strengths', 'value', 'leadership', 'differentiator', 'full stack ai engineer', 'product strategist', 'business analyst'],
+    keywords: ['why hire', 'interview', 'hire me', 'strengths', 'value', 'leadership', 'differentiator', 'full stack ai engineer', 'product strategist', 'business analyst', 'yourself', 'introduce'],
     content: `Why Parth Ahuja stands out for High-Impact AI, Product Analytics, and Full-Stack Engineering teams:
 1. Rare Dual Competency: Combines Computer Science Engineering with a PGDM in Business Analytics (JAGSoM, Bengaluru). Writes production FastAPI/Next.js/LangGraph code AND models causal A/B tests, LTV retention, econometric PLS-SEM, and executive BRDs.
 2. Proven Builder Track Record: 30 verified systems shipped (22 live production demos, 28 GitHub repositories), led by MetricHawk (Next.js 15 + FastAPI experiment governance), ProcuraX (Agentic Supply Chain AI), MarketScope.io (Quant Valuation), and ProctorShield (WebRTC Computer Vision).
@@ -222,6 +222,36 @@ Key Contributions:
 4. Immediate Availability: Ready to contribute on day one across Bengaluru, hybrid, or global remote teams.`,
     sourceUrl: '#contact',
     sourceLabel: 'Contact Parth Directly'
+  },
+
+  // 13. PORTFOLIO CATALOG & ALL 30 PROJECTS SUMMARY
+  {
+    id: 'portfolio-catalog-summary',
+    category: 'project',
+    title: 'Complete Portfolio Catalog — 30 Verified Engineering & Analytics Systems',
+    keywords: ['all projects', 'list projects', 'flagships', 'level 1', 'how many projects', 'live demos', 'github repos', 'catalog', 'portfolio overview'],
+    content: `Parth has built and documented 30 verified systems (22 live production demos, 28 GitHub repositories):
+Level 1 Flagships: MetricHawk (Product Intelligence & Experiment Governance), ProcuraX (Agentic Supply Chain AI), MarketScope.io (Multi-Asset Investment Research), College Canteen Wastage Optimization (Operations/EOQ), Bengaluru Metro Yellow Line Crowd Management.
+Standout AI, Full-Stack & Data Systems: ProctorShield (WebRTC Computer Vision), Madirae & Co (Three.js 3D Spirits Platform), FoodCue (OCR Label Intelligence), UNNATI (Growth & Assessment Platform), RewindVerse (ML Training Replay), MaskedMind (Anonymous Campus SaaS), API HealthLab, Zentrix AI, TalentForge, Velixo, NeuroSync AI, VChat (WebRTC Video), RaagaWave, NexSpace (Next.js Social), Discord Clone, FlexConvert, LinkWay, and ShoeSavvy.`,
+    sourceUrl: '#projects',
+    sourceLabel: 'Browse All 30 Projects'
+  },
+
+  // 14. CONTACT, RESUME & AVAILABILITY
+  {
+    id: 'contact-resume-availability',
+    category: 'bio',
+    title: 'Contact Information, Résumé PDF & Hiring Availability',
+    keywords: ['contact', 'email', 'reach', 'phone', 'linkedin', 'github', 'resume', 'cv', 'download', 'availability', 'notice period', 'relocation', 'remote'],
+    content: `Direct Contact Details for Parth Ahuja:
+- Email: parth022002@gmail.com
+- Résumé PDF: Available directly at /resume.pdf
+- LinkedIn: https://www.linkedin.com/in/parth--ahuja/
+- GitHub: https://github.com/parth022002
+- Linktree: https://linktr.ee/parthahuja
+- Location & Availability: Based in Bengaluru, India; currently pursuing PGDM Business Analytics (Class of 2027) at JAGSoM; open to internships, full-time roles, hybrid, remote, and global relocation.`,
+    sourceUrl: '/resume.pdf',
+    sourceLabel: 'View Parth Résumé (PDF)'
   }
 ];
 

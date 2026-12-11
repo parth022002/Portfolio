@@ -131,6 +131,10 @@ export const App: React.FC = () => {
             isOpen={isAiOpen}
             onClose={() => setIsAiOpen(false)}
             preloadedProject={preloadedAiProject}
+            onSelectProjectById={(projectId) => {
+              setIsAiOpen(false);
+              handleSelectProjectById(projectId);
+            }}
           />
         </Suspense>
       )}

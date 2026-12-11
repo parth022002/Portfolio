@@ -16,10 +16,18 @@ import {
   MicOff,
   Copy,
   Check,
-  Award
+  Award,
+  Layers,
+  Server
 } from 'lucide-react';
-import { PORTFOLIO_DATA, Project } from '../data/portfolioData';
-import { askParthCopilot, ChatMessage } from '../services/aiService';
+import { Project } from '../data/portfolioData';
+import {
+  askParthCopilot,
+  analyzeJobDescription,
+  checkBackendHealth,
+  ChatMessage,
+  JDAnalysisOutput
+} from '../services/aiService';
 import { ParthAIAvatar } from './ParthAIAvatar';
 import { AIMeshState } from './ParthAIMesh';
 import { speechService } from '../services/speechService';
@@ -29,45 +37,42 @@ interface AICopilotDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   preloadedProject?: Project | null;
+  onSelectProjectById?: (projectId: string) => void;
 }
 
 interface Message {
   sender: 'user' | 'ai';
   text: string;
   sourceLink?: { label: string; url: string };
+  matchedProjectId?: string;
   suggestedFollowUps?: string[];
   providerUsed?: string;
   latencyMs?: number;
 }
 
-interface JDMatchResult {
-  score: number;
-  matchedSkills: string[];
-  recommendedProjects: { title: string; reason: string }[];
-  recommendedCerts: { title: string; issuer: string }[];
-}
-
 export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
   isOpen,
   onClose,
-  preloadedProject
+  preloadedProject,
+  onSelectProjectById
 }) => {
   const buildInitialGreeting = useCallback(
     (): Message => ({
       sender: 'ai',
       text: preloadedProject
-        ? `Hello! I am Parth's Agentic RAG Copilot. What would you like to know about **${preloadedProject.title}**? I have indexed its full architecture, business impact, key metrics, and source repository.`
-        : "Hello! I am Parth Ahuja's Agentic RAG Copilot v3.0. I am grounded across **30 verified engineering systems**, **93 importance-ranked certifications**, **100 ranked skills**, and my empirical FinTech research paper.\n\nAsk anything about my architectures, live deployments, certifications, or role fit!",
+        ? `Hello! I am Parth's Agentic RAG Copilot. What would you like to know about **${preloadedProject.title}**? I have indexed its end-to-end architecture, execution flow, business impact, and source repository.`
+        : "Hi! I am Parth Ahuja's AI Copilot v3.5. I am trained across all **30 verified systems**, **93 importance-ranked certifications**, **100 ranked skills**, and my empirical FinTech research paper.\n\nAsk how any project works under the hood, explore follow-ups, or run the Job Description Matcher!",
+      matchedProjectId: preloadedProject?.id,
       suggestedFollowUps: preloadedProject
         ? [
-            `What architecture powers ${preloadedProject.title}?`,
-            `What measurable business impact did ${preloadedProject.title} achieve?`,
-            'How does this connect to your other Level 1 systems?'
+            `How does ${preloadedProject.title}'s architecture work end-to-end?`,
+            `What measurable impact and metrics did ${preloadedProject.title} achieve?`,
+            'How does this compare to MetricHawk and ProcuraX?'
           ]
         : [
-            'Tell me about MetricHawk experiment governance',
-            'Walk me through your top 93 certifications',
-            'Explain your FinTech research paper (R² = 0.856)'
+            'How does MetricHawk prevent A/B false positives?',
+            'Show me all Level 1 Flagship projects',
+            'Walk me through your 93 verified certifications'
           ],
       providerUsed: 'local-rag'
     }),
@@ -85,28 +90,33 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [isListeningMic, setIsListeningMic] = useState<boolean>(false);
   const [speechSupported, setSpeechSupported] = useState<boolean>(false);
+  const [backendOnline, setBackendOnline] = useState<boolean>(false);
   const recognitionRef = useRef<any>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // Sync greeting when opening with a new preloadedProject
+  // Sync greeting when opened with a preloaded project + probe backend health
   useEffect(() => {
-    if (isOpen && preloadedProject) {
+    if (!isOpen) return;
+    if (preloadedProject) {
       setMessages([buildInitialGreeting()]);
     }
+    checkBackendHealth().then((health) => {
+      setBackendOnline(health.status === 'healthy');
+    });
   }, [isOpen, preloadedProject, buildInitialGreeting]);
 
-  // Detect Web Speech Recognition availability for voice input
+  // Detect Web Speech Recognition availability for hands-free questions
   useEffect(() => {
     const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     setSpeechSupported(Boolean(SpeechRec));
   }, []);
 
-  // Auto-scroll to bottom of messages
+  // Auto-scroll to latest message
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
 
-  // Lock body scroll when drawer is open and stop speech / mic on unmount
+  // Lock body scroll when drawer is open and stop audio/mic on close
   useEffect(() => {
     if (!isOpen) return;
     const originalOverflow = document.body.style.overflow;
@@ -175,16 +185,19 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
 
   const handlePlayExecutivePitch = useCallback(() => {
     const pitchText =
-      "Hi! I am Parth Ahuja, a Full-Stack AI Engineer with an academic foundation in Business Analytics from JAGSoM. I specialize in building production-grade Agentic AI systems, product intelligence and experiment-governance platforms, and low-latency computer vision platforms like MetricHawk, ProcuraX, and ProctorShield. Across 30 verified software deployments and 93 industry certifications, I focus on scalable software architecture and measurable business impact. Feel free to ask me anything about my codebases, research, or hiring availability!";
+      "Hi! I am Parth Ahuja, a Full-Stack AI Engineer with an academic foundation in Business Analytics from JAGSoM. I specialize in building production-grade Agentic AI systems, product intelligence and experiment-governance platforms, and low-latency computer vision platforms like MetricHawk, ProcuraX, and ProctorShield. Across 30 verified software deployments and 93 industry certifications, I focus on scalable software architecture and measurable business impact. Feel free to ask me anything about how my projects work, my research, or hiring availability!";
     handleSpeakMessage(pitchText, -1);
   }, [handleSpeakMessage]);
 
   const handleCopyMessage = useCallback((text: string, idx: number) => {
     const cleanText = text.replace(/\*\*/g, '');
-    navigator.clipboard?.writeText(cleanText).then(() => {
-      setCopiedIdx(idx);
-      setTimeout(() => setCopiedIdx(null), 1800);
-    }).catch(() => {});
+    navigator.clipboard
+      ?.writeText(cleanText)
+      .then(() => {
+        setCopiedIdx(idx);
+        setTimeout(() => setCopiedIdx(null), 1800);
+      })
+      .catch(() => {});
   }, []);
 
   const handleResetChat = useCallback(() => {
@@ -197,7 +210,8 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
 
   // JD Matcher State
   const [jdText, setJdText] = useState('');
-  const [jdResult, setJdResult] = useState<JDMatchResult | null>(null);
+  const [isAnalyzingJD, setIsAnalyzingJD] = useState(false);
+  const [jdResult, setJdResult] = useState<JDAnalysisOutput | null>(null);
 
   if (!isOpen) return null;
 
@@ -217,7 +231,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
 
     try {
       const history: ChatMessage[] = messages
-        .slice(-5)
+        .slice(-6)
         .map((m) => ({
           role: m.sender === 'user' ? 'user' : 'assistant',
           content: m.text
@@ -235,6 +249,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
           sender: 'ai',
           text: result.text,
           sourceLink: result.sourceLink,
+          matchedProjectId: result.matchedProjectId,
           suggestedFollowUps: result.suggestedFollowUps,
           providerUsed: result.providerUsed,
           latencyMs: result.latencyMs
@@ -276,8 +291,8 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
         ...prev,
         {
           sender: 'ai',
-          text: "I encountered an issue retrieving that information. You can ask directly about my projects (MetricHawk, ProcuraX, MarketScope, ProctorShield), my 93 certifications, or my technical skills.",
-          suggestedFollowUps: ['Tell me about MetricHawk', 'Tell me about ProcuraX', 'What are your core skills?']
+          text: "I encountered an issue retrieving that information. You can ask directly about how MetricHawk, ProcuraX, MarketScope, or any of my 30 systems work.",
+          suggestedFollowUps: ['How does MetricHawk work?', 'How does ProcuraX work?', 'What are your core skills?']
         }
       ]);
     } finally {
@@ -318,91 +333,21 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
     recognition.start();
   };
 
-  // Dynamic JD Matcher evaluating across ALL 100 ranked skills, 30 projects, and 93 certificates
-  const handleAnalyzeJD = () => {
+  const handleAnalyzeJD = async () => {
     if (!jdText.trim()) return;
-    const lower = jdText.toLowerCase();
-
-    // 1. Match against rankedSkills + core technical phrases
-    const cleanSkill = (s: string) => s.toLowerCase().replace(/\s*\(.*?\)\s*/g, '').trim();
-    const extraTerms = [
-      'next.js', 'fastapi', 'react', 'typescript', 'python', 'sql', 'postgresql', 'power bi',
-      'tableau', 'excel', 'a/b testing', 'ab testing', 'experimentation', 'rag', 'langchain',
-      'langgraph', 'genai', 'generative ai', 'machine learning', 'tensorflow', 'opencv',
-      'webrtc', 'product management', 'business analysis', 'supply chain', 'kpi', 'agile', 'scrum'
-    ];
-
-    const matchedSet = new Set<string>();
-    PORTFOLIO_DATA.rankedSkills.forEach((sk) => {
-      const cleaned = cleanSkill(sk.name);
-      if (cleaned.length >= 2 && lower.includes(cleaned)) {
-        matchedSet.add(sk.name.toUpperCase());
-      }
-    });
-    extraTerms.forEach((term) => {
-      if (lower.includes(term)) {
-        matchedSet.add(term.toUpperCase());
-      }
-    });
-
-    const matchedSkills = Array.from(matchedSet).slice(0, 12);
-    const score = Math.min(98, Math.max(76, 66 + matchedSkills.length * 4));
-
-    // 2. Score all 30 projects dynamically
-    const scoredProjects = PORTFOLIO_DATA.projects
-      .map((p) => {
-        let pScore = p.importanceLevel === 'Level 1' ? 2 : 0;
-        const hits: string[] = [];
-        const hay = `${p.title} ${p.tagline} ${p.technicalSummary} ${p.techStack.join(' ')} ${p.relatedSkills.join(' ')}`.toLowerCase();
-        matchedSkills.forEach((ms) => {
-          const term = cleanSkill(ms);
-          if (term.length >= 2 && hay.includes(term)) {
-            pScore += 4;
-            if (hits.length < 3) hits.push(ms);
-          }
-        });
-        return { project: p, score: pScore, hits };
-      })
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 3)
-      .map((item) => ({
-        title: `${item.project.title} — ${item.project.tagline}`,
-        reason:
-          item.hits.length > 0
-            ? `Matches ${item.hits.join(', ')}`
-            : `${item.project.importanceLevel || 'Featured'} ${item.project.category} flagship`
-      }));
-
-    // 3. Score top High/Medium certificates dynamically
-    const scoredCerts = PORTFOLIO_DATA.certificates
-      .map((c) => {
-        let cScore = c.importance === 'High' ? 3 : c.importance === 'Medium' ? 1 : 0;
-        const hay = `${c.title} ${c.issuer} ${c.category} ${c.skills.join(' ')} ${c.description || ''}`.toLowerCase();
-        matchedSkills.forEach((ms) => {
-          const term = cleanSkill(ms);
-          if (term.length >= 2 && hay.includes(term)) cScore += 3;
-        });
-        return { cert: c, score: cScore };
-      })
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 3)
-      .map((item) => ({
-        title: item.cert.title,
-        issuer: item.cert.issuer
-      }));
-
-    setJdResult({
-      score,
-      matchedSkills: matchedSkills.length > 0 ? matchedSkills : ['BUSINESS ANALYTICS', 'PYTHON', 'SQL', 'AI SYSTEMS'],
-      recommendedProjects: scoredProjects,
-      recommendedCerts: scoredCerts
-    });
+    setIsAnalyzingJD(true);
+    try {
+      const analysis = await analyzeJobDescription(jdText);
+      setJdResult(analysis);
+    } finally {
+      setIsAnalyzingJD(false);
+    }
   };
 
-  // Helper to format text with bold spans
+  // Helper to format text with bold & italic spans cleanly
   const formatText = (content: string) => {
     return content.split('\n').map((line, lineIdx) => {
-      const parts = line.split(/(\*\*.*?\*\*)/g);
+      const parts = line.split(/(\*\*.*?\*\*|\*[^*]+\*)/g);
       return (
         <span key={lineIdx} className="block min-h-[1.25em]">
           {parts.map((part, partIdx) => {
@@ -411,6 +356,13 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                 <strong key={partIdx} className="text-white font-semibold">
                   {part.slice(2, -2)}
                 </strong>
+              );
+            }
+            if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+              return (
+                <em key={partIdx} className="text-sky-200 not-italic font-medium">
+                  {part.slice(1, -1)}
+                </em>
               );
             }
             return part;
@@ -423,19 +375,19 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
   const getProviderLabel = (provider?: string) => {
     switch (provider) {
       case 'groq':
-        return 'Groq Cloud LLM';
+        return 'Groq Neural LLM';
       case 'openrouter':
         return 'OpenRouter LLM';
       case 'gemini':
         return 'Gemini AI';
       default:
-        return 'Grounded RAG v3.0';
+        return 'Grounded RAG v3.5';
     }
   };
 
   return (
     <>
-      {/* Floating Backdrop Scrim with High-Grade Gaussian Blur */}
+      {/* Floating Backdrop Scrim */}
       <div
         className="fixed inset-0 z-50 bg-black/65 backdrop-blur-md transition-opacity"
         onClick={() => {
@@ -466,10 +418,16 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                 <h3 className="text-sm font-bold text-white flex items-center gap-1.5 tracking-tight">
                   <span>Parth AI Copilot</span>
                   <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse" />
+                  {backendOnline && (
+                    <span className="hidden xs:inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-[9px] font-mono text-emerald-300">
+                      <Server className="w-2.5 h-2.5" />
+                      API LIVE
+                    </span>
+                  )}
                 </h3>
                 <span className="text-[11px] text-zinc-400 font-mono flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-                  <span>30 Systems • 93 Certs • Hybrid RAG 3.0</span>
+                  <span>30 Systems • 93 Certs • Hybrid RAG 3.5</span>
                 </span>
               </div>
             </div>
@@ -555,18 +513,16 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                               {getProviderLabel(m.providerUsed)}
                             </span>
-                            {typeof m.latencyMs === 'number' && (
-                              <span>{m.latencyMs}ms</span>
-                            )}
+                            {typeof m.latencyMs === 'number' && <span>{m.latencyMs}ms</span>}
                           </div>
                         )}
 
                         <div className="space-y-1">{formatText(m.text)}</div>
 
-                        {/* Audio Listen / Copy + External source link */}
+                        {/* Actions: Listen + Copy + Interactive Project Modal + External Source */}
                         {m.sender === 'ai' && (
                           <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap">
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex items-center gap-1.5 flex-wrap">
                               <button
                                 onClick={() => handleSpeakMessage(m.text, idx)}
                                 aria-label={activeSpeakingIdx === idx ? 'Stop voice' : 'Listen to response'}
@@ -579,7 +535,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                                 {activeSpeakingIdx === idx ? (
                                   <>
                                     <Square className="w-3 h-3 fill-current text-sky-400" />
-                                    <span>Stop Voice</span>
+                                    <span>Stop</span>
                                   </>
                                 ) : (
                                   <>
@@ -604,6 +560,19 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                                   <Copy className="w-3 h-3" />
                                 )}
                               </button>
+
+                              {m.matchedProjectId && onSelectProjectById && (
+                                <button
+                                  onClick={() => {
+                                    speechService.stop();
+                                    onSelectProjectById(m.matchedProjectId!);
+                                  }}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-300 hover:text-white border border-indigo-400/35 transition-all cursor-pointer active:scale-95"
+                                >
+                                  <Layers className="w-3 h-3" />
+                                  <span>Case Study</span>
+                                </button>
+                              )}
                             </div>
 
                             {m.sourceLink && (
@@ -629,19 +598,22 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                     </div>
 
                     {/* Interactive Suggested Follow-Up Chips on latest AI response */}
-                    {m.sender === 'ai' && idx === messages.length - 1 && m.suggestedFollowUps && m.suggestedFollowUps.length > 0 && (
-                      <div className="pl-9 flex flex-wrap gap-1.5 pt-1 max-w-[92%]">
-                        {m.suggestedFollowUps.map((f, fIdx) => (
-                          <button
-                            key={fIdx}
-                            onClick={() => handleSend(f)}
-                            className="px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 hover:border-sky-400/50 text-sky-300 hover:text-white text-[10.5px] font-medium transition-all cursor-pointer active:scale-95 text-left"
-                          >
-                            ↳ {f}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                    {m.sender === 'ai' &&
+                      idx === messages.length - 1 &&
+                      m.suggestedFollowUps &&
+                      m.suggestedFollowUps.length > 0 && (
+                        <div className="pl-9 flex flex-wrap gap-1.5 pt-1 max-w-[92%]">
+                          {m.suggestedFollowUps.map((f, fIdx) => (
+                            <button
+                              key={fIdx}
+                              onClick={() => handleSend(f)}
+                              className="px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 hover:border-sky-400/50 text-sky-300 hover:text-white text-[10.5px] font-medium transition-all cursor-pointer active:scale-95 text-left"
+                            >
+                              ↳ {f}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                   </div>
                 ))}
 
@@ -663,11 +635,11 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
               {/* Quick Modern Capability Chips */}
               <div className="px-4 py-1.5 flex items-center gap-2 overflow-x-auto no-scrollbar mask-fade-edges">
                 {[
-                  { label: '🦅 MetricHawk Governance', prompt: 'Tell me about MetricHawk and its 5-stage experiment governance pipeline' },
-                  { label: '⚡ ProcuraX Multi-Agent', prompt: 'Tell me about ProcuraX and its supply chain architecture' },
-                  { label: '🎓 93 Certs & Power BI', prompt: 'Tell me about your IBM, Microsoft Power BI PL-300, and Anthropic certifications' },
-                  { label: '📊 AI Advisory Research', prompt: 'Explain your empirical research paper on AI advisory adoption' },
-                  { label: '🛡️ ProctorShield Vision', prompt: 'Tell me about ProctorShield and real-time computer vision' },
+                  { label: '🦅 How MetricHawk Works', prompt: 'How does MetricHawk work end-to-end?' },
+                  { label: '⚡ How ProcuraX Works', prompt: 'How does ProcuraX work and what architecture does it use?' },
+                  { label: '🏆 93 Certs & Power BI', prompt: 'Walk me through your IBM, Microsoft Power BI PL-300, and Anthropic certifications' },
+                  { label: '📊 AI Research Paper', prompt: 'Explain your empirical research paper on AI advisory adoption' },
+                  { label: '🛡️ ProctorShield Vision', prompt: 'How does ProctorShield computer vision work?' },
                   { label: '💼 Why Hire Parth?', prompt: 'Why hire Parth Ahuja as a Full-Stack AI Engineer?' }
                 ].map((chip, cIdx) => (
                   <button
@@ -717,7 +689,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                  placeholder={isListeningMic ? 'Listening to your voice...' : 'Ask about my 30 projects, 93 certs, or BA skills...'}
+                  placeholder={isListeningMic ? 'Listening to your voice...' : 'Ask how any project works, skills, or certs...'}
                   className="flex-1 px-4 py-3 rounded-2xl bg-zinc-900/60 backdrop-blur-2xl border border-white/10 text-xs text-white placeholder-zinc-400 focus:outline-none focus:border-sky-400/80 focus:ring-1 focus:ring-sky-400/50 transition-all"
                 />
                 <button
@@ -730,7 +702,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
               </div>
             </div>
           ) : (
-            /* Dynamic JD Matcher Tab */
+            /* Backend-Connected Dynamic JD Matcher Tab */
             <div className="flex-1 p-5 overflow-y-auto space-y-4 text-xs">
               <div className="p-4 rounded-2xl bg-sky-950/20 border border-sky-500/20 text-zinc-300 space-y-1.5 backdrop-blur-md">
                 <div className="font-bold text-sky-400 flex items-center gap-1.5">
@@ -738,7 +710,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                   <span>Recruiter Role Alignment & Evidence Engine</span>
                 </div>
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
-                  Paste any Job Description to dynamically score alignment across Parth's 100 ranked skills, 30 systems, and 93 verified credentials.
+                  Paste any Job Description to evaluate role fit across Parth's 100 ranked skills, 30 systems, and 93 verified credentials.
                 </p>
               </div>
 
@@ -752,10 +724,11 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
 
               <button
                 onClick={handleAnalyzeJD}
-                className="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-semibold transition-all shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                disabled={isAnalyzingJD || !jdText.trim()}
+                className="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 disabled:opacity-50 text-white font-semibold transition-all shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
-                <Sparkles className="w-4 h-4" />
-                <span>Analyze Role Fit & Evidence</span>
+                <Sparkles className={`w-4 h-4 ${isAnalyzingJD ? 'animate-spin' : ''}`} />
+                <span>{isAnalyzingJD ? 'Evaluating Fit Across 30 Systems...' : 'Analyze Role Fit & Evidence'}</span>
               </button>
 
               {jdResult && (
@@ -764,6 +737,11 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                     <span className="font-mono text-zinc-400">Role Alignment Score</span>
                     <span className="text-xl font-bold font-mono text-emerald-400">{jdResult.score}%</span>
                   </div>
+
+                  {/* AI Executive Alignment Summary */}
+                  <p className="text-[11.5px] text-zinc-200 leading-relaxed bg-white/[0.03] p-3 rounded-xl border border-white/5">
+                    {jdResult.executiveSummary}
+                  </p>
 
                   <div>
                     <span className="text-[11px] font-mono text-zinc-400 block mb-1.5">Matched Competencies:</span>
@@ -777,16 +755,24 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                   </div>
 
                   <div>
-                    <span className="text-[11px] font-mono text-zinc-400 block mb-1.5">Top Matching Projects:</span>
+                    <span className="text-[11px] font-mono text-zinc-400 block mb-1.5">Top Matching Projects (Click to Inspect):</span>
                     <div className="space-y-1.5">
                       {jdResult.recommendedProjects.map((p, i) => (
-                        <div key={i} className="p-2 rounded-xl bg-black/30 border border-white/5 text-zinc-200 text-[11px] space-y-0.5">
-                          <div className="flex items-center gap-1.5 font-semibold text-white">
-                            <ArrowRight className="w-3 h-3 text-sky-400 shrink-0" />
-                            <span>{p.title}</span>
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => onSelectProjectById?.(p.id)}
+                          className="w-full text-left p-2.5 rounded-xl bg-black/35 hover:bg-sky-500/10 border border-white/5 hover:border-sky-400/35 text-zinc-200 text-[11px] space-y-0.5 transition-all cursor-pointer group"
+                        >
+                          <div className="flex items-center justify-between gap-1.5 font-semibold text-white group-hover:text-sky-300">
+                            <span className="flex items-center gap-1.5">
+                              <ArrowRight className="w-3 h-3 text-sky-400 shrink-0" />
+                              <span>{p.title}</span>
+                            </span>
+                            <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 shrink-0" />
                           </div>
                           <div className="pl-4.5 text-[10px] text-zinc-400 font-mono">{p.reason}</div>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </div>

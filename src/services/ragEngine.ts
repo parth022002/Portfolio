@@ -4,15 +4,21 @@ import { Project, PORTFOLIO_DATA } from '../data/portfolioData';
 export interface RAGAnswerResult {
   text: string;
   sourceLink?: { label: string; url: string };
+  matchedProjectId?: string;
   suggestedFollowUps: string[];
   retrievedChunks: RAGDocumentChunk[];
   providerUsed: 'groq' | 'openrouter' | 'gemini' | 'local-rag';
   latencyMs?: number;
 }
 
+export interface SimpleChatTurn {
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+}
+
 const STOP_WORDS = new Set([
   'the', 'is', 'at', 'which', 'on', 'and', 'or', 'for', 'to', 'of', 'in', 'with',
-  'about', 'tell', 'me', 'what', 'how', 'why', 'parth', 'ahuja', 'your', 'you', 'his', 'are'
+  'about', 'tell', 'me', 'what', 'how', 'why', 'parth', 'ahuja', 'your', 'you', 'his', 'are', 'does', 'did', 'work'
 ]);
 
 /**
@@ -27,51 +33,107 @@ function tokenize(text: string): string[] {
 }
 
 /**
- * Expand common abbreviations and domain synonyms so short queries still match deeply
+ * Expand common abbreviations and domain synonyms so short queries match deeply
  */
 function expandQueryConcepts(qLower: string): string[] {
   const extra: string[] = [];
   if (qLower.includes('mba') || qLower.includes('pgdm') || qLower.includes('college') || qLower.includes('degree')) {
     extra.push('jagsom', 'education', 'business analytics', 'gtu');
   }
-  if (qLower.includes('a/b') || qLower.includes('ab test') || qLower.includes('experiment') || qLower.includes('metrics')) {
+  if (qLower.includes('a/b') || qLower.includes('ab test') || qLower.includes('experiment') || qLower.includes('metrics') || qLower.includes('telemetry')) {
     extra.push('metrichawk', 'srm', 'cuped', 'msprt', 'attribution');
   }
   if (qLower.includes('cert') || qLower.includes('credential') || qLower.includes('coursera') || qLower.includes('ibm') || qLower.includes('microsoft')) {
     extra.push('certifications', 'certificates', 'power bi', 'rag', 'product management');
   }
   if (qLower.includes('contact') || qLower.includes('email') || qLower.includes('reach') || qLower.includes('resume') || qLower.includes('cv')) {
-    extra.push('parth ahuja', 'hire', 'why hire');
+    extra.push('contact', 'resume', 'parth022002@gmail.com');
   }
-  if (qLower.includes('intern') || qLower.includes('work') || qLower.includes('job') || qLower.includes('company')) {
+  if (qLower.includes('intern') || qLower.includes('work history') || qLower.includes('job') || qLower.includes('company')) {
     extra.push('oasis infobyte', 'creart', 'internsavy', 'experience');
+  }
+  if (qLower.includes('all projects') || qLower.includes('list project') || qLower.includes('level 1') || qLower.includes('flagship')) {
+    extra.push('catalog', 'portfolio', 'level 1', 'live demos');
   }
   return extra;
 }
 
 /**
+ * Resolves which project (out of all 30) is currently in focus using explicit query mentions,
+ * recent chat history (for multi-turn "how does it work?" / "what stack?" follow-ups), or preloadedProject.
+ */
+export function resolveActiveProject(
+  query: string,
+  chatHistory: SimpleChatTurn[] = [],
+  preloadedProject?: Project | null
+): Project | undefined {
+  const qLower = query.toLowerCase();
+
+  // 1. Direct mention in current query
+  for (const p of PORTFOLIO_DATA.projects) {
+    const titleLower = p.title.toLowerCase();
+    const idLower = p.id.toLowerCase();
+    const shortName = titleLower.split('.')[0].split('&')[0].trim();
+    if (
+      qLower.includes(titleLower) ||
+      qLower.includes(idLower) ||
+      (shortName.length >= 4 && qLower.includes(shortName))
+    ) {
+      return p;
+    }
+  }
+
+  // 2. Ambiguous pronoun follow-up ("how does it work?", "its architecture", "security", "metrics", "stack")
+  const isFollowUp =
+    /\b(it|its|this|that|the project|the system|architecture|work|works|working|security|tests|testing|stack|metrics|impact|problem|demo|repo)\b/i.test(
+      qLower
+    );
+
+  if (isFollowUp && chatHistory.length > 0) {
+    for (let i = chatHistory.length - 1; i >= Math.max(0, chatHistory.length - 5); i--) {
+      const turnText = chatHistory[i].content.toLowerCase();
+      for (const p of PORTFOLIO_DATA.projects) {
+        const titleLower = p.title.toLowerCase();
+        const shortName = titleLower.split('.')[0].split('&')[0].trim();
+        if (turnText.includes(titleLower) || (shortName.length >= 4 && turnText.includes(shortName))) {
+          return p;
+        }
+      }
+    }
+  }
+
+  // 3. Fallback to preloadedProject only if query asks project-level follow-up
+  if (preloadedProject && isFollowUp) {
+    return preloadedProject;
+  }
+
+  return undefined;
+}
+
+/**
  * High-precision hybrid BM25 + keyword + concept-boost semantic retrieval engine
- * Matches user queries across all 30 projects, 93 certificates, 100 skills, journey, and research
  */
 export function retrieveRelevantChunks(
   query: string,
   topK = 5,
-  preloadedProject?: Project | null
+  preloadedProject?: Project | null,
+  chatHistory: SimpleChatTurn[] = []
 ): RAGDocumentChunk[] {
   const qLower = query.toLowerCase();
   const baseTokens = tokenize(query);
   const expandedTokens = expandQueryConcepts(qLower).flatMap((t) => tokenize(t));
   const queryTokens = Array.from(new Set([...baseTokens, ...expandedTokens]));
+  const activeProj = resolveActiveProject(query, chatHistory, preloadedProject);
 
   const scored = RAG_KNOWLEDGE_CORPUS.map((chunk) => {
     let score = 0;
 
-    // 0. Preloaded Project Context Affinity
-    if (preloadedProject && chunk.projectId === preloadedProject.id) {
-      score += 75;
+    if (activeProj && chunk.projectId === activeProj.id) {
+      score += 80;
+    } else if (preloadedProject && chunk.projectId === preloadedProject.id) {
+      score += 45;
     }
 
-    // 1. Exact title & keyword phrase matching
     if (qLower.includes(chunk.title.toLowerCase())) {
       score += 55;
     }
@@ -83,7 +145,6 @@ export function retrieveRelevantChunks(
       }
     }
 
-    // 2. Token overlap across title, keywords, and body
     const titleKeywordTokens = new Set([
       ...tokenize(chunk.title),
       ...chunk.keywords.flatMap((k) => tokenize(k))
@@ -91,81 +152,20 @@ export function retrieveRelevantChunks(
 
     const contentLower = chunk.content.toLowerCase();
     for (const t of queryTokens) {
-      if (titleKeywordTokens.has(t)) {
-        score += 10;
-      }
-      if (contentLower.includes(t)) {
-        score += 3;
-      }
+      if (titleKeywordTokens.has(t)) score += 10;
+      if (contentLower.includes(t)) score += 3;
     }
 
-    // 3. Domain Concept Boosting for core entities
-    if (
-      (qLower.includes('metrichawk') || qLower.includes('product intelligence') || qLower.includes('srm') || qLower.includes('cuped') || qLower.includes('cupac') || qLower.includes('msprt') || qLower.includes('attribution') || qLower.includes('claim verifier') || qLower.includes('ltv') || qLower.includes('telemetry')) &&
-      chunk.id === 'project-metrichawk'
-    ) {
-      score += 60;
-    }
-    if (
-      (qLower.includes('procurax') || qLower.includes('supply chain') || qLower.includes('bom')) &&
-      chunk.id === 'project-procurax'
-    ) {
-      score += 60;
-    }
-    if (
-      (qLower.includes('marketscope') || qLower.includes('investment') || qLower.includes('valuation') || qLower.includes('dupont')) &&
-      chunk.id === 'project-marketscope'
-    ) {
-      score += 60;
-    }
-    if (
-      (qLower.includes('proctorshield') || qLower.includes('vision') || qLower.includes('proctor') || qLower.includes('exam')) &&
-      chunk.id === 'project-proctorshield'
-    ) {
-      score += 60;
-    }
-    if (
-      (qLower.includes('research') || qLower.includes('paper') || qLower.includes('adoption') || qLower.includes('utaut') || qLower.includes('pls-sem')) &&
-      chunk.id === 'research-paper-ai-advisory'
-    ) {
-      score += 60;
-    }
-    if (
-      (qLower.includes('canteen') || qLower.includes('wastage') || qLower.includes('food waste')) &&
-      chunk.id === 'capstone-canteen-wastage'
-    ) {
-      score += 55;
-    }
-    if (
-      (qLower.includes('metro') || qLower.includes('crowd') || qLower.includes('queue') || qLower.includes('yellow line')) &&
-      chunk.id === 'capstone-metro-queue'
-    ) {
-      score += 55;
-    }
-    if (
-      (qLower.includes('oasis') || qLower.includes('infobyte')) &&
-      chunk.id === 'internship-oasis-infobyte'
-    ) {
-      score += 55;
-    }
-    if (
-      (qLower.includes('certificate') || qLower.includes('certification') || qLower.includes('credential') || qLower.includes('pl-300') || qLower.includes('anthropic') || qLower.includes('mckinsey')) &&
-      chunk.id === 'certifications-overview'
-    ) {
-      score += 45;
-    }
-    if (
-      (qLower.includes('why') || qLower.includes('hire') || qLower.includes('role') || qLower.includes('interview')) &&
-      chunk.id === 'why-hire-parth'
-    ) {
-      score += 45;
-    }
-    if (
-      (qLower.includes('skill') || qLower.includes('tech stack') || qLower.includes('technologies')) &&
-      chunk.id === 'skills-technical-inventory'
-    ) {
-      score += 45;
-    }
+    // Concept boosts
+    if ((qLower.includes('metrichawk') || qLower.includes('srm') || qLower.includes('cuped') || qLower.includes('msprt')) && chunk.id === 'project-metrichawk') score += 60;
+    if ((qLower.includes('procurax') || qLower.includes('supply chain') || qLower.includes('bom')) && chunk.id === 'project-procurax') score += 60;
+    if ((qLower.includes('marketscope') || qLower.includes('valuation') || qLower.includes('dupont')) && chunk.id === 'project-marketscope') score += 60;
+    if ((qLower.includes('proctor') || qLower.includes('vision') || qLower.includes('exam')) && chunk.id === 'project-proctorshield') score += 60;
+    if ((qLower.includes('research') || qLower.includes('paper') || qLower.includes('pls-sem')) && chunk.id === 'research-paper-ai-advisory') score += 60;
+    if ((qLower.includes('certificate') || qLower.includes('certification') || qLower.includes('power bi') || qLower.includes('pl-300')) && chunk.id === 'certifications-overview') score += 50;
+    if ((qLower.includes('contact') || qLower.includes('email') || qLower.includes('resume')) && chunk.id === 'contact-resume-availability') score += 65;
+    if ((qLower.includes('why') || qLower.includes('hire') || qLower.includes('introduce') || qLower.includes('yourself')) && chunk.id === 'why-hire-parth') score += 50;
+    if ((qLower.includes('all project') || qLower.includes('list project') || qLower.includes('flagship')) && chunk.id === 'portfolio-catalog-summary') score += 55;
 
     return { chunk, score };
   });
@@ -180,9 +180,19 @@ export function retrieveRelevantChunks(
 }
 
 /**
- * Generates contextual follow-up prompts tailored to the retrieved topic
+ * Generates contextual follow-up prompts tailored to the active topic
  */
-export function buildContextualFollowUps(chunks: RAGDocumentChunk[]): string[] {
+export function buildContextualFollowUps(chunks: RAGDocumentChunk[], activeProject?: Project): string[] {
+  if (activeProject) {
+    return [
+      `How does ${activeProject.title}'s architecture work end-to-end?`,
+      `What measurable impact and metrics did ${activeProject.title} achieve?`,
+      activeProject.id === 'metrichawk'
+        ? 'How does MetricHawk secure data & prevent AI hallucinations?'
+        : 'Tell me about MetricHawk vs ProcuraX'
+    ];
+  }
+
   const top = chunks[0];
   if (!top) {
     return [
@@ -192,20 +202,6 @@ export function buildContextualFollowUps(chunks: RAGDocumentChunk[]): string[] {
     ];
   }
 
-  if (top.id === 'project-metrichawk') {
-    return [
-      'How does MetricHawk prevent A/B false positives?',
-      'Tell me about ProcuraX multi-agent supply chain AI',
-      'What Power BI & analytics certifications do you hold?'
-    ];
-  }
-  if (top.category === 'project') {
-    return [
-      'What problem & architecture power MetricHawk?',
-      'How does this integrate with your tech stack?',
-      'Explain your FinTech empirical research paper'
-    ];
-  }
   if (top.category === 'research') {
     return [
       'How did Trust mediate AI adoption (VAF 80.5%)?',
@@ -224,187 +220,278 @@ export function buildContextualFollowUps(chunks: RAGDocumentChunk[]): string[] {
     return [
       'What dashboards did you build at OASIS Infobyte?',
       'Tell me about your PGDM coursework at JAGSoM',
-      'Which production AI systems have you deployed?'
+      'Show me your Level 1 Flagship projects'
     ];
   }
 
   return [
-    'Tell me about MetricHawk & ProcuraX',
+    'How does MetricHawk prevent A/B false positives?',
     'Walk me through your 93 verified certifications',
-    'Why hire Parth Ahuja for an AI / Analytics role?'
+    'How can I contact Parth or download his résumé?'
   ];
 }
 
 /**
- * Builds the strict, grounded System Prompt injecting retrieved RAG context
+ * Builds strict, grounded System Prompt injecting retrieved RAG context + formatting guardrails
  */
 export function buildRAGSystemPrompt(retrievedChunks: RAGDocumentChunk[]): string {
   const contextString = retrievedChunks
     .map((chunk, idx) => `### DOCUMENT [${idx + 1}]: ${chunk.title}\n${chunk.content}`)
     .join('\n\n---\n\n');
 
-  return `You are Parth Ahuja answering directly in the first person ("I", "my work", "my research", "my architecture") as an elite Full-Stack AI Engineer and Business Analytics Strategist based in Bengaluru, India.
+  return `You are Parth Ahuja answering directly in the first person ("I", "my work", "my research", "my architecture") as a Full-Stack AI Engineer and Business Analytics Strategist based in Bengaluru, India.
 
 YOUR MISSION:
-Answer questions from recruiters, hiring managers, tech leads, and founders as Parth himself. Your answers must feel like a thoughtful, articulate, high-caliber human engineer speaking naturally and confidently in an interview or technical conversation.
+Answer questions from recruiters, hiring managers, tech leads, and founders as Parth himself. Sound like an articulate, confident, thoughtful human engineer in a live technical interview.
 
-SPEAKING STYLE & HUMAN COMMUNICATION RULES:
-1. ALWAYS speak in the first person ("I built...", "In my research paper...", "My architecture uses..."). NEVER talk about Parth in the third person or say "Based on Parth's records".
-2. Write in smooth, continuous, concise human paragraphs (around 2-3 paragraphs max). Avoid robotic bullet headers like "• System Overview:" or "• Verified Architecture:". Weave stack details, problem statements, and verified metrics into natural conversational sentences.
-3. Be data-dense and technically precise: quote verified numbers only from the documents below (e.g. 30 systems, 93 unique credentials, R² = 0.856, 38 Next.js routes, 71 tests, 99.4% recall, sub-140ms latency).
-4. Keep the tone executive, confident, approachable, and crystal clear.
-5. Base all facts strictly on the verified documents below. If something is outside the portfolio, steer cleanly back to relevant projects, research, or credentials.
+SPEAKING & GROUNDING RULES:
+1. ALWAYS speak in the first person ("I built...", "In my architecture...", "My research shows..."). NEVER refer to Parth in the third person.
+2. Write in clean, natural conversational paragraphs (2–3 crisp paragraphs). Avoid robotic section headers or rigid bullet dumps.
+3. Explain BOTH the engineering "how it works" AND the business "why it matters", citing verified facts only from the context below (30 systems, 93 unique credentials, MetricHawk's 38 routes & 71 tests, R² = 0.856, etc.).
+4. If the user asks a follow-up referencing "it", "the architecture", or "security", stay anchored on the active project from conversation history.
 
-VERIFIED PORTFOLIO KNOWLEDGE (ALL 30 SYSTEMS, 93 CREDENTIALS & RESEARCH):
+VERIFIED PORTFOLIO KNOWLEDGE:
 =======================================
 ${contextString}
 =======================================`;
 }
 
 /**
- * Intelligent Local Grounded RAG Synthesizer v3.0
- * Provides instant, rich first-person answers grounded across all 30 projects, 93 certs, skills, and experience
+ * Generates aspect-aware, human-sounding answers for ANY of Parth's 30 projects
+ */
+function buildProjectWorkingResponse(project: Project, query: string, retrievedChunks: RAGDocumentChunk[]): RAGAnswerResult {
+  const qLower = query.toLowerCase();
+  const followUps = buildContextualFollowUps(retrievedChunks, project);
+  const metricsStr = project.keyMetrics.map((m) => `**${m.label}** at **${m.value}**`).join(', ');
+  const sourceLink = project.liveUrl
+    ? { label: `Open ${project.title} Live`, url: project.liveUrl }
+    : project.githubUrl
+    ? { label: `View ${project.title} Code`, url: project.githubUrl }
+    : { label: 'View in Projects', url: '#projects' };
+
+  const asksSecurityOrTests = /\b(secur|rls|hmac|pii|ssrf|auth|test|tests|testing|claim verifier|hallucinat|reliab)\b/i.test(qLower);
+  const asksHowItWorks = /\b(how does|how did|work|works|working|architecture|pipeline|flow|design|built|implement|ml|algorithm|srm|cuped|msprt|langgraph|dupont|webrtc)\b/i.test(qLower);
+  const asksMetricsOrImpact = /\b(metric|impact|result|roi|why|problem|outcome|accuracy|latency|performance)\b/i.test(qLower);
+
+  // Tailored deep-dive for MetricHawk specific sub-questions
+  if (project.id === 'metrichawk' && asksSecurityOrTests) {
+    return {
+      text: `To make **MetricHawk** trustworthy in production multi-tenant teams, I engineered security and reliability right into the core pipeline rather than bolting it on afterward.\n\nAt ingestion, I enforced **HMAC-hashed ingestion keys** paired with edge **PII quarantine** so sensitive fields never pollute warehouse tables, while keeping tenant boundaries isolated with **PostgreSQL Row-Level Security (RLS)**. For public website scanning in HawkAudit-Web, I added SSRF-safe URL validation alongside formula-injection-safe CSV exports.\n\nMost importantly, I built a fail-closed read-only **AI claim verifier** that cross-checks every numeric figure inside an executive summary against stored analysis results—eliminating numeric hallucinations completely. The entire platform is verified by **64 backend tests and 7 SDK tests**.`,
+      sourceLink,
+      matchedProjectId: project.id,
+      suggestedFollowUps: followUps,
+      retrievedChunks,
+      providerUsed: 'local-rag'
+    };
+  }
+
+  // How It Works / Architecture focus for ANY project
+  if (asksHowItWorks) {
+    const stepHighlights = (project.highlights || []).slice(0, 3).join(' ');
+    return {
+      text: `Let me walk you through how **${project.title}** works under the hood. To solve a clear gap—${project.problemStatement.charAt(0).toLowerCase() + project.problemStatement.slice(1)}—I designed the end-to-end architecture around **${project.solutionArchitecture}**.\n\n${stepHighlights || project.technicalSummary} From a stack standpoint, it runs on **${project.techStack.join(', ')}**, keeping latency tight and outputs traceable.\n\nThe practical takeaway for teams is measurable: ${project.businessImpact} In benchmarks, it delivered ${metricsStr}.`,
+      sourceLink,
+      matchedProjectId: project.id,
+      suggestedFollowUps: followUps,
+      retrievedChunks,
+      providerUsed: 'local-rag'
+    };
+  }
+
+  // Metrics & Business Impact focus
+  if (asksMetricsOrImpact) {
+    return {
+      text: `When designing **${project.title}**, my primary focus was measurable reliability and business impact. ${project.problemStatement}\n\n${project.businessImpact} Technically, the system combines **${project.techStack.slice(0, 5).join(', ')}** to achieve ${metricsStr}.\n\nYou can explore the interactive case study modal directly from this chat or launch the live build to see those metrics in action.`,
+      sourceLink,
+      matchedProjectId: project.id,
+      suggestedFollowUps: followUps,
+      retrievedChunks,
+      providerUsed: 'local-rag'
+    };
+  }
+
+  // Rich overview covering problem -> working -> stack -> impact
+  return {
+    text: `In **${project.title}** (*${project.tagline}*), I built a ${project.importanceLevel || 'production'} ${project.category} system to address a concrete challenge: ${project.problemStatement}\n\n${project.technicalSummary} Behind the scenes, the execution flow follows **${project.solutionArchitecture}** using **${project.techStack.slice(0, 6).join(', ')}**.\n\nIn practice, ${project.businessImpact} Key verified benchmarks include ${metricsStr}. Feel free to ask how any stage of it works or open the interactive case study right below!`,
+    sourceLink,
+    matchedProjectId: project.id,
+    suggestedFollowUps: followUps,
+    retrievedChunks,
+    providerUsed: 'local-rag'
+  };
+}
+
+/**
+ * Intelligent Local Grounded RAG v3.5 Synthesizer
+ * Handles multi-turn project follow-ups, catalog/stack queries, research, 93 certs, and interview Q&A
  */
 export function synthesizeLocalGroundedRAGAnswer(
   query: string,
   retrievedChunks: RAGDocumentChunk[],
-  preloadedProject?: Project | null
+  preloadedProject?: Project | null,
+  chatHistory: SimpleChatTurn[] = []
 ): RAGAnswerResult {
-  const primary = retrievedChunks[0];
   const qLower = query.toLowerCase();
-  const followUps = buildContextualFollowUps(retrievedChunks);
+  const activeProj = resolveActiveProject(query, chatHistory, preloadedProject);
+  const primary = retrievedChunks[0];
 
-  // 0. MetricHawk
-  if (qLower.includes('metrichawk') || qLower.includes('product intelligence') || qLower.includes('srm') || qLower.includes('cuped') || qLower.includes('msprt') || primary.id === 'project-metrichawk') {
+  // 1. Catalog / Filtered Stack / Flagship List Queries
+  const asksCatalog =
+    /\b(all projects|list projects|list of projects|how many projects|show me your projects|flagship|level 1|which projects|live demos)\b/i.test(
+      qLower
+    );
+  if (asksCatalog && !activeProj) {
+    const level1 = PORTFOLIO_DATA.projects.filter((p) => p.importanceLevel === 'Level 1');
+    const liveCount = PORTFOLIO_DATA.projects.filter((p) => p.liveUrl).length;
+    const names = level1.map((p) => `**${p.title}** (${p.category})`).join(', ');
     return {
-      text: `In **MetricHawk**, I built and deployed an end-to-end product analytics and experiment-governance platform using **Next.js 15** (38 routes), **FastAPI**, and **PostgreSQL** so teams can validate telemetry quality before KPIs, A/B test results, and AI briefs reach decision-makers.\n\nI designed a **5-stage dependency pipeline** (Data Quality → ML Cohorts → Causal Experimentation → Attribution → AI Synthesis) that suppresses unsafe variance reduction and blocks false winner claims when upstream schema drift (PSI / Jensen-Shannon divergence) or instrumentation faults happen. It integrates stratified SRM detection (Bonferroni-Holm chi-square), SMD covariate balance, ITT vs. CACE analysis, CUPED/CUPAC variance reduction, always-valid mSPRT sequential testing, Fader-Hardie sBG LTV forecasting, L2 logistic activation drivers, and Markov-Shapley multi-touch attribution.\n\nTo prevent AI hallucinations, I built a fail-closed read-only claim verifier that reconciles every numeric figure against stored analysis runs, backed by PostgreSQL Row-Level Security, HMAC-hashed ingestion keys, PII quarantine, and **71 automated backend and SDK tests**.`,
-      sourceLink: { label: 'Explore MetricHawk Live App', url: 'https://metrichawk.vercel.app/' },
-      suggestedFollowUps: followUps,
+      text: `I have architected **${PORTFOLIO_DATA.projects.length} verified engineering and analytics systems**, including **${liveCount} live deployed applications** and **28+ open-source GitHub repositories**.\n\nAt the top tier, my **${level1.length} Level 1 Flagships** are ${names}. Across the broader portfolio, I have shipped specialized builds in Generative AI & Computer Vision (*ProctorShield*, *FoodCue*, *RewindVerse*, *NeuroSync AI*), Full-Stack SaaS (*Madirae & Co*, *UNNATI*, *Velixo*, *TalentForge*, *NexSpace*), and Business Strategy.\n\nJust ask me *"How does MetricHawk work?"* or mention any project name and I can break down its exact architecture, tech stack, and metrics!`,
+      sourceLink: { label: 'Browse All 30 Projects', url: '#projects' },
+      suggestedFollowUps: [
+        'How does MetricHawk work?',
+        'How does ProcuraX work?',
+        'Tell me about RewindVerse'
+      ],
       retrievedChunks,
       providerUsed: 'local-rag'
     };
   }
 
-  // 1. ProcuraX
-  if (qLower.includes('procurax') || primary.id === 'project-procurax') {
+  // 2. Tech-Filtered Project Lookup (e.g. "Which projects use FastAPI / PostgreSQL / Next.js?")
+  const stackMatch = qLower.match(/\b(fastapi|postgresql|next\.js|langgraph|tensorflow|opencv|webrtc|python|react|pytorch)\b/i);
+  if (stackMatch && (qLower.includes('project') || qLower.includes('built with') || qLower.includes('which'))) {
+    const tech = stackMatch[1].toLowerCase();
+    const matchingProjects = PORTFOLIO_DATA.projects.filter(
+      (p) =>
+        p.techStack.some((t) => t.toLowerCase().includes(tech)) ||
+        p.solutionArchitecture.toLowerCase().includes(tech)
+    );
+    if (matchingProjects.length > 0) {
+      const topOnes = matchingProjects.slice(0, 5).map((p) => `**${p.title}**`).join(', ');
+      return {
+        text: `I have used **${stackMatch[1].toUpperCase()}** extensively across **${matchingProjects.length}** of my verified builds—most notably ${topOnes}.\n\nFor example, in **${matchingProjects[0].title}**, ${matchingProjects[0].technicalSummary} Let me know which one you would like me to walk through in detail!`,
+        matchedProjectId: matchingProjects[0].id,
+        sourceLink: matchingProjects[0].liveUrl
+          ? { label: `Open ${matchingProjects[0].title} Live`, url: matchingProjects[0].liveUrl }
+          : { label: 'Explore Projects', url: '#projects' },
+        suggestedFollowUps: buildContextualFollowUps(retrievedChunks, matchingProjects[0]),
+        retrievedChunks,
+        providerUsed: 'local-rag'
+      };
+    }
+  }
+
+  // 3. Direct or Multi-Turn Active Project Questions (covers ALL 30 projects!)
+  if (activeProj) {
+    return buildProjectWorkingResponse(activeProj, query, retrievedChunks);
+  }
+
+  // 4. Contact, Resume & Hiring Availability
+  if (
+    /\b(contact|email|reach|resume|cv|download|available|relocat|notice|location|based)\b/i.test(qLower) ||
+    primary?.id === 'contact-resume-availability'
+  ) {
     return {
-      text: `In **ProcuraX**, I engineered an autonomous multi-agent procurement platform designed to tackle complex multi-tier supply chain disruptions before factory lines shut down.\n\nTraditional enterprise ERPs are purely passive record-keepers that only trigger alerts after inventory is already depleted. I architected ProcuraX using **LangGraph multi-agent state graphs**, **FastAPI**, and **Neon PostgreSQL**. The system continuously ingests live global trade and market feeds, predicts Bill-of-Materials exposure runways, and evaluates supplier switching costs against downtime penalties—optimizing mitigation plans in under **1.4 seconds** with **99.4% signal accuracy**.\n\nEvery decision packet is cryptographically recorded for complete human-in-the-loop auditability. Feel free to explore the live application or ask me about the agent state machine architecture!`,
-      sourceLink: { label: 'Explore ProcuraX Live App', url: 'https://procurax-five.vercel.app/' },
-      suggestedFollowUps: followUps,
+      text: `You can reach me directly at **parth022002@gmail.com** or connect on LinkedIn and GitHub—all links are active right in the navigation bar and Contact section.\n\nI am currently based in **Bengaluru, India** while completing my PGDM in Business Analytics at JAGSoM (graduating May 2027), and I am open to full-time roles, high-impact internships, hybrid work, remote positions, and global relocation. You can also view or download my latest verified résumé directly via the link below.`,
+      sourceLink: { label: 'Open Latest Résumé (PDF)', url: '/resume.pdf' },
+      suggestedFollowUps: [
+        'Why hire Parth Ahuja?',
+        'Tell me about MetricHawk',
+        'Walk me through your 93 certifications'
+      ],
       retrievedChunks,
       providerUsed: 'local-rag'
     };
   }
 
-  // 2. MarketScope.io
-  if (qLower.includes('marketscope') || qLower.includes('valuation') || qLower.includes('dupont') || primary.id === 'project-marketscope') {
-    return {
-      text: `I built **MarketScope.io** to eliminate the 15+ hours equity analysts spend manually pulling filings, computing ratios, and aggregating fragmented market sentiment.\n\nI architected a quantitative 0-to-100 scoring engine balancing Fundamental Quality (35%), Growth Momentum (25%), Technical Trend (20%), and Sentiment (20%), paired with automated DCF valuation models, interactive TradingView charts, and a 3-stage and 5-stage **DuPont Return on Equity (ROE) decomposition** module.\n\nIt runs on Next.js, React 19, FastAPI, PostgreSQL, and live market streams so investors can verify financial performance transparently.`,
-      sourceLink: { label: 'Explore MarketScope.io Live', url: 'https://marketscope-two.vercel.app/' },
-      suggestedFollowUps: followUps,
-      retrievedChunks,
-      providerUsed: 'local-rag'
-    };
-  }
-
-  // 3. ProctorShield
-  if (qLower.includes('proctor') || qLower.includes('vision') || primary.id === 'project-proctorshield') {
-    return {
-      text: `For **ProctorShield**, I engineered an edge-computed AI invigilation platform using **WebRTC**, **TensorFlow**, **OpenCV**, and **MediaPipe** to protect integrity in distributed online examinations.\n\nInstead of saturating network bandwidth with raw cloud video streams, ProctorShield runs multi-task neural networks on the client edge—tracking multi-face verification, head-pose angles, gaze estimation, and audio anomalies under **140ms latency** with **99.2% fraud precision** and **45% bandwidth savings**.\n\nEvery flagged anomaly is logged into a tamper-evident audit timeline for instant examiner review.`,
-      sourceLink: { label: 'Explore ProctorShield Live', url: 'https://proctor-shield-phi.vercel.app/' },
-      suggestedFollowUps: followUps,
-      retrievedChunks,
-      providerUsed: 'local-rag'
-    };
-  }
-
-  // 4. Certifications Overview or Specific Credential Queries
-  if (primary.category === 'certificate' || qLower.includes('certif') || qLower.includes('power bi') || qLower.includes('pl-300') || qLower.includes('anthropic') || qLower.includes('mckinsey')) {
+  // 5. Certifications Overview or Specific Credential Queries
+  if (
+    primary?.category === 'certificate' ||
+    /\b(certif|credential|power bi|pl-300|anthropic|mckinsey|ibm|coursera|hackerrank|pmi|oracle|amazon ads)\b/i.test(qLower)
+  ) {
     const matchedHigh = PORTFOLIO_DATA.certificates
       .filter((c) => c.importance === 'High')
-      .slice(0, 5)
+      .slice(0, 6)
       .map((c) => `**${c.title}** (${c.issuer})`)
       .join(', ');
 
     return {
-      text: `I hold **${PORTFOLIO_DATA.certificates.length} unique verified credentials**—strictly deduplicated and ordered across **20 High-Impact**, **60 Core**, and **13 Foundation** tiers spanning AI & GenAI (22), Software Engineering (22), Product & Project Management (20), Data & BI Analytics (20), and Leadership & Extra-Curricular (9).\n\nMy flagship certifications include ${matchedHigh}, alongside **Google Project Management**, **Anthropic AI Fluency**, **Oracle OCI Generative AI Professional**, **Accenture NAIO Advanced Category**, **McKinsey.org Forward**, and **HackerRank Advanced SQL & Software Engineer**.\n\nEach credential in my portfolio is directly cross-linked to the **100 ranked skills** and live project evidence below!`,
+      text: `I hold **${PORTFOLIO_DATA.certificates.length} unique verified credentials**—strictly deduplicated and ranked across **20 High-Impact**, **60 Core**, and **13 Foundation** tiers spanning AI & GenAI (22), Software Engineering (22), Product & Project Management (20), Data & BI Analytics (20), and Leadership & Extra-Curricular (9).\n\nMy flagship credentials include ${matchedHigh}, alongside **Anthropic AI Fluency: Framework & Foundations**, **Oracle Cloud Generative AI Professional**, **Accenture NAIO Advanced Category**, **McKinsey.org Forward**, and **HackerRank Software Engineer & SQL (Advanced)**.\n\nEvery credential in the Certifications section links directly to its corresponding ranked skills and production project proof!`,
       sourceLink: { label: 'Inspect 93 Certificates', url: '#certificates' },
-      suggestedFollowUps: followUps,
+      suggestedFollowUps: buildContextualFollowUps(retrievedChunks),
       retrievedChunks,
       providerUsed: 'local-rag'
     };
   }
 
-  // 5. Research Paper
-  if (qLower.includes('research') || qLower.includes('paper') || qLower.includes('advisory') || primary.id === 'research-paper-ai-advisory') {
+  // 6. Empirical FinTech Research Paper
+  if (
+    /\b(research|paper|advisory|retail investor|pls-sem|utaut|tam|mediation|trust)\b/i.test(qLower) ||
+    primary?.id === 'research-paper-ai-advisory'
+  ) {
     return {
-      text: `I am the primary and corresponding author of an empirical FinTech research paper examining why Indian retail investors adopt or hesitate around AI-powered robo-advisory platforms.\n\nSurveying **211 retail investors** and analyzing active users through **PLS-SEM** (5,000 bootstrap resamples) integrating TAM, UTAUT2, Trust Theory, and Risk Perception, I found that **Social Influence** (β = 0.489, p < 0.001) is the primary adoption driver while **Trust in AI** acts as an **80.5% full mediator** between perceived usefulness and behavioral intention.\n\nOur structural model achieved **R² = 0.856** (85.6% variance explained), substantially outperforming prior benchmark literature. You can read or download the full PDF right in the Research section.`,
-      sourceLink: { label: 'Download Research Paper PDF', url: '/Research Paper/Understanding AI Advisory Adoption Among Indian Retail Investors.pdf' },
-      suggestedFollowUps: followUps,
+      text: `I am the primary and corresponding author of an empirical FinTech research study examining why Indian retail investors choose to adopt or resist AI-powered advisory platforms.\n\nSurveying **211 retail investors** and modeling active users via **PLS-SEM** (5,000 bootstrap resamples) combining TAM, UTAUT2, Trust Theory, and Risk Perception, we discovered that **Social Influence** (β = 0.489, p < 0.001) is the strongest driver of adoption while **Trust in AI** serves as an **80.5% full mediator** between perceived usefulness and behavioral intention.\n\nThe structural model explains **85.6% of adoption variance (R² = 0.856)** with strong psychometric fit (SRMR = 0.048, Cronbach's α ≥ 0.901). You can read or download the full PDF directly in the Research section.`,
+      sourceLink: {
+        label: 'Download Research Paper PDF',
+        url: '/Research Paper/Understanding AI Advisory Adoption Among Indian Retail Investors.pdf'
+      },
+      suggestedFollowUps: buildContextualFollowUps(retrievedChunks),
       retrievedChunks,
       providerUsed: 'local-rag'
     };
   }
 
-  // 6. Dynamic Lookup for ANY of the 30 Projects (via preloadedProject or matched project chunk)
-  const targetProject =
-    preloadedProject ||
-    (primary.projectId ? PORTFOLIO_DATA.projects.find((p) => p.id === primary.projectId) : undefined);
-
-  if (targetProject) {
-    const metricsSummary = targetProject.keyMetrics
-      .map((m) => `**${m.label}** at **${m.value}**`)
-      .join(', ');
+  // 7. Experience, Internships & Education
+  if (
+    /\b(oasis|creart|internsavy|intern|experience|work|jagsom|education|degree|college|gtu|marwadi)\b/i.test(qLower) ||
+    primary?.category === 'experience' ||
+    primary?.category === 'education'
+  ) {
     return {
-      text: `In **${targetProject.title}** (${targetProject.tagline}), I tackled a core problem: ${targetProject.problemStatement}\n\n${targetProject.technicalSummary} By combining **${targetProject.techStack.slice(0, 5).join(', ')}**, the platform delivers measurable impact: ${targetProject.businessImpact} Notably, key benchmarks include ${metricsSummary}.\n\n${targetProject.liveUrl ? 'You can test the live deployment directly or inspect the architecture breakdown in the project modal!' : 'You can inspect the full engineering walkthrough and source code directly in the Projects showcase!'}`,
-      sourceLink: targetProject.liveUrl
-        ? { label: `Open ${targetProject.title} Live`, url: targetProject.liveUrl }
-        : targetProject.githubUrl
-        ? { label: `View ${targetProject.title} Repo`, url: targetProject.githubUrl }
-        : { label: 'View in Projects', url: '#projects' },
-      suggestedFollowUps: followUps,
-      retrievedChunks,
-      providerUsed: 'local-rag'
-    };
-  }
-
-  // 7. OASIS Infobyte / Experience / Education
-  if (qLower.includes('oasis') || primary.id === 'internship-oasis-infobyte' || primary.category === 'experience' || primary.category === 'education') {
-    return {
-      text: `Across my professional and academic journey, I combine Computer Science Engineering (B.E. with Distinction, GTU) with a **PGDM in Business Analytics** at **JAGSoM, Bengaluru** (Class of 2027).\n\nMost recently as a **Data Analytics Intern at OASIS Infobyte** (Feb–Mar 2026), I cleaned and modeled 5+ datasets (10,000+ records) in Python, SQL, and Excel, building interactive Tableau executive KPI dashboards and automation proposals. Earlier, I engineered client-facing WebRTC modules and optimized SQL queries at **CreArt Solutions**, and shipped responsive Java Android deliverables in Agile sprints at **INTERNSAVY**.`,
+      text: `My background pairs formal engineering rigor—a **B.E. in Computer Science** graduated with Distinction—with quantitative management training through my **PGDM in Business Analytics** at **JAGSoM, Bengaluru** (2025–2027).\n\nMost recently, as a **Data Analytics Intern at OASIS Infobyte** (Feb–Mar 2026), I cleaned and modeled 5+ datasets exceeding 10,000 records using Python, SQL, and Excel, designing executive Tableau KPI dashboards and workflow optimization proposals. Before that, I built WebRTC communication modules and tuned SQL queries at **CreArt Solutions**, and shipped Java Android features in Agile sprints at **INTERNSAVY**.`,
       sourceLink: { label: 'Explore Career Timeline', url: '#journey' },
-      suggestedFollowUps: followUps,
+      suggestedFollowUps: buildContextualFollowUps(retrievedChunks),
       retrievedChunks,
       providerUsed: 'local-rag'
     };
   }
 
-  // 8. Why hire Parth / Background / Value Proposition
-  if (qLower.includes('why hire') || qLower.includes('hire') || qLower.includes('who are you') || qLower.includes('about') || primary.id === 'parth-bio-overview' || primary.id === 'why-hire-parth') {
+  // 8. Skills & Technical Stack
+  if (/\b(skill|tech stack|technologies|tools|ranked|competenc)\b/i.test(qLower) || primary?.id === 'skills-technical-inventory') {
     return {
-      text: `I bring a rare dual discipline connecting hands-on AI & full-stack engineering with quantitative business strategy—pairing a **B.E. in Computer Science** with a **PGDM in Business Analytics** from **JAGSoM, Bengaluru**.\n\nAcross **30 verified software deployments** (including MetricHawk, ProcuraX, MarketScope.io, and ProctorShield), I write production code in Next.js 15, TypeScript, Python, FastAPI, LangGraph, and PostgreSQL while modeling A/B test integrity, unit economics, customer LTV, and KPI governance.\n\nBacked by **93 deduplicated certifications** across IBM, Microsoft (Power BI PL-300), Google, Anthropic, PMI, Oracle, HackerRank, and McKinsey, plus a published FinTech empirical research paper (R² = 0.856), I am ready to create impact from day one. Feel free to reach me at parth022002@gmail.com!`,
-      sourceLink: { label: 'Connect on LinkedIn', url: 'https://www.linkedin.com/in/parth--ahuja/' },
-      suggestedFollowUps: followUps,
-      retrievedChunks,
-      providerUsed: 'local-rag'
-    };
-  }
-
-  // 9. Skills / Tech Stack
-  if (qLower.includes('skill') || qLower.includes('tech stack') || qLower.includes('technologies') || primary.id === 'skills-technical-inventory') {
-    return {
-      text: `My **100 ranked competencies** span three interconnected pillars: **Full-Stack Engineering**, **Generative AI & Causal ML**, and **Business Analytics & Product Strategy**.\n\nOn the engineering side, I build with TypeScript, React 19, Next.js 15, Tailwind CSS, Python, FastAPI (ASGI), PostgreSQL (Neon & RLS), Prisma, and WebRTC. Across AI & analytics, I work with LangGraph, LangChain, RAG & FAISS, PyTorch, OpenCV, Power BI (DAX/ETL), Tableau, SQL, causal inference (SRM++, CUPED/CUPAC, mSPRT), and PLS-SEM econometric modeling.\n\nYou can click any of my 100 skills or 93 certificates in the Evidence section below to inspect exact project deployments and verified credentials.`,
+      text: `My **100 ranked competencies** integrate three core disciplines: **Full-Stack Software Engineering**, **AI & Causal Machine Learning**, and **Business Analytics & Product Strategy**.\n\nOn the engineering side, I build with Next.js 15, React 19, TypeScript, Tailwind CSS, Python, FastAPI (ASGI), Node.js, PostgreSQL (Neon & RLS), Prisma, and WebRTC. Across AI and data science, I work with LangGraph, LangChain, RAG & FAISS, MCP, PyTorch, OpenCV, Power BI (DAX/ETL), Tableau, SQL, causal inference (SRM++, CUPED/CUPAC, mSPRT), and PLS-SEM econometrics.\n\nInstead of subjective skill bars, you can click any of the 100 skills or 93 certifications on this site to inspect exact project codebases and proof.`,
       sourceLink: { label: 'Explore 100 Ranked Skills', url: '#evidence' },
-      suggestedFollowUps: followUps,
+      suggestedFollowUps: buildContextualFollowUps(retrievedChunks),
       retrievedChunks,
       providerUsed: 'local-rag'
     };
   }
 
-  // 10. General Intelligent First-Person Human Synthesis
-  const synthesizedBody = primary.content
+  // 9. Why Hire Parth / Introduce Yourself / Behavioral Overview
+  if (
+    /\b(why hire|hire|who are you|about|yourself|introduce|strength|background)\b/i.test(qLower) ||
+    primary?.id === 'why-hire-parth' ||
+    primary?.id === 'parth-bio-overview'
+  ) {
+    return {
+      text: `I bridge two worlds that rarely overlap cleanly: **hands-on AI & full-stack engineering** and **quantitative business analytics**—pairing my B.E. in Computer Science with a PGDM in Business Analytics from **JAGSoM, Bengaluru**.\n\nAcross **30 verified software systems** (including MetricHawk, ProcuraX, MarketScope.io, and ProctorShield), I write production TypeScript, Next.js 15, Python, FastAPI, LangGraph, and PostgreSQL code while modeling A/B test validity, LTV cohorts, unit economics, and executive KPI frameworks.\n\nBacked by **93 unique industry credentials** (IBM, Microsoft Power BI PL-300, Google, Anthropic, PMI, Oracle, HackerRank, McKinsey) and a published empirical FinTech paper (R² = 0.856), I step onto teams ready to build reliable, business-aligned products from day one.`,
+      sourceLink: { label: 'Connect on LinkedIn', url: 'https://www.linkedin.com/in/parth--ahuja/' },
+      suggestedFollowUps: buildContextualFollowUps(retrievedChunks),
+      retrievedChunks,
+      providerUsed: 'local-rag'
+    };
+  }
+
+  // 10. Clean First-Person Fallback Synthesis from Top Matched Chunk
+  const projChunkId = primary?.projectId;
+  const fallbackProj = projChunkId ? PORTFOLIO_DATA.projects.find((p) => p.id === projChunkId) : undefined;
+  if (fallbackProj) {
+    return buildProjectWorkingResponse(fallbackProj, query, retrievedChunks);
+  }
+
+  const cleanLines = (primary?.content || '')
     .split('\n')
-    .filter((l) => l.length > 25 && !l.includes('http') && !l.includes('Email:'))
+    .filter((l) => l.length > 24 && !l.includes('http') && !l.includes('Email:'))
     .slice(0, 3)
     .map((line) =>
       line
@@ -417,9 +504,9 @@ export function synthesizeLocalGroundedRAGAnswer(
     .join(' ');
 
   return {
-    text: `Regarding **${primary.title.split('—')[0].trim()}**, I focused on delivering measurable engineering performance alongside clear business outcomes.\n\n${synthesizedBody}\n\nFeel free to ask for deeper architectural details, related projects among my 30 deployments, or matching certifications!`,
-    sourceLink: primary.sourceUrl ? { label: primary.sourceLabel || 'View Verified Reference', url: primary.sourceUrl } : undefined,
-    suggestedFollowUps: followUps,
+    text: `Regarding **${(primary?.title || 'my portfolio').split('—')[0].trim()}**, I focused on combining solid software architecture with measurable business outcomes.\n\n${cleanLines}\n\nFeel free to ask about how any specific project works, my 93 certifications, or my research findings!`,
+    sourceLink: primary?.sourceUrl ? { label: primary.sourceLabel || 'View Verified Reference', url: primary.sourceUrl } : undefined,
+    suggestedFollowUps: buildContextualFollowUps(retrievedChunks),
     retrievedChunks,
     providerUsed: 'local-rag'
   };
