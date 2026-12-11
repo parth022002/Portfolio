@@ -5,12 +5,23 @@ import { PORTFOLIO_DATA, Project, Certificate } from '../data/portfolioData';
 
 interface SkillsEvidenceSectionProps {
   onSelectProjectById: (id: string) => void;
+  selectedSkill?: string;
+  onSelectSkill?: (skill: string) => void;
+  onSelectCertificate?: (cert: Certificate) => void;
 }
 
 export const SkillsEvidenceSection: React.FC<SkillsEvidenceSectionProps> = ({
-  onSelectProjectById
+  onSelectProjectById,
+  selectedSkill: controlledSkill,
+  onSelectSkill,
+  onSelectCertificate,
 }) => {
-  const [selectedSkill, setSelectedSkill] = useState<string>("Business Analysis");
+  const [internalSkill, setInternalSkill] = useState<string>("Business Analysis");
+  const selectedSkill = controlledSkill ?? internalSkill;
+  const setSelectedSkill = (skill: string) => {
+    setInternalSkill(skill);
+    onSelectSkill?.(skill);
+  };
   const [activeCategory, setActiveCategory] = useState<string>("Top 25 Core");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showAll, setShowAll] = useState<boolean>(false);
@@ -49,18 +60,21 @@ export const SkillsEvidenceSection: React.FC<SkillsEvidenceSectionProps> = ({
     return PORTFOLIO_DATA.projects.filter(p => matched.has(p.id));
   }, [selectedSkill]);
 
-  // Find linked certificates for the selected skill
+  // Find linked certificates for the selected skill (sorted by importance: High -> Medium -> Low)
   const linkedCertificates: Certificate[] = useMemo(() => {
     const q = cleanStr(selectedSkill);
-    return PORTFOLIO_DATA.certificates.filter(c => {
-      const inSkills = c.skills.some(s => {
-        const cs = cleanStr(s);
-        return cs.includes(q) || q.includes(cs);
-      });
-      const inTitle = cleanStr(c.title).includes(q) || q.includes(cleanStr(c.title));
-      const inDesc = c.description ? cleanStr(c.description).includes(q) : false;
-      return inSkills || inTitle || inDesc;
-    });
+    const weight: Record<Certificate['importance'], number> = { High: 3, Medium: 2, Low: 1 };
+    return PORTFOLIO_DATA.certificates
+      .filter(c => {
+        const inSkills = c.skills.some(s => {
+          const cs = cleanStr(s);
+          return cs.includes(q) || q.includes(cs);
+        });
+        const inTitle = cleanStr(c.title).includes(q) || q.includes(cleanStr(c.title));
+        const inDesc = c.description ? cleanStr(c.description).includes(q) : false;
+        return inSkills || inTitle || inDesc;
+      })
+      .sort((a, b) => (weight[b.importance] || 0) - (weight[a.importance] || 0));
   }, [selectedSkill]);
 
   // Find ranked info if available
@@ -123,7 +137,7 @@ export const SkillsEvidenceSection: React.FC<SkillsEvidenceSectionProps> = ({
           Skills Grounded in <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400">Concrete Evidence</span>
         </h2>
         <p className="text-zinc-400 text-sm sm:text-base mt-2">
-          Never rely on arbitrary self-rated percentage bars. Select any capability below to inspect the verified production codebases and 49+ credentials that substantiate it.
+          Never rely on arbitrary self-rated percentage bars. Select any capability below to inspect the verified production codebases and {PORTFOLIO_DATA.certificates.length} credentials that substantiate it.
         </p>
       </motion.div>
 
@@ -362,10 +376,12 @@ export const SkillsEvidenceSection: React.FC<SkillsEvidenceSectionProps> = ({
                     className="space-y-2.5"
                   >
                     {linkedCertificates.length > 0 ? (
-                      linkedCertificates.slice(0, 2).map((c) => (
+                      linkedCertificates.slice(0, 3).map((c) => (
                         <div
                           key={c.id}
-                          className="p-3 rounded-xl bg-zinc-900/70 border border-emerald-500/20 hover:border-emerald-500/40 transition-all flex items-center gap-3"
+                          onClick={() => onSelectCertificate?.(c)}
+                          className="p-3 rounded-xl bg-zinc-900/70 border border-emerald-500/20 hover:border-emerald-400/50 transition-all flex items-center gap-3 cursor-pointer group"
+                          title="Inspect Verified Certificate"
                         >
                           <div className="w-12 h-9 rounded-md overflow-hidden bg-zinc-950 border border-white/10 flex-shrink-0">
                             <img
@@ -378,16 +394,24 @@ export const SkillsEvidenceSection: React.FC<SkillsEvidenceSectionProps> = ({
                             />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="text-[10px] font-mono text-emerald-400 font-semibold truncate">
-                              {c.issuer}
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-[10px] font-mono text-emerald-400 font-semibold truncate">
+                                {c.issuer}
+                              </span>
+                              {c.importance === 'High' && (
+                                <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex-shrink-0">
+                                  High Impact
+                                </span>
+                              )}
                             </div>
-                            <div className="text-xs font-bold text-white truncate">
+                            <div className="text-xs font-bold text-white group-hover:text-emerald-300 transition-colors truncate">
                               {c.title}
                             </div>
                             <div className="text-[10px] text-zinc-500 font-mono">
                               {c.date}
                             </div>
                           </div>
+                          <ExternalLink className="w-3.5 h-3.5 text-zinc-500 group-hover:text-emerald-400 flex-shrink-0 transition-colors" />
                         </div>
                       ))
                     ) : (

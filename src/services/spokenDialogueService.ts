@@ -37,7 +37,7 @@ const PRESET_HUMAN_DIALOGUES: Record<string, string> = {
     "During my Business Analytics internship at OASIS Infobyte, I engineered interactive Tableau KPI executive dashboards and automated SQL extraction pipelines, transforming multi-million row datasets to optimize stock turnover and identify key revenue drivers.",
 
   hire:
-    "As a Full-Stack AI Engineer with an analytics degree from JAGSoM, I combine deep technical expertise in computer vision, agentic workflows, and cloud architecture with sharp business strategy. Having built thirty verified software systems and earned forty-nine professional certifications, I can immediately step in to build and scale production AI applications for your team.",
+    "As a Full-Stack AI Engineer with an analytics degree from JAGSoM, I combine deep technical expertise in computer vision, agentic workflows, and cloud architecture with sharp business strategy. Having built thirty verified software systems and earned ninety-three professional certifications, I can immediately step in to build and scale production AI applications for your team.",
 
   skills:
     "My technical foundation spans Full-Stack Engineering, Generative AI, and Business Analytics. I build production systems using TypeScript, React nineteen, Next.js, and Python, paired with FastAPI, PyTorch, LangChain, FAISS, and WebRTC on the AI side, alongside SQL, Tableau, and financial modeling for business impact."

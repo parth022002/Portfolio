@@ -13,7 +13,7 @@ export const TechMarquee: React.FC = () => {
     { 
       type: 'MILESTONE', 
       badge: 'VERIFIED REPO', 
-      label: '30 Verified Systems • 22 Live Production Demos • 28 GitHub Repos' 
+      label: '30 Verified Systems • 93 Ranked Credentials • 22 Live Demos • 28 GitHub Repos' 
     },
     // 2. Primary Target Role
     { 

@@ -288,14 +288,15 @@ This unique combination enables Parth to speak both languages fluently: technica
   {
     id: 'certifications-overview',
     category: 'skills',
-    title: '49+ Verified Professional Certifications',
-    keywords: ['certifications', 'certificates', 'credentials', 'microsoft', 'google', 'linkedin', 'hackerrank', 'tata', 'coursera'],
-    content: `Parth has earned 49+ verified professional certifications across 4 core domains:
-1. AI & Generative AI: Career Essentials in Generative AI by Microsoft and LinkedIn, AI Appreciate by Intel, Generative AI for Engineers.
-2. Data Analytics & Business Intelligence: Tata Data Visualisation: Empowering Business with Effective Insights, Google Analytics for Beginners, Digital Marketing by Google, Advanced SQL, Python Basic by HackerRank.
-3. Software Engineering: Software Engineer Certificate by HackerRank, Career Essentials in Software Development by Microsoft and LinkedIn, CSS Basics, 100 Days Coding Series Challenge.
-4. Professional & Leadership: Passport to Communication Skills, Agility in Product Strategy.
-All certificates are verified and showcased in the portfolio's dedicated interactive certificates section.`,
+    title: '93 Verified Professional Certifications (Importance Ranked & Deduplicated)',
+    keywords: ['certifications', 'certificates', 'credentials', 'ibm', 'microsoft', 'power bi', 'anthropic', 'pmi', 'google', 'oracle', 'mckinsey', 'linkedin', 'hackerrank', 'tata', 'amazon', 'coursera'],
+    content: `Parth has earned 93 unique verified professional certifications (20 High-Impact, 60 Core, 13 Foundation) across 5 core domains, ordered by importance and directly linked to portfolio skills:
+1. AI & Generative AI (22): IBM RAG and Agentic AI Professional Certificate (10-course), Anthropic AI Fluency: Framework & Foundations, Oracle Cloud Infrastructure Generative AI Professional, Accenture LearnVantage National AI Olympiad (NAIO) 2026 Advanced Category, IBM RAG & Agentic AI Capstone, LangGraph/CrewAI/AutoGen/BeeAI, MCP AI Agents, NVIDIA AI for All, Microsoft Generative AI.
+2. Product & Project Management (20): IBM AI Product Manager Professional Certificate (10-course), IBM Product Manager Professional Certificate (7-course), Google Project Management Professional Certificate (7-course), Aha! Product Management Professional Certificate, PMI Generative AI Overview for Project Managers, AIPMM CPM prep, Agile & Scrum.
+3. Data & BI Analytics (20): Microsoft Power BI Data Analyst Professional Certificate (8-course PL-300), Tata GenAI Powered Data Analytics & Data Visualisation Simulations, HackerRank SQL (Advanced), Amazon Ads Academy Certifications (Sponsored, Video, Campaign Planning, Foundations), Packt Data Cloud Consultant (Data 360), Power BI DAX/ETL/Data Modeling, Google Analytics.
+4. Software Engineering (22): IBM AI Developer Professional Certificate (10-course), HackerRank Software Engineer Certification, Google Cloud Fundamentals: Core Infrastructure, Python & Flask AI Applications, NVIDIA Networking, Hackathons.
+5. Leadership & Extra-Curricular (9): McKinsey.org Forward Program, Asian Paints Trailblazers 2026 Masterclass & Brand Trivia Quiz, TCS iON Young Professional, Kanyathon 2026.
+All 93 unique credentials are verified from Certificates.pdf and linked directly to ranked skills in the portfolio.`,
     sourceUrl: '#certificates',
     sourceLabel: 'Certificates Section in Portfolio'
   },

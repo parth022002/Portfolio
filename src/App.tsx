@@ -15,7 +15,7 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { ContactSection } from './components/ContactSection';
 import { FloatingAIButton } from './components/FloatingAIButton';
 import { Footer } from './components/Footer';
-import { PORTFOLIO_DATA, Project } from './data/portfolioData';
+import { PORTFOLIO_DATA, Project, Certificate } from './data/portfolioData';
 
 // Asynchronously split heavy interactive modals and drawers to reduce initial page bundle
 const ProjectModal = lazy(() =>
@@ -27,8 +27,15 @@ const AICopilotDrawer = lazy(() =>
 
 export const App: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState<string>('Business Analysis');
+  const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
   const [isAiOpen, setIsAiOpen] = useState(false);
   const [preloadedAiProject, setPreloadedAiProject] = useState<Project | null>(null);
+
+  const handleInspectSkillFromCert = (skillName: string) => {
+    setSelectedSkill(skillName);
+    document.getElementById('evidence')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const handleOpenAI = (project?: Project) => {
     if (project) {
@@ -76,10 +83,19 @@ export const App: React.FC = () => {
         <ProjectsSection onSelectProject={(project) => setSelectedProject(project)} />
 
         {/* 9. Skills & Verifiable Evidence Constellation */}
-        <SkillsEvidenceSection onSelectProjectById={handleSelectProjectById} />
+        <SkillsEvidenceSection
+          onSelectProjectById={handleSelectProjectById}
+          selectedSkill={selectedSkill}
+          onSelectSkill={setSelectedSkill}
+          onSelectCertificate={(cert) => setSelectedCert(cert)}
+        />
 
         {/* 10. Verified Certificates Wall */}
-        <CertificatesSection />
+        <CertificatesSection
+          selectedCert={selectedCert}
+          onSelectCert={setSelectedCert}
+          onInspectSkill={handleInspectSkillFromCert}
+        />
 
         {/* 11. Career & Academic Trajectory (Journey Section) */}
         <ExperienceSection onSelectProjectById={handleSelectProjectById} />

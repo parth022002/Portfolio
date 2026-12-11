@@ -32,7 +32,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
       sender: 'ai',
       text: preloadedProject
         ? `Hello! I am Parth's Agentic RAG Copilot. What would you like to know about **${preloadedProject.title}**? I have indexed its full architecture, multi-tier BOM calculations, business impact, and code repository.`
-        : "Hello! I am Parth Ahuja's Agentic RAG Copilot. I am strictly grounded in Parth's 30 verified engineering systems, his empirical FinTech research paper on AI advisory adoption, JAGSoM Business Analytics education, and 49+ certifications.\n\nAsk me anything about his technical architectures, algorithms, research findings, or hiring availability!"
+        : "Hello! I am Parth Ahuja's Agentic RAG Copilot. I am strictly grounded in Parth's 30 verified engineering systems, his empirical FinTech research paper on AI advisory adoption, JAGSoM Business Analytics education, and 93 verified certifications.\n\nAsk me anything about his technical architectures, algorithms, research findings, or hiring availability!"
     }
   ]);
   const [input, setInput] = useState('');
@@ -106,7 +106,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
   }, [activeSpeakingIdx]);
 
   const handlePlayExecutivePitch = useCallback(() => {
-    const pitchText = "Hi! I am Parth Ahuja, a Full-Stack AI Engineer with an academic foundation in Business Analytics from JAGSoM. I specialize in building production-grade Agentic AI systems, product intelligence and experiment-governance platforms, and low-latency computer vision platforms like MetricHawk, ProcuraX, and ProctorShield. Across 30 verified software deployments and 49 industry certifications, I focus on scalable software architecture and measurable business impact. Feel free to ask me anything about my codebases, research, or hiring availability!";
+    const pitchText = "Hi! I am Parth Ahuja, a Full-Stack AI Engineer with an academic foundation in Business Analytics from JAGSoM. I specialize in building production-grade Agentic AI systems, product intelligence and experiment-governance platforms, and low-latency computer vision platforms like MetricHawk, ProcuraX, and ProctorShield. Across 30 verified software deployments and 93 industry certifications, I focus on scalable software architecture and measurable business impact. Feel free to ask me anything about my codebases, research, or hiring availability!";
     handleSpeakMessage(pitchText, -1);
   }, [handleSpeakMessage]);
 

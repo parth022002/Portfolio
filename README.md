@@ -24,7 +24,7 @@
   - [5. Recruiter Job Description Matcher](#5-recruiter-job-description-matcher)
   - [6. Flagship Projects Showcase & Architecture Modals](#6-flagship-projects-showcase--architecture-modals)
   - [7. Empirical FinTech Research Deep-Dive (PLS-SEM)](#7-empirical-fintech-research-deep-dive-pls-sem)
-  - [8. Verified 49+ Certifications Matrix](#8-verified-49-certifications-matrix)
+  - [8. Verified 93 Certifications Matrix (Importance-Ranked)](#8-verified-93-certifications-matrix-importance-ranked)
   - [9. Skills Constellation & 100 Ranked Competencies](#9-skills-constellation--100-ranked-competencies)
 - [📸 Visual Showcase & Screenshots](#-visual-showcase--screenshots)
 - [🛠️ Tech Stack & Architectural Flow](#️-tech-stack--architectural-flow)
@@ -45,7 +45,7 @@ My work uniquely converges **hardcore engineering execution** (computer vision, 
 | Metric | Count | Details |
 | :--- | :---: | :--- |
 | **Engineering Systems Built** | **30** | Production platforms, research prototypes, and full-stack solutions |
-| **Industry Certifications** | **49+** | Verified credentials across IBM, Google, Microsoft, Intel, freeCodeCamp |
+| **Industry Certifications** | **93** | Deduplicated, importance-ranked credentials (IBM, Microsoft, Google, Anthropic, PMI, Oracle, McKinsey, Tata, HackerRank, Amazon) |
 | **Ranked Core Competencies** | **100** | Data-ranked skills cross-referenced with real project proof-counts |
 | **Published Research Papers** | **1** | Empirical study on AI advisory adoption (*N = 211*, *R² = 0.856*, PLS-SEM) |
 | **Code Repositories** | **25+** | Open-source systems spanning AI, Full-Stack, and Cloud architectures |
@@ -69,7 +69,7 @@ My work uniquely converges **hardcore engineering execution** (computer vision, 
 - **1-Click Executive Pitch**: Direct `Pitch` button delivering a concise 30-second first-person introduction of Parth's profile and technical stack.
 
 ### 3. Agentic RAG Copilot with Male Neural Voice
-- **Locally Grounded Retrieval Engine**: Direct vector-like retrieval over Parth's 30 engineering systems, JAGSoM business analytics curriculum, empirical research paper, and 49+ certifications.
+- **Locally Grounded Retrieval Engine**: Direct vector-like retrieval over Parth's 30 engineering systems, JAGSoM business analytics curriculum, empirical research paper, and 93 verified certifications.
 - **Authentic First-Person Human Voice**: Engineered to reply in an authoritative yet approachable executive voice (*"I built...", "My focus was...", "Across my work..."*) eliminating robotic bulleted headers.
 - **Web Speech API with Resume Guard**: Configured with a natural male neural voice, phonetic acronym expansion (*JAGSoM*, *PLS-SEM*, *RAG*), and automatic browser pause/resume unlock guards.
 
@@ -100,9 +100,10 @@ My work uniquely converges **hardcore engineering execution** (computer vision, 
   - Substantial explanatory power ($R^2 = 85.6\%$), significantly outperforming prior literature benchmarks.
   - In-browser interactive stat cards and direct PDF download link.
 
-### 8. Verified 49+ Certifications Matrix
-- **Credential Showcase**: Certifications from IBM, Google, Microsoft Learn, Intel, freeCodeCamp, and academic bodies.
-- **Interactive Lightbox Modal**: View full verification certificates with keyboard `Escape` key and backdrop click-to-close listeners.
+### 8. Verified 93 Certifications Matrix (Importance-Ranked)
+- **Ordered by Impact Tier**: Strictly ordered across **20 High-Impact**, **60 Core**, and **13 Foundation** credentials — deduplicated from 95 source pages with zero duplicate entries.
+- **Flagship Professional Programs**: Includes *IBM RAG & Agentic AI (10-Course)*, *IBM AI Product Manager (10-Course)*, *Microsoft Power BI Data Analyst PL-300 (8-Course)*, *IBM AI Developer (10-Course)*, *Google Project Management (7-Course)*, *Anthropic AI Fluency*, *PMI GenAI for Project Managers*, *Oracle OCI GenAI Pro*, *McKinsey Forward*, and *Accenture NAIO Advanced*.
+- **Category & Activity Filtering + Search**: Filter across *AI & GenAI*, *Product & Project Mgmt*, *Data & BI Analytics*, *Software Engineering*, and *Leadership & Extra-Curricular*, switch between *Co-curricular* and *Extra-curricular*, and click any certificate skill tag to jump straight to verified portfolio evidence.
 
 ### 9. Skills Constellation & 100 Ranked Competencies
 - Six core domains: *Business Analysis & Product Strategy*, *Data Analytics & BI*, *Generative AI & ML*, *Full-Stack Engineering*, *Databases & Cloud*, and *Operations & Supply Chain*.
@@ -134,8 +135,8 @@ My work uniquely converges **hardcore engineering execution** (computer vision, 
 
 ---
 
-### 📈 Empirical Research & 49+ Verified Certifications
-| FinTech Empirical Research Paper (PLS-SEM) | 49+ Verified Credentials Matrix |
+### 📈 Empirical Research & 93 Verified Certifications
+| FinTech Empirical Research Paper (PLS-SEM) | 93 Verified Credentials Matrix |
 | :---: | :---: |
 | ![Research Paper](public/screenshots/research-paper.jpg) | ![Certifications Matrix](public/screenshots/certifications.jpg) |
 | *Empirical model achieving $R^2 = 85.6\%$ on AI advisory adoption.* | *Interactive credential grid with lightbox modal inspection.* |
@@ -156,7 +157,7 @@ graph TD
     UI --> Hero[Hero Section: 3D Video & Audio Observer]
     UI --> Projects[Flagship Projects & Architecture Modals]
     UI --> Research[Empirical FinTech Research Showcase]
-    UI --> Certs[49+ Verified Certifications Lightbox]
+    UI --> Certs[93 Importance-Ranked Certifications Lightbox]
     UI --> AIOrb[Floating AI Orb Button]
 
     AIOrb -->|Opens| Copilot[Spatial Glass AI Copilot Drawer]
@@ -165,7 +166,7 @@ graph TD
     Avatar -->|Voice Synthesis| Speech[Web Speech API Neural Male Voice]
 
     Copilot -->|Queries| RAG[Agentic RAG Engine: portfolioData.ts]
-    RAG -->|Grounds| Evidence[(30 Projects + 49 Certs + Research Paper)]
+    RAG -->|Grounds| Evidence[(30 Projects + 93 Certs + Research Paper)]
     Copilot -->|Analyzes| JDMatcher[Recruiter Job Description Matcher]
 ```
 
@@ -187,7 +188,7 @@ graph TD
 ```text
 Portfolio/
 ├── public/
-│   ├── certificates/          # 49+ verified certificate images
+│   ├── certificates/          # 93 verified certificate images (PDF-sourced)
 │   ├── Feature Project/       # High-resolution screenshots for 30 projects
 │   ├── icons/                 # Social icons (GitHub, LinkedIn, Linktree)
 │   ├── screenshots/           # Curated README screenshot gallery
@@ -199,7 +200,7 @@ Portfolio/
 ├── src/
 │   ├── components/
 │   │   ├── AICopilotDrawer.tsx    # Frosted glass Copilot & JD Matcher
-│   │   ├── CertificatesSection.tsx# 49+ Certifications with 3-item toggle
+│   │   ├── CertificatesSection.tsx# 93 Certifications ranked by importance with skill links
 │   │   ├── FloatingAIButton.tsx   # Multi-tier orbiting circular AI button
 │   │   ├── Footer.tsx             # Interactive footer & quick links
 │   │   ├── HeroSection.tsx        # 3D Video Presenter & 50% reduced bio
