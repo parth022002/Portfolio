@@ -147,7 +147,7 @@ export const Navbar: React.FC = () => {
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-zinc-300 hover:text-white text-sm"
           >
-            Projects (31 Systems)
+            Projects (32 Systems)
           </a>
           <a
             href="#evidence"

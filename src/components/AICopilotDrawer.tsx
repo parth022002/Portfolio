@@ -61,7 +61,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
       sender: 'ai',
       text: preloadedProject
         ? `Hello! I am Parth's Agentic RAG Copilot. What would you like to know about **${preloadedProject.title}**? I have indexed its end-to-end architecture, execution flow, business impact, and source repository.`
-        : "Hi! I am Parth Ahuja's AI Copilot v3.5. I am trained across all **31 verified systems**, **93 importance-ranked certifications**, **100 ranked skills**, and my empirical FinTech research paper.\n\nAsk how any project works under the hood, explore follow-ups, or run the Job Description Matcher!",
+        : "Hi! I am Parth Ahuja's AI Copilot v3.5. I am trained across all **32 verified systems**, **93 importance-ranked certifications**, **100 ranked skills**, and my empirical FinTech research paper.\n\nAsk how any project works under the hood, explore follow-ups, or run the Job Description Matcher!",
       matchedProjectId: preloadedProject?.id,
       suggestedFollowUps: preloadedProject
         ? [
@@ -185,7 +185,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
 
   const handlePlayExecutivePitch = useCallback(() => {
     const pitchText =
-      "Hi! I am Parth Ahuja, a Full-Stack AI Engineer with an academic foundation in Business Analytics from JAGSoM. I specialize in building production-grade Agentic AI systems, process and product intelligence platforms, and low-latency computer vision platforms like OpsTrail AI, MetricHawk, ProcuraX, and ProctorShield. Across 31 verified software deployments and 93 industry certifications, I focus on scalable software architecture and measurable business impact. Feel free to ask me anything about how my projects work, my research, or hiring availability!";
+      "Hi! I am Parth Ahuja, a Full-Stack AI Engineer with an academic foundation in Business Analytics from JAGSoM. I specialize in building production-grade Agentic AI systems, process and product intelligence platforms, and CRAG workspaces like OpsTrail AI, MetricHawk, ProcuraX, KIVO, and ProctorShield. Across 32 verified software deployments and 93 industry certifications, I focus on scalable software architecture and measurable business impact. Feel free to ask me anything about how my projects work, my research, or hiring availability!";
     handleSpeakMessage(pitchText, -1);
   }, [handleSpeakMessage]);
 
@@ -291,7 +291,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
         ...prev,
         {
           sender: 'ai',
-          text: "I encountered an issue retrieving that information. You can ask directly about how OpsTrail AI, MetricHawk, ProcuraX, MarketScope, or any of my 31 systems work.",
+          text: "I encountered an issue retrieving that information. You can ask directly about how OpsTrail AI, MetricHawk, ProcuraX, KIVO, MarketScope, or any of my 32 systems work.",
           suggestedFollowUps: ['How does MetricHawk work?', 'How does ProcuraX work?', 'What are your core skills?']
         }
       ]);
@@ -427,7 +427,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                 </h3>
                 <span className="text-[11px] text-zinc-400 font-mono flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-sky-400" />
-                  <span>31 Systems • 93 Certs • Hybrid RAG 3.5</span>
+                  <span>32 Systems • 93 Certs • Hybrid RAG 3.5</span>
                 </span>
               </div>
             </div>
@@ -623,7 +623,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                       <Bot className="w-4 h-4 animate-spin-slow text-sky-400" />
                     </div>
                     <span className="flex items-center gap-1 text-[11px]">
-                      <span>Querying hybrid backend across 31 systems & 93 certs</span>
+                      <span>Querying hybrid backend across 32 systems & 93 certs</span>
                       <span className="animate-pulse">...</span>
                     </span>
                   </div>
@@ -637,6 +637,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                 {[
                   { label: '🛤️ How OpsTrail AI Works', prompt: 'How does OpsTrail AI work end-to-end?' },
                   { label: '🦅 How MetricHawk Works', prompt: 'How does MetricHawk work end-to-end?' },
+                  { label: '🧬 How KIVO CRAG Works', prompt: 'How does KIVO Intelligence Platform work and enforce RLS security?' },
                   { label: '⚡ How ProcuraX Works', prompt: 'How does ProcuraX work and what architecture does it use?' },
                   { label: '🏆 93 Certs & Power BI', prompt: 'Walk me through your IBM, Microsoft Power BI PL-300, and Anthropic certifications' },
                   { label: '📊 AI Research Paper', prompt: 'Explain your empirical research paper on AI advisory adoption' },
@@ -710,7 +711,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                   <span>Recruiter Role Alignment & Evidence Engine</span>
                 </div>
                 <p className="text-[11px] text-zinc-400 leading-relaxed">
-                  Paste any Job Description to evaluate role fit across Parth's 100 ranked skills, 31 systems, and 93 verified credentials.
+                  Paste any Job Description to evaluate role fit across Parth's 100 ranked skills, 32 systems, and 93 verified credentials.
                 </p>
               </div>
 
@@ -728,7 +729,7 @@ export const AICopilotDrawer: React.FC<AICopilotDrawerProps> = ({
                 className="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 disabled:opacity-50 text-white font-semibold transition-all shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
                 <Sparkles className={`w-4 h-4 ${isAnalyzingJD ? 'animate-spin' : ''}`} />
-                <span>{isAnalyzingJD ? 'Evaluating Fit Across 31 Systems...' : 'Analyze Role Fit & Evidence'}</span>
+                <span>{isAnalyzingJD ? 'Evaluating Fit Across 32 Systems...' : 'Analyze Role Fit & Evidence'}</span>
               </button>
 
               {jdResult && (

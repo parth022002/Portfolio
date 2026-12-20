@@ -22,7 +22,7 @@ const CURATED_CHUNKS: RAGDocumentChunk[] = [
     content: `Parth Ahuja is a Full-Stack AI Engineer and Business Analytics Strategist based in Bengaluru, India.
 He bridges high-performance systems engineering (Python, FastAPI, LangGraph, React 19, Next.js 15, PyTorch, OpenCV, PostgreSQL) with quantitative data-driven product strategy.
 He holds a dual background: a Post Graduate Diploma in Management (PGDM) in Business Analytics from Jagdish Sheth School of Management (JAGSoM, Bengaluru) and a Bachelor of Engineering (B.E.) in Computer Science.
-Parth has architected and verified 31 production-grade engineering and analytics systems, earned 93 unique deduplicated certifications (ranked across 20 High-Impact, 60 Core, and 13 Foundation tiers), and authored an empirical FinTech research paper (R² = 0.856).
+Parth has architected and verified 32 production-grade engineering and analytics systems, earned 93 unique deduplicated certifications (ranked across 20 High-Impact, 60 Core, and 13 Foundation tiers), and authored an empirical FinTech research paper (R² = 0.856).
 He is open to full-time engineering, analytics, and product roles worldwide (Onsite, Hybrid, Remote, or relocation).
 Email: parth022002@gmail.com | LinkedIn: https://www.linkedin.com/in/parth--ahuja/ | GitHub: https://github.com/parth022002 | Linktree: https://linktr.ee/parthahuja | Resume: /resume.pdf`,
     sourceUrl: 'https://www.linkedin.com/in/parth--ahuja/',
@@ -131,7 +131,25 @@ Live Demo: https://marketscope-two.vercel.app/ | GitHub: https://github.com/part
     sourceLabel: 'MarketScope.io Live Platform'
   },
 
-  // 6. FLAGSHIP 4: PROCTORSHIELD
+  // 6. STANDOUT LEVEL 2: KIVO INTELLIGENCE PLATFORM
+  {
+    id: 'project-kivo',
+    projectId: 'kivo',
+    category: 'project',
+    title: 'KIVO Intelligence Platform — Evidence-First 4-Studio AI Workspace with LangGraph CRAG',
+    keywords: ['kivo', 'kivo intelligence', 'crag', 'corrective rag', 'agentic rag', 'bm25', 'rrf', 'pgvector', 'rapidocr', 'rls', 'force rls', 'kivo_app', 'nobybassrls', 'r2', 'cloudflare', 'upstash', 'redis', 'learn studio', 'research studio', 'insight studio', 'case studio'],
+    content: `KIVO Intelligence Platform ("Learn. Discover. Understand.") is Parth's evidence-first full-stack AI platform (v0.2.0 across 9 engineering phases) deployed at $0/month across Vercel, Render, Neon PostgreSQL 18 (pgvector 0.8.7), Cloudflare R2, and Upstash Redis.
+Problem: Ordinary AI chatbots hallucinate without page-level citations, bypass active learning pedagogy, invent spreadsheet metrics, and lack hard tenant database isolation.
+Solution Architecture:
+- Four Connected Studios: Kivo Learn (hint-first LangGraph AI tutor, topic maps, spaced review, PDF/DOCX exports), Kivo Research (cross-source agreement vs contradiction matrix), Kivo Insight (deterministic CSV auditing for |z| > 3 outliers, missingness, duplicates, type drift), and Kivo Case (Best/Base/Worst expected-value scenario math & decision memos).
+- Self-Correcting LangGraph CRAG Copilot: Cyclic plan_and_rewrite -> execute_tools -> grade_evidence -> CRAG query-rewrite retry -> synthesize_answer -> verify_and_critique with Okapi BM25 + Reciprocal Rank Fusion (RRF), AST-only safe_calculate math evaluator, and server-verified [S1] citations streamed live over SSE.
+- Scale & Multi-Tenant Security: 20 Next.js 15 web routes, 67 FastAPI handlers across 10 routers, 33 database tables enforcing FORCE ROW LEVEL SECURITY on 32 tenant tables via non-owner NOBYPASSRLS role (kivo_app), private Cloudflare R2 storage (public access verified HTTP 401), local RapidOCR 1.4.4, and <untrusted_source_evidence> prompt-injection boundaries. Backed by 9 ADRs, 4 Alembic migrations, 30 passing pytest tests, and a clean secret scan across 140 files.
+Live Demo: https://kivo-weld-sigma.vercel.app/ | GitHub: https://github.com/parth022002/kivo-intelligence-platform`,
+    sourceUrl: 'https://kivo-weld-sigma.vercel.app/',
+    sourceLabel: 'KIVO Live Platform'
+  },
+
+  // 7. STANDOUT LEVEL 2: PROCTORSHIELD
   {
     id: 'project-proctorshield',
     projectId: 'proctorshield',
@@ -203,7 +221,7 @@ Key Contributions:
     category: 'skills',
     title: '100 Ranked Competencies & Full Technical Stack Inventory',
     keywords: ['skills', 'tech stack', 'python', 'fastapi', 'langgraph', 'langchain', 'react', 'next.js', 'typescript', 'pytorch', 'opencv', 'sql', 'power bi', 'tableau', 'excel', 'rag', 'product management', 'agile'],
-    content: `Parth maintains 100 ranked, evidence-backed competencies cross-referenced against 31 projects and 93 verified certificates:
+    content: `Parth maintains 100 ranked, evidence-backed competencies cross-referenced against 32 projects and 93 verified certificates:
 - Top Ranked Competencies (#1–#10): Business Analysis (#1), Data Analysis (#2), SQL (#3), Microsoft Excel (#4), Requirements Gathering (#5), Stakeholder Management (#6), Power BI (#7), Python (#8), Project Management (#9), Business Intelligence (#10).
 - AI, ML & Agents: LangGraph, LangChain, RAG & Vector Search (FAISS), MCP, CrewAI, AutoGen, PyTorch, TensorFlow, OpenCV, MediaPipe, Causal Inference (CUPED, CUPAC, mSPRT, SRM++), Fader-Hardie sBG LTV.
 - Full-Stack & Cloud: Next.js 15, React 19, TypeScript, FastAPI (ASGI), Node.js, PostgreSQL (Row-Level Security, Neon), MongoDB, Prisma ORM, WebRTC, Google Cloud Platform (GCP), Vercel.
@@ -236,24 +254,24 @@ Key Contributions:
     keywords: ['why hire', 'interview', 'hire me', 'strengths', 'value', 'leadership', 'differentiator', 'full stack ai engineer', 'product strategist', 'business analyst', 'yourself', 'introduce'],
     content: `Why Parth Ahuja stands out for High-Impact AI, Product Analytics, and Full-Stack Engineering teams:
 1. Rare Dual Competency: Combines Computer Science Engineering with a PGDM in Business Analytics (JAGSoM, Bengaluru). Writes production FastAPI/Next.js/LangGraph code AND models causal A/B tests, LTV retention, econometric PLS-SEM, and executive BRDs.
-2. Proven Builder Track Record: 31 verified systems shipped (23 live production demos, 29 GitHub repositories), led by OpsTrail AI (Local-First Process Mining & LangGraph), MetricHawk (Next.js 15 + FastAPI experiment governance), ProcuraX (Agentic Supply Chain AI), MarketScope.io (Quant Valuation), and ProctorShield (WebRTC Computer Vision).
+2. Proven Builder Track Record: 32 verified systems shipped (24 live production demos, 30 GitHub repositories), led by OpsTrail AI (Local-First Process Mining & LangGraph), MetricHawk (Next.js 15 + FastAPI experiment governance), ProcuraX (Agentic Supply Chain AI), MarketScope.io (Quant Valuation), KIVO Intelligence Platform (4-Studio CRAG AI Workspace), and ProctorShield (WebRTC Computer Vision).
 3. Verified Academic & Industry Credentials: 93 deduplicated certifications across IBM, Microsoft (PL-300 Power BI), Google, Anthropic, PMI, Oracle, HackerRank, and McKinsey, plus a published FinTech empirical research paper (R² = 0.856).
 4. Immediate Availability: Ready to contribute on day one across Bengaluru, hybrid, or global remote teams.`,
     sourceUrl: '#contact',
     sourceLabel: 'Contact Parth Directly'
   },
 
-  // 14. PORTFOLIO CATALOG & ALL 31 PROJECTS SUMMARY
+  // 15. PORTFOLIO CATALOG & ALL 32 PROJECTS SUMMARY
   {
     id: 'portfolio-catalog-summary',
     category: 'project',
-    title: 'Complete Portfolio Catalog — 31 Verified Engineering & Analytics Systems',
+    title: 'Complete Portfolio Catalog — 32 Verified Engineering & Analytics Systems',
     keywords: ['all projects', 'list projects', 'flagships', 'level 1', 'how many projects', 'live demos', 'github repos', 'catalog', 'portfolio overview'],
-    content: `Parth has built and documented 31 verified systems (23 live production demos, 29 GitHub repositories):
+    content: `Parth has built and documented 32 verified systems (24 live production demos, 30 GitHub repositories):
 Level 1 Flagships: OpsTrail AI (Local-First IT Incident Process Intelligence), MetricHawk (Product Intelligence & Experiment Governance), ProcuraX (Agentic Supply Chain AI), MarketScope.io (Multi-Asset Investment Research), College Canteen Wastage Optimization (Operations/EOQ), Bengaluru Metro Yellow Line Crowd Management.
-Standout AI, Full-Stack & Data Systems: ProctorShield (WebRTC Computer Vision), Madirae & Co (Three.js 3D Spirits Platform), FoodCue (OCR Label Intelligence), UNNATI (Growth & Assessment Platform), RewindVerse (ML Training Replay), MaskedMind (Anonymous Campus SaaS), API HealthLab, Zentrix AI, TalentForge, Velixo, NeuroSync AI, VChat (WebRTC Video), RaagaWave, NexSpace (Next.js Social), Discord Clone, FlexConvert, LinkWay, and ShoeSavvy.`,
+Standout AI, Full-Stack & Data Systems: KIVO Intelligence Platform (4-Studio LangGraph CRAG AI Workspace), ProctorShield (WebRTC Computer Vision), Madirae & Co (Three.js 3D Spirits Platform), FoodCue (OCR Label Intelligence), UNNATI (Growth & Assessment Platform), RewindVerse (ML Training Replay), MaskedMind (Anonymous Campus SaaS), API HealthLab, Zentrix AI, TalentForge, Velixo, NeuroSync AI, VChat (WebRTC Video), RaagaWave, NexSpace (Next.js Social), Discord Clone, FlexConvert, LinkWay, and ShoeSavvy.`,
     sourceUrl: '#projects',
-    sourceLabel: 'Browse All 31 Projects'
+    sourceLabel: 'Browse All 32 Projects'
   },
 
   // 14. CONTACT, RESUME & AVAILABILITY

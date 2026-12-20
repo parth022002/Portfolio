@@ -109,10 +109,10 @@ export const PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/parth--ahuja/",
     linktree: "https://linktr.ee/parthahuja",
     stats: [
-      { label: "Projects Completed", value: "31" },
+      { label: "Projects Completed", value: "32" },
       { label: "Verified Certifications", value: "93" },
       { label: "Ranked Core Skills", value: "100" },
-      { label: "Code Repositories", value: "29+" },
+      { label: "Code Repositories", value: "30+" },
     ]
   },
 
@@ -1936,8 +1936,8 @@ export const PORTFOLIO_DATA = {
     {
       categoryName: "Generative AI & Machine Learning",
       skills: [
-        { name: "Generative AI", level: "Expert", proofCount: 5, projectIds: ["chat-with-pdf", "echo-assistant"] },
-        { name: "Large Language Models (LLMs)", level: "Expert", proofCount: 4, projectIds: ["chat-with-pdf"] },
+        { name: "Generative AI", level: "Expert", proofCount: 6, projectIds: ["kivo", "chat-with-pdf", "echo-assistant"] },
+        { name: "Large Language Models (LLMs)", level: "Expert", proofCount: 5, projectIds: ["kivo", "chat-with-pdf"] },
         { name: "Prompt Engineering", level: "Expert", proofCount: 5, projectIds: ["chat-with-pdf"] },
         { name: "AI Agents", level: "Advanced", proofCount: 4, projectIds: ["opstrail-ai", "procurax", "chat-with-pdf"] },
         { name: "TensorFlow", level: "Advanced", proofCount: 4, projectIds: ["proctorshield"] },
@@ -1949,7 +1949,7 @@ export const PORTFOLIO_DATA = {
     {
       categoryName: "Full-Stack Web & Software Engineering",
       skills: [
-        { name: "Next.js", level: "Expert", proofCount: 5, projectIds: ["nexspace", "spotify-clone"] },
+        { name: "Next.js", level: "Expert", proofCount: 6, projectIds: ["kivo", "metrichawk", "nexspace", "spotify-clone"] },
         { name: "React.js", level: "Expert", proofCount: 6, projectIds: ["nexspace", "taskflow", "spotify-clone"] },
         { name: "TypeScript & JavaScript", level: "Expert", proofCount: 6, projectIds: ["nexspace", "taskflow"] },
         { name: "REST API", level: "Expert", proofCount: 6, projectIds: ["taskflow", "spotify-clone", "proctorshield"] },
@@ -1962,7 +1962,7 @@ export const PORTFOLIO_DATA = {
     {
       categoryName: "Databases, Cloud & DevOps",
       skills: [
-        { name: "PostgreSQL", level: "Advanced", proofCount: 4, projectIds: ["spotify-clone"] },
+        { name: "PostgreSQL", level: "Advanced", proofCount: 6, projectIds: ["opstrail-ai", "metrichawk", "kivo", "spotify-clone"] },
         { name: "MySQL", level: "Advanced", proofCount: 4, projectIds: ["shoesavvy"] },
         { name: "MongoDB", level: "Advanced", proofCount: 4, projectIds: ["taskflow"] },
         { name: "SQLite", level: "Proficient", proofCount: 3, projectIds: ["proctorshield"] },

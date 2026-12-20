@@ -435,8 +435,80 @@ export const COMPLETED_PROJECTS: Project[] = [
     ]
   },
   {
-    "id": "proctorshield",
+    "id": "kivo",
     "number": "07",
+    "title": "KIVO Intelligence Platform",
+    "tagline": "Evidence-First 4-Studio AI Workspace with Corrective Agentic RAG (CRAG)",
+    "category": "AI & GenAI",
+    "status": "Live Demo",
+    "importanceLevel": "Level 2",
+    "projectType": "PERSONAL",
+    "img": "/Feature Project/KIVO - Intelligence Platform/01_deployed_hero.jpg",
+    "images": [
+      "/Feature Project/KIVO - Intelligence Platform/01_deployed_hero.jpg",
+      "/Feature Project/KIVO - Intelligence Platform/02_four_studios_overview.png",
+      "/Feature Project/KIVO - Intelligence Platform/03_deployed_full.jpg",
+      "/Feature Project/KIVO - Intelligence Platform/04_project_architecture.jpg",
+      "/Feature Project/KIVO - Intelligence Platform/05_user_journey.jpg"
+    ],
+    "imageCaptions": [
+      "KIVO Intelligence Platform — Deployed Hero & Grounded AI Study Assistant Preview",
+      "KIVO Intelligence Platform — Four Connected Studios (Learn, Research, Insight & Case)",
+      "KIVO Intelligence Platform — Full Production Landing Showcase",
+      "KIVO Intelligence Platform — Modular System Architecture Blueprint",
+      "KIVO Intelligence Platform — End-to-End Learning & Knowledge User Journey"
+    ],
+    "liveUrl": "https://kivo-weld-sigma.vercel.app/",
+    "githubUrl": "https://github.com/parth022002/kivo-intelligence-platform",
+    "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
+    "businessImpact": "Eliminates unverified AI hallucinations for students, researchers, and analysts at $0/month operating cost by unifying 4 live intelligence studios with server-verified [S1] citations, deterministic CSV anomaly audits, and Best/Base/Worst expected-value scenario math.",
+    "technicalSummary": "Full-stack AI workspace (v0.2.0) built with Next.js 15, FastAPI, PostgreSQL 18 (pgvector 0.8.7), Groq-to-OpenRouter failover, and local RapidOCR 1.4.4—shipping 20 web routes, 67 API handlers across 10 routers, and 33 database tables with cyclic LangGraph Corrective Agentic RAG (CRAG).",
+    "problemStatement": "Conventional AI chatbots invent plausible answers with zero page-level provenance, skip active learning pedagogy, fabricate spreadsheet statistics, and leak uploaded private files due to weak multi-tenant isolation.",
+    "highlights": [
+      "Unites 4 live studios (Learn, Research, Insight, Case) with a self-correcting LangGraph CRAG copilot (Okapi BM25 + RRF retrieval, AST-only safe_calculate, server-verified [S1] citations & Best/Base/Worst EV modeling).",
+      "Enforces FORCE ROW LEVEL SECURITY across 32 tenant tables via non-owner NOBYPASSRLS role (kivo_app), private Cloudflare R2 storage (public access verified HTTP 401), local RapidOCR 1.4.4, and <untrusted_source_evidence> prompt-injection boundaries.",
+      "Deployed at $0/month on Vercel, Render, Neon, R2, and Upstash Redis; backed by 20 web routes, 67 API handlers, 9 ADRs, 4 Alembic migrations, 30 passing pytest tests, and clean secret scans across 140 files."
+    ],
+    "solutionArchitecture": "Next.js 15 App Router (20 routes) -> FastAPI Monolith (67 handlers / 10 routers, Upstash Redis rate limiting) -> LangGraph CRAG Workflow (Okapi BM25 + RRF, RapidOCR 1.4.4, Groq -> OpenRouter gateway, AST math & deterministic |z| > 3 CSV auditor) -> Neon PostgreSQL 18 (pgvector 0.8.7, 32 FORCE RLS tables) & private Cloudflare R2.",
+    "techStack": [
+      "Next.js 15",
+      "FastAPI",
+      "PostgreSQL 18 (pgvector & RLS)",
+      "LangGraph CRAG",
+      "RapidOCR",
+      "Upstash Redis",
+      "Cloudflare R2",
+      "TypeScript"
+    ],
+    "keyMetrics": [
+      {
+        "label": "Routes & Handlers",
+        "value": "20 Web · 67 API"
+      },
+      {
+        "label": "Tenant DB Security",
+        "value": "32 FORCE RLS Tables"
+      },
+      {
+        "label": "Operating Cost & Tests",
+        "value": "$0/mo · 30 Pytest"
+      }
+    ],
+    "relatedSkills": [
+      "Generative AI",
+      "AI Agents",
+      "Large Language Models (LLMs)",
+      "Next.js",
+      "FastAPI",
+      "PostgreSQL",
+      "Python (Programming Language)",
+      "Optical Character Recognition (OCR)",
+      "Data Analysis"
+    ]
+  },
+  {
+    "id": "proctorshield",
+    "number": "08",
     "title": "ProctorShield",
     "tagline": "AI-Powered Real-Time Remote Examination Integrity System",
     "category": "AI & GenAI",
@@ -499,7 +571,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "madirae",
-    "number": "08",
+    "number": "09",
     "title": "Madirae & Co",
     "tagline": "Premium Indian Spirits & Wine Digital Brand Intelligence",
     "category": "Full Stack",
@@ -566,7 +638,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "foodcue",
-    "number": "09",
+    "number": "10",
     "title": "FoodCue",
     "tagline": "Packaged Food Label Intelligence, OCR SmartScan & Expiry Reminder",
     "category": "AI & GenAI",
@@ -630,7 +702,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "unnati",
-    "number": "10",
+    "number": "11",
     "title": "UNNATI",
     "tagline": "AI Career Capability, Resume Matching & Interview Preparation Platform",
     "category": "AI & GenAI",
@@ -709,7 +781,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "rewindverse",
-    "number": "11",
+    "number": "12",
     "title": "RewindVerse",
     "tagline": "Interactive Machine Learning Training Replay & Experiment Intelligence Platform",
     "category": "AI & GenAI",
@@ -777,7 +849,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "maskedmind",
-    "number": "12",
+    "number": "13",
     "title": "MaskedMind",
     "tagline": "SaaS Platform for Anonymous Campus Communities & Support Networks",
     "category": "Full Stack",
@@ -842,7 +914,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "data-visualization",
-    "number": "13",
+    "number": "14",
     "title": "Data Visualization",
     "tagline": "Executive BI Dashboards, ETL Pipelines & Operational Telemetry",
     "category": "Business Analytics & Strategy",
@@ -923,7 +995,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "omnirex",
-    "number": "14",
+    "number": "15",
     "title": "OmniRex",
     "tagline": "Universal Multi-PDF Analytical AI & RAG Intelligence Engine",
     "category": "AI & GenAI",
@@ -985,7 +1057,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "nova",
-    "number": "15",
+    "number": "16",
     "title": "Nova",
     "tagline": "Voice Assistant & OS Automation Daemon",
     "category": "AI & GenAI",
@@ -1048,7 +1120,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "api-healthlab",
-    "number": "16",
+    "number": "17",
     "title": "API HealthLab",
     "tagline": "Real-Time Microservice Uptime, Latency & SSL Certificate Monitor",
     "category": "Full Stack",
@@ -1117,7 +1189,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "zentrix-ai",
-    "number": "17",
+    "number": "18",
     "title": "Zentrix AI",
     "tagline": "Developer Knowledge Forum & Technical Debate Ecosystem",
     "category": "Full Stack",
@@ -1184,7 +1256,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "talentforge",
-    "number": "18",
+    "number": "19",
     "title": "TalentForge",
     "tagline": "AI Resume & Technical Interview Intelligence Engine",
     "category": "AI & GenAI",
@@ -1250,7 +1322,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "velixo",
-    "number": "19",
+    "number": "20",
     "title": "Velixo",
     "tagline": "Collaborative Agile Task Manager & Work OS",
     "category": "Full Stack",
@@ -1317,7 +1389,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "neurosync",
-    "number": "20",
+    "number": "21",
     "title": "NeuroSync AI",
     "tagline": "Multimodal Intelligence Dashboard & Human Sensory Fusion Architecture",
     "category": "AI & GenAI",
@@ -1381,7 +1453,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "vchat",
-    "number": "21",
+    "number": "22",
     "title": "VChat",
     "tagline": "Encrypted Peer-to-Peer Real-Time WebRTC Video Conferencing Engine",
     "category": "Data & Real-time",
@@ -1443,7 +1515,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "raagawave",
-    "number": "22",
+    "number": "23",
     "title": "RaagaWave",
     "tagline": "High-Fidelity Audio Streaming Engine & Virtual Soundboard",
     "category": "AI & GenAI",
@@ -1506,7 +1578,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "nexspace",
-    "number": "23",
+    "number": "24",
     "title": "NexSpace",
     "tagline": "High-Performance Next.js Social Media Platform",
     "category": "Full Stack",
@@ -1566,7 +1638,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "discord-clone",
-    "number": "24",
+    "number": "25",
     "title": "Discord Clone",
     "tagline": "Full-Stack Real-Time Voice, Video & Text Communication Hub",
     "category": "Full Stack",
@@ -1630,7 +1702,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "flexconvert",
-    "number": "25",
+    "number": "26",
     "title": "FlexConvert",
     "tagline": "Client-Side Automated 3D File, Audio & Media Transformation Platform",
     "category": "Full Stack",
@@ -1694,7 +1766,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "linkway",
-    "number": "26",
+    "number": "27",
     "title": "LinkWay",
     "tagline": "Enterprise Bio-Link & Analytics Redirection Platform",
     "category": "Full Stack",
@@ -1757,7 +1829,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "shoesavvy",
-    "number": "27",
+    "number": "28",
     "title": "ShoeSavvy",
     "tagline": "Scalable Full-Stack Footwear E-Commerce Engine & Dynamic Catalog",
     "category": "E-commerce",
@@ -1817,7 +1889,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "energizewell",
-    "number": "28",
+    "number": "29",
     "title": "EnergizeWell",
     "tagline": "Health, Fitness & Lifestyle Editorial Portal",
     "category": "Full Stack",
@@ -1878,7 +1950,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "techpulse",
-    "number": "29",
+    "number": "30",
     "title": "TechPulse",
     "tagline": "Technology News, Hardware Benchmarks & Editorial Platform",
     "category": "Full Stack",
@@ -1937,7 +2009,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "urbanhaven",
-    "number": "30",
+    "number": "31",
     "title": "UrbanHaven",
     "tagline": "Modern Interior Décor & Furniture E-Commerce Storefront",
     "category": "E-commerce",
@@ -1996,7 +2068,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "easyshop",
-    "number": "31",
+    "number": "32",
     "title": "EazyShop",
     "tagline": "Multi-Category Retail E-Commerce Portal & Vendor Inventory Hub",
     "category": "E-commerce",

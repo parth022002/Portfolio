@@ -270,6 +270,7 @@ export async function analyzeJobDescription(jdText: string): Promise<JDAnalysisO
 
   const extraTerms = [
     'angular', 'duckdb', 'pandera', 'pyarrow', 'simpy', 'process mining', 'process intelligence',
+    'crag', 'pgvector', 'bm25', 'rrf', 'rapidocr', 'redis', 'rls', 'ocr',
     'next.js', 'fastapi', 'react', 'typescript', 'python', 'sql', 'postgresql', 'power bi',
     'tableau', 'excel', 'a/b testing', 'ab testing', 'experimentation', 'rag', 'langchain',
     'langgraph', 'genai', 'generative ai', 'machine learning', 'tensorflow', 'opencv',

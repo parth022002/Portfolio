@@ -44,7 +44,7 @@ My work uniquely converges **hardcore engineering execution** (computer vision, 
 
 | Metric | Count | Details |
 | :--- | :---: | :--- |
-| **Engineering Systems Built** | **31** | Production platforms, research prototypes, and full-stack solutions |
+| **Engineering Systems Built** | **32** | Production platforms, research prototypes, and full-stack solutions |
 | **Industry Certifications** | **93** | Deduplicated, importance-ranked credentials (IBM, Microsoft, Google, Anthropic, PMI, Oracle, McKinsey, Tata, HackerRank, Amazon) |
 | **Ranked Core Competencies** | **100** | Data-ranked skills cross-referenced with real project proof-counts |
 | **Published Research Papers** | **1** | Empirical study on AI advisory adoption (*N = 211*, *R² = 0.856*, PLS-SEM) |
@@ -69,7 +69,7 @@ My work uniquely converges **hardcore engineering execution** (computer vision, 
 - **1-Click Executive Pitch**: Direct `Pitch` button delivering a concise 30-second first-person introduction of Parth's profile and technical stack.
 
 ### 3. Agentic RAG Copilot with Male Neural Voice
-- **Locally Grounded Retrieval Engine**: Direct vector-like retrieval over Parth's 31 engineering systems, JAGSoM business analytics curriculum, empirical research paper, and 93 verified certifications.
+- **Locally Grounded Retrieval Engine**: Direct vector-like retrieval over Parth's 32 engineering systems, JAGSoM business analytics curriculum, empirical research paper, and 93 verified certifications.
 - **Authentic First-Person Human Voice**: Engineered to reply in an authoritative yet approachable executive voice (*"I built...", "My focus was...", "Across my work..."*) eliminating robotic bulleted headers.
 - **Web Speech API with Resume Guard**: Configured with a natural male neural voice, phonetic acronym expansion (*JAGSoM*, *PLS-SEM*, *RAG*), and automatic browser pause/resume unlock guards.
 
@@ -128,10 +128,10 @@ My work uniquely converges **hardcore engineering execution** (computer vision, 
 ---
 
 ### 🛡️ Flagship Project Architecture & Detailed Modals
-| ProctorShield Examination Vision | Deep-Dive Architecture Modal |
-| :---: | :---: |
-| ![ProctorShield](public/screenshots/proctorshield-featured.png) | ![Project Modal](public/screenshots/project-modal.png) |
-| *Real-time facial mesh, gaze tracking & acoustic monitoring.* | *Architecture breakdown, business impact & key metrics.* |
+| KIVO Intelligence Platform | ProctorShield Examination Vision | Deep-Dive Architecture Modal |
+| :---: | :---: | :---: |
+| ![KIVO](public/screenshots/kivo-featured.jpg) | ![ProctorShield](public/screenshots/proctorshield-featured.png) | ![Project Modal](public/screenshots/project-modal.png) |
+| *4 AI Studios, LangGraph CRAG, pgvector & 32 FORCE RLS tables at \$0/mo.* | *Real-time facial mesh, gaze tracking & acoustic monitoring.* | *Architecture breakdown, business impact & key metrics.* |
 
 ---
 
@@ -145,7 +145,7 @@ My work uniquely converges **hardcore engineering execution** (computer vision, 
 
 ### 🌌 100 Ranked Competencies & Skills Constellation
 ![Skills Constellation](public/screenshots/skills-constellation.jpg)
-*Categorized competency taxonomy cross-referenced against 31 engineering deployments.*
+*Categorized competency taxonomy cross-referenced against 32 engineering deployments.*
 
 ---
 
@@ -166,7 +166,7 @@ graph TD
     Avatar -->|Voice Synthesis| Speech[Web Speech API Neural Male Voice]
 
     Copilot -->|Queries| RAG[Agentic RAG Engine: portfolioData.ts]
-    RAG -->|Grounds| Evidence[(31 Projects + 93 Certs + Research Paper)]
+    RAG -->|Grounds| Evidence[(32 Projects + 93 Certs + Research Paper)]
     Copilot -->|Analyzes| JDMatcher[Recruiter Job Description Matcher]
 ```
 
@@ -189,7 +189,7 @@ graph TD
 Portfolio/
 ├── public/
 │   ├── certificates/          # 93 verified certificate images (PDF-sourced)
-│   ├── Feature Project/       # High-resolution screenshots for 31 projects
+│   ├── Feature Project/       # High-resolution screenshots for 32 projects
 │   ├── icons/                 # Social icons (GitHub, LinkedIn, Linktree)
 │   ├── screenshots/           # Curated README screenshot gallery
 │   ├── Research Paper/        # Empirical research PDF & artifacts
@@ -207,13 +207,13 @@ Portfolio/
 │   │   ├── Navbar.tsx             # Floating responsive glass navigation
 │   │   ├── ParthAIAvatar.tsx      # Weightless floating holographic presenter
 │   │   ├── ProjectModal.tsx       # Comprehensive project architecture modal
-│   │   ├── ProjectsSection.tsx    # 31 engineering systems showcase
+│   │   ├── ProjectsSection.tsx    # 32 engineering systems showcase
 │   │   ├── ResearchSection.tsx    # Empirical FinTech PLS-SEM showcase
 │   │   ├── SkillsSection.tsx      # Skills constellation & 100 competencies
 │   │   └── TimelineSection.tsx    # Integrated academic & career timeline
 │   ├── data/
 │   │   ├── portfolioData.ts       # Unified portfolio database & rankings
-│   │   └── projectsData.ts        # Detailed specifications for 31 projects
+│   │   └── projectsData.ts        # Detailed specifications for 32 projects
 │   ├── services/
 │   │   ├── ragEngine.ts           # RAG retrieval & JD alignment scorer
 │   │   ├── speechService.ts       # Male neural voice synthesis & resume guard

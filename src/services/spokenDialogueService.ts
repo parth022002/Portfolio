@@ -6,9 +6,9 @@
 
 const PRESET_HUMAN_DIALOGUES: Record<string, string> = {
   pitch:
-    "Hi, I am Parth Ahuja, a Full-Stack AI Engineer with a PGDM in Business Analytics from JagSom. I build production Agentic AI, process and product intelligence, and computer vision platforms like OpsTrail AI, MetricHawk, ProcuraX, and ProctorShield, backed by thirty-one verified systems and ninety-three industry certifications.",
+    "Hi, I am Parth Ahuja, a Full-Stack AI Engineer with a PGDM in Business Analytics from JagSom. I build production Agentic AI, process and product intelligence, and CRAG platforms like OpsTrail AI, MetricHawk, ProcuraX, Kivo, and ProctorShield, backed by thirty-two verified systems and ninety-three industry certifications.",
   fallback:
-    "I have engineered thirty-one verified systems across Process Intelligence, Product Intelligence, Generative AI, Full-Stack applications, and Business Analytics. Feel free to explore any project or ask how its architecture works."
+    "I have engineered thirty-two verified systems across Process Intelligence, Product Intelligence, Generative AI, Full-Stack applications, and Business Analytics. Feel free to explore any project or ask how its architecture works."
 };
 
 /**
@@ -60,6 +60,12 @@ function normalizeForSpeech(input: string): string {
     .replace(/β/g, 'beta')
     .replace(/α/g, 'alpha')
     .replace(/\bJAGSoM\b/gi, 'JagSom')
+    .replace(/\bCRAG\b/g, 'Corrective Agentic Rag')
+    .replace(/\bpgvector\b/gi, 'P G Vector')
+    .replace(/\bRapidOCR\b/gi, 'Rapid O C R')
+    .replace(/\bBM25\b/gi, 'B M twenty-five')
+    .replace(/\bRRF\b/g, 'R R F')
+    .replace(/\bNOBYPASSRLS\b/g, 'no bypass R L S')
     .replace(/\bM01–M17\b/gi, 'M zero one to M seventeen')
     .replace(/\bdefusedxml\b/gi, 'defused XML')
     .replace(/\bSimPy\b/gi, 'Sim Pie')

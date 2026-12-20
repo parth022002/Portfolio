@@ -12,9 +12,9 @@ export const PORTFOLIO_SUMMARY = {
   github: 'https://github.com/parth022002',
   linkedin: 'https://www.linkedin.com/in/parth--ahuja/',
   counts: {
-    projects: 31,
-    liveDemos: 23,
-    githubRepos: 29,
+    projects: 32,
+    liveDemos: 24,
+    githubRepos: 30,
     certificates: 93,
     highImpactCertificates: 20,
     rankedSkills: 100,
@@ -38,6 +38,9 @@ export function classifyIntent(query = '') {
   }
   if (q.includes('marketscope') || q.includes('dupont') || q.includes('valuation') || q.includes('investment')) {
     return 'flagship_marketscope';
+  }
+  if (q.includes('kivo') || q.includes('crag') || q.includes('bm25') || q.includes('rrf') || q.includes('rapidocr') || q.includes('kivo_app') || q.includes('nobybassrls')) {
+    return 'project_kivo';
   }
   if (q.includes('proctor') || q.includes('invigilation') || q.includes('computer vision')) {
     return 'flagship_proctorshield';

@@ -13,7 +13,7 @@ export const TechMarquee: React.FC = () => {
     { 
       type: 'MILESTONE', 
       badge: 'VERIFIED REPO', 
-      label: '31 Verified Systems • 93 Ranked Credentials • 23 Live Demos • 29 GitHub Repos' 
+      label: '32 Verified Systems • 93 Ranked Credentials • 24 Live Demos • 30 GitHub Repos' 
     },
     // 2. Primary Target Role
     { 
@@ -56,6 +56,12 @@ export const TechMarquee: React.FC = () => {
       type: 'PROJECT', 
       badge: 'FLAGSHIP QUANT', 
       label: 'MarketScope.io • AI Multi-Asset Investment Research & Valuation Engine' 
+    },
+    // 6b. KIVO Intelligence Platform
+    {
+      type: 'PROJECT',
+      badge: 'CRAG WORKSPACE',
+      label: 'KIVO Intelligence Platform • 4 AI Studios, LangGraph CRAG, pgvector & 32 FORCE RLS Tables'
     },
     // 7. Academic Research Paper
     { 
