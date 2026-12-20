@@ -37,6 +37,9 @@ function tokenize(text: string): string[] {
  */
 function expandQueryConcepts(qLower: string): string[] {
   const extra: string[] = [];
+  if (qLower.includes('opstrail') || qLower.includes('process mining') || qLower.includes('process intelligence') || qLower.includes('xes') || qLower.includes('duckdb') || qLower.includes('simpy')) {
+    extra.push('opstrail', 'duckdb', 'pandera', 'langgraph', 'm01', 'quarantine');
+  }
   if (qLower.includes('mba') || qLower.includes('pgdm') || qLower.includes('college') || qLower.includes('degree')) {
     extra.push('jagsom', 'education', 'business analytics', 'gtu');
   }
@@ -157,6 +160,7 @@ export function retrieveRelevantChunks(
     }
 
     // Concept boosts
+    if ((qLower.includes('opstrail') || qLower.includes('process intelligence') || qLower.includes('process mining') || qLower.includes('duckdb') || qLower.includes('pandera') || qLower.includes('defusedxml') || qLower.includes('xes') || qLower.includes('simpy') || qLower.includes('ping-pong')) && chunk.id === 'project-opstrail-ai') score += 65;
     if ((qLower.includes('metrichawk') || qLower.includes('srm') || qLower.includes('cuped') || qLower.includes('msprt')) && chunk.id === 'project-metrichawk') score += 60;
     if ((qLower.includes('procurax') || qLower.includes('supply chain') || qLower.includes('bom')) && chunk.id === 'project-procurax') score += 60;
     if ((qLower.includes('marketscope') || qLower.includes('valuation') || qLower.includes('dupont')) && chunk.id === 'project-marketscope') score += 60;
@@ -187,9 +191,11 @@ export function buildContextualFollowUps(chunks: RAGDocumentChunk[], activeProje
     return [
       `How does ${activeProject.title}'s architecture work end-to-end?`,
       `What measurable impact and metrics did ${activeProject.title} achieve?`,
-      activeProject.id === 'metrichawk'
+      activeProject.id === 'opstrail-ai'
+        ? 'How does OpsTrail AI handle upload security, RBAC & prompt injection?'
+        : activeProject.id === 'metrichawk'
         ? 'How does MetricHawk secure data & prevent AI hallucinations?'
-        : 'Tell me about MetricHawk vs ProcuraX'
+        : 'Tell me about OpsTrail AI vs MetricHawk'
     ];
   }
 
@@ -247,7 +253,7 @@ Answer questions from recruiters, hiring managers, tech leads, and founders as P
 SPEAKING & GROUNDING RULES:
 1. ALWAYS speak in the first person ("I built...", "In my architecture...", "My research shows..."). NEVER refer to Parth in the third person.
 2. Write in clean, natural conversational paragraphs (2–3 crisp paragraphs). Avoid robotic section headers or rigid bullet dumps.
-3. Explain BOTH the engineering "how it works" AND the business "why it matters", citing verified facts only from the context below (30 systems, 93 unique credentials, MetricHawk's 38 routes & 71 tests, R² = 0.856, etc.).
+3. Explain BOTH the engineering "how it works" AND the business "why it matters", citing verified facts only from the context below (31 systems, 93 unique credentials, OpsTrail AI's M01–M17 & 44+7+3 test suite, MetricHawk's 38 routes & 71 tests, R² = 0.856, etc.).
 4. If the user asks a follow-up referencing "it", "the architecture", or "security", stay anchored on the active project from conversation history.
 
 VERIFIED PORTFOLIO KNOWLEDGE:
@@ -272,6 +278,18 @@ function buildProjectWorkingResponse(project: Project, query: string, retrievedC
   const asksSecurityOrTests = /\b(secur|rls|hmac|pii|ssrf|auth|test|tests|testing|claim verifier|hallucinat|reliab)\b/i.test(qLower);
   const asksHowItWorks = /\b(how does|how did|work|works|working|architecture|pipeline|flow|design|built|implement|ml|algorithm|srm|cuped|msprt|langgraph|dupont|webrtc)\b/i.test(qLower);
   const asksMetricsOrImpact = /\b(metric|impact|result|roi|why|problem|outcome|accuracy|latency|performance)\b/i.test(qLower);
+
+  // Tailored deep-dive for OpsTrail AI specific sub-questions
+  if (project.id === 'opstrail-ai' && asksSecurityOrTests) {
+    return {
+      text: `In **OpsTrail AI**, I engineered defense-in-depth security, zero-cost AI controls, and full verification across the stack.\n\nEvery upload across 13+ formats lands in an isolated quarantine zone enforcing magic-byte sniffing, XML/XES XXE and DTD blocking (replacing AGPL pm4py with a pure-Python **defusedxml** IEEE 1849 XES parser), Excel macro guards, and CSV formula neutralization. Access and state integrity are guarded by **4-role workspace RBAC**, ` + '`If-Match`' + ` optimistic locking, HMAC-signed exports, and append-only audit logs.\n\nOn the AI side, the LangGraph Process Analyst runs local **Ollama (qwen3:4b)** at $0 cost over strictly allowlisted read-only tools and wraps log text in ` + '`<untrusted_event_data>`' + ` prompt-injection delimiters behind human-approval checkpoints. The system is verified by **4/4 analytics golden fixtures**, **44/44 backend pytest tests across 17 modules**, **7/7 Angular unit tests**, **3/3 Playwright E2E suites**, 57 OpenAPI 3.1 paths, and 5 Alembic migrations.`,
+      sourceLink,
+      matchedProjectId: project.id,
+      suggestedFollowUps: followUps,
+      retrievedChunks,
+      providerUsed: 'local-rag'
+    };
+  }
 
   // Tailored deep-dive for MetricHawk specific sub-questions
   if (project.id === 'metrichawk' && asksSecurityOrTests) {
@@ -346,11 +364,11 @@ export function synthesizeLocalGroundedRAGAnswer(
     const names = level1.map((p) => `**${p.title}** (${p.category})`).join(', ');
     return {
       text: `I have architected **${PORTFOLIO_DATA.projects.length} verified engineering and analytics systems**, including **${liveCount} live deployed applications** and **28+ open-source GitHub repositories**.\n\nAt the top tier, my **${level1.length} Level 1 Flagships** are ${names}. Across the broader portfolio, I have shipped specialized builds in Generative AI & Computer Vision (*ProctorShield*, *FoodCue*, *RewindVerse*, *NeuroSync AI*), Full-Stack SaaS (*Madirae & Co*, *UNNATI*, *Velixo*, *TalentForge*, *NexSpace*), and Business Strategy.\n\nJust ask me *"How does MetricHawk work?"* or mention any project name and I can break down its exact architecture, tech stack, and metrics!`,
-      sourceLink: { label: 'Browse All 30 Projects', url: '#projects' },
+      sourceLink: { label: 'Browse All 31 Projects', url: '#projects' },
       suggestedFollowUps: [
+        'How does OpsTrail AI work?',
         'How does MetricHawk work?',
-        'How does ProcuraX work?',
-        'Tell me about RewindVerse'
+        'How does ProcuraX work?'
       ],
       retrievedChunks,
       providerUsed: 'local-rag'
@@ -358,7 +376,7 @@ export function synthesizeLocalGroundedRAGAnswer(
   }
 
   // 2. Tech-Filtered Project Lookup (e.g. "Which projects use FastAPI / PostgreSQL / Next.js?")
-  const stackMatch = qLower.match(/\b(fastapi|postgresql|next\.js|langgraph|tensorflow|opencv|webrtc|python|react|pytorch)\b/i);
+  const stackMatch = qLower.match(/\b(fastapi|postgresql|next\.js|angular|duckdb|pandera|simpy|langgraph|tensorflow|opencv|webrtc|python|react|pytorch)\b/i);
   if (stackMatch && (qLower.includes('project') || qLower.includes('built with') || qLower.includes('which'))) {
     const tech = stackMatch[1].toLowerCase();
     const matchingProjects = PORTFOLIO_DATA.projects.filter(
@@ -474,7 +492,7 @@ export function synthesizeLocalGroundedRAGAnswer(
     primary?.id === 'parth-bio-overview'
   ) {
     return {
-      text: `I bridge two worlds that rarely overlap cleanly: **hands-on AI & full-stack engineering** and **quantitative business analytics**—pairing my B.E. in Computer Science with a PGDM in Business Analytics from **JAGSoM, Bengaluru**.\n\nAcross **30 verified software systems** (including MetricHawk, ProcuraX, MarketScope.io, and ProctorShield), I write production TypeScript, Next.js 15, Python, FastAPI, LangGraph, and PostgreSQL code while modeling A/B test validity, LTV cohorts, unit economics, and executive KPI frameworks.\n\nBacked by **93 unique industry credentials** (IBM, Microsoft Power BI PL-300, Google, Anthropic, PMI, Oracle, HackerRank, McKinsey) and a published empirical FinTech paper (R² = 0.856), I step onto teams ready to build reliable, business-aligned products from day one.`,
+      text: `I bridge two worlds that rarely overlap cleanly: **hands-on AI & full-stack engineering** and **quantitative business analytics**—pairing my B.E. in Computer Science with a PGDM in Business Analytics from **JAGSoM, Bengaluru**.\n\nAcross **31 verified software systems** (including OpsTrail AI, MetricHawk, ProcuraX, MarketScope.io, and ProctorShield), I write production Angular 21, Next.js 15, TypeScript, Python, FastAPI, DuckDB, LangGraph, and PostgreSQL code while modeling A/B test validity, process mining KPIs, LTV cohorts, and unit economics.\n\nBacked by **93 unique industry credentials** (IBM, Microsoft Power BI PL-300, Google, Anthropic, PMI, Oracle, HackerRank, McKinsey) and a published empirical FinTech paper (R² = 0.856), I step onto teams ready to build reliable, business-aligned products from day one.`,
       sourceLink: { label: 'Connect on LinkedIn', url: 'https://www.linkedin.com/in/parth--ahuja/' },
       suggestedFollowUps: buildContextualFollowUps(retrievedChunks),
       retrievedChunks,

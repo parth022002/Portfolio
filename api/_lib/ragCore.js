@@ -12,9 +12,9 @@ export const PORTFOLIO_SUMMARY = {
   github: 'https://github.com/parth022002',
   linkedin: 'https://www.linkedin.com/in/parth--ahuja/',
   counts: {
-    projects: 30,
-    liveDemos: 22,
-    githubRepos: 28,
+    projects: 31,
+    liveDemos: 23,
+    githubRepos: 29,
     certificates: 93,
     highImpactCertificates: 20,
     rankedSkills: 100,
@@ -27,6 +27,9 @@ export const PORTFOLIO_SUMMARY = {
  */
 export function classifyIntent(query = '') {
   const q = query.toLowerCase();
+  if (q.includes('opstrail') || q.includes('process intelligence') || q.includes('process mining') || q.includes('xes') || q.includes('duckdb') || q.includes('simpy') || q.includes('ping-pong') || q.includes('m01')) {
+    return 'flagship_opstrail';
+  }
   if (q.includes('metrichawk') || q.includes('srm') || q.includes('cuped') || q.includes('msprt') || q.includes('claim verifier') || q.includes('product intelligence')) {
     return 'flagship_metrichawk';
   }

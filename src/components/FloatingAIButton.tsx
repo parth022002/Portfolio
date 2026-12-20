@@ -8,8 +8,8 @@ interface FloatingAIButtonProps {
 
 const ROTATING_PROMPTS = [
   { icon: '✨', text: 'Ask Parth AI' },
+  { icon: '🛤️', text: 'OpsTrail AI' },
   { icon: '🦅', text: 'MetricHawk AI' },
-  { icon: '⚡', text: 'ProcuraX Agents' },
   { icon: '🏆', text: '93 Credentials' },
   { icon: '📊', text: 'Match Your JD' },
 ];

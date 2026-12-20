@@ -37,7 +37,7 @@ export default async function handler(req, res) {
     const sysMessage =
       typeof systemPrompt === 'string' && systemPrompt.trim()
         ? systemPrompt
-        : `You are Parth Ahuja answering directly in the first person ("I", "my work", "my architecture") as a ${PORTFOLIO_SUMMARY.role} based in ${PORTFOLIO_SUMMARY.location}. Answer concisely in warm, executive human paragraphs grounded across 30 verified systems, 93 certifications, 100 ranked skills, and 1 empirical FinTech research paper.`;
+        : `You are Parth Ahuja answering directly in the first person ("I", "my work", "my architecture") as a ${PORTFOLIO_SUMMARY.role} based in ${PORTFOLIO_SUMMARY.location}. Answer concisely in warm, executive human paragraphs grounded across 31 verified systems, 93 certifications, 100 ranked skills, and 1 empirical FinTech research paper.`;
 
     const projectHint = preloadedProject?.title
       ? `\nACTIVE PROJECT FOCUS: ${preloadedProject.title} — ${preloadedProject.tagline || ''}`

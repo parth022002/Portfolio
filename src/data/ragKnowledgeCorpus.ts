@@ -22,7 +22,7 @@ const CURATED_CHUNKS: RAGDocumentChunk[] = [
     content: `Parth Ahuja is a Full-Stack AI Engineer and Business Analytics Strategist based in Bengaluru, India.
 He bridges high-performance systems engineering (Python, FastAPI, LangGraph, React 19, Next.js 15, PyTorch, OpenCV, PostgreSQL) with quantitative data-driven product strategy.
 He holds a dual background: a Post Graduate Diploma in Management (PGDM) in Business Analytics from Jagdish Sheth School of Management (JAGSoM, Bengaluru) and a Bachelor of Engineering (B.E.) in Computer Science.
-Parth has architected and verified 30 production-grade engineering and analytics systems, earned 93 unique deduplicated certifications (ranked across 20 High-Impact, 60 Core, and 13 Foundation tiers), and authored an empirical FinTech research paper (R² = 0.856).
+Parth has architected and verified 31 production-grade engineering and analytics systems, earned 93 unique deduplicated certifications (ranked across 20 High-Impact, 60 Core, and 13 Foundation tiers), and authored an empirical FinTech research paper (R² = 0.856).
 He is open to full-time engineering, analytics, and product roles worldwide (Onsite, Hybrid, Remote, or relocation).
 Email: parth022002@gmail.com | LinkedIn: https://www.linkedin.com/in/parth--ahuja/ | GitHub: https://github.com/parth022002 | Linktree: https://linktr.ee/parthahuja | Resume: /resume.pdf`,
     sourceUrl: 'https://www.linkedin.com/in/parth--ahuja/',
@@ -51,7 +51,26 @@ Strategic Implication: FinTech robo-advisors must pivot from feature-centric mar
     sourceLabel: 'Download Full Research Paper (PDF)'
   },
 
-  // 3. FLAGSHIP 1: METRICHAWK
+  // 3. FLAGSHIP 1: OPSTRAIL AI
+  {
+    id: 'project-opstrail-ai',
+    projectId: 'opstrail-ai',
+    category: 'project',
+    title: 'OpsTrail AI — Local-First AI Process Intelligence & Operations Governance Platform',
+    keywords: ['opstrail', 'opstrail ai', 'process intelligence', 'process mining', 'angular', 'angular 21', 'duckdb', 'pandera', 'pyarrow', 'defusedxml', 'xes', 'ieee 1849', 'ollama', 'qwen3', 'langgraph', 'simpy', 'm01', 'm11', 'ping-pong', 'quarantine', 'rbac', 'if-match', 'alembic', 'openapi', 'flagship'],
+    content: `OpsTrail AI ("Trace Every Process. Improve Every Outcome.") is Parth's Level 1 Flagship local-first IT incident process-intelligence POC operating at $0 default cost (local Ollama qwen3:4b, with optional free-tier BYOK deployment on Vercel, Render, and Neon).
+Problem: IT operations teams struggle with fragmented multi-format incident exports, hidden queue ping-pong loops, invented SLA figures, and risky cloud LLM wrappers that leak ticket descriptions or fabricate numbers.
+Solution Architecture:
+- Universal Quarantine Ingestion across 13+ formats (CSV, TSV, .xlsx, JSON/JSONL/NDJSON, Parquet, YAML, XML/XES, .log/.txt, .gz) enforcing magic-byte sniffing, XXE/DTD blocking, Excel macro guards, and CSV formula neutralization before canonical Parquet persistence.
+- Deterministic Process Mining Engine (opstrail_analytics v1.0.0) powered by DuckDB, Pandera validation, PyArrow, and an AGPL-free pure-Python defusedxml IEEE 1849 XES parser (replacing pm4py), generating reproducible DFGs, variants, and 17 versioned KPIs (M01–M17) with Observed/Computed/Predicted/Simulated epistemic badges.
+- Controlled AI & Advanced Analytics: Human-approval LangGraph AI Process Analyst (allowlisted read-only tools and <untrusted_event_data> prompt-injection delimiters), local TF-IDF Agentic RAG Project Guide (langchain-core + langgraph), chronological point-in-time scikit-learn delay-risk ML models, and multi-seed SimPy discrete-event queue simulations.
+- Enterprise Governance & Verification: Angular 21 (TypeScript strict, Plotly.js), FastAPI, PostgreSQL 16, SQLAlchemy 2, 4-role workspace RBAC, If-Match optimistic locking, HMAC-signed exports, and append-only audit logs. Validated on synthetic IT incident showcase (1,200 baseline cases, 10,304 events, 10 activities, 24 variants; 1,000 follow-up cases tracking M11 ping-pong rate from 12.79% down to 4.78%), backed by 57 OpenAPI 3.1 paths, 14 ADRs, 5 Alembic migrations (0001–0005), 4/4 analytics golden fixtures, 44/44 backend pytest tests across 17 modules, 7/7 Angular unit tests, and 3/3 Playwright E2E suites.
+Live Demo: https://frontend-angular-lime.vercel.app/ | GitHub: https://github.com/parth022002/opstrail-ai`,
+    sourceUrl: 'https://frontend-angular-lime.vercel.app/',
+    sourceLabel: 'OpsTrail AI Live Showcase'
+  },
+
+  // 4. FLAGSHIP 2: METRICHAWK
   {
     id: 'project-metrichawk',
     projectId: 'metrichawk',
@@ -184,7 +203,7 @@ Key Contributions:
     category: 'skills',
     title: '100 Ranked Competencies & Full Technical Stack Inventory',
     keywords: ['skills', 'tech stack', 'python', 'fastapi', 'langgraph', 'langchain', 'react', 'next.js', 'typescript', 'pytorch', 'opencv', 'sql', 'power bi', 'tableau', 'excel', 'rag', 'product management', 'agile'],
-    content: `Parth maintains 100 ranked, evidence-backed competencies cross-referenced against 30 projects and 93 verified certificates:
+    content: `Parth maintains 100 ranked, evidence-backed competencies cross-referenced against 31 projects and 93 verified certificates:
 - Top Ranked Competencies (#1–#10): Business Analysis (#1), Data Analysis (#2), SQL (#3), Microsoft Excel (#4), Requirements Gathering (#5), Stakeholder Management (#6), Power BI (#7), Python (#8), Project Management (#9), Business Intelligence (#10).
 - AI, ML & Agents: LangGraph, LangChain, RAG & Vector Search (FAISS), MCP, CrewAI, AutoGen, PyTorch, TensorFlow, OpenCV, MediaPipe, Causal Inference (CUPED, CUPAC, mSPRT, SRM++), Fader-Hardie sBG LTV.
 - Full-Stack & Cloud: Next.js 15, React 19, TypeScript, FastAPI (ASGI), Node.js, PostgreSQL (Row-Level Security, Neon), MongoDB, Prisma ORM, WebRTC, Google Cloud Platform (GCP), Vercel.
@@ -217,24 +236,24 @@ Key Contributions:
     keywords: ['why hire', 'interview', 'hire me', 'strengths', 'value', 'leadership', 'differentiator', 'full stack ai engineer', 'product strategist', 'business analyst', 'yourself', 'introduce'],
     content: `Why Parth Ahuja stands out for High-Impact AI, Product Analytics, and Full-Stack Engineering teams:
 1. Rare Dual Competency: Combines Computer Science Engineering with a PGDM in Business Analytics (JAGSoM, Bengaluru). Writes production FastAPI/Next.js/LangGraph code AND models causal A/B tests, LTV retention, econometric PLS-SEM, and executive BRDs.
-2. Proven Builder Track Record: 30 verified systems shipped (22 live production demos, 28 GitHub repositories), led by MetricHawk (Next.js 15 + FastAPI experiment governance), ProcuraX (Agentic Supply Chain AI), MarketScope.io (Quant Valuation), and ProctorShield (WebRTC Computer Vision).
+2. Proven Builder Track Record: 31 verified systems shipped (23 live production demos, 29 GitHub repositories), led by OpsTrail AI (Local-First Process Mining & LangGraph), MetricHawk (Next.js 15 + FastAPI experiment governance), ProcuraX (Agentic Supply Chain AI), MarketScope.io (Quant Valuation), and ProctorShield (WebRTC Computer Vision).
 3. Verified Academic & Industry Credentials: 93 deduplicated certifications across IBM, Microsoft (PL-300 Power BI), Google, Anthropic, PMI, Oracle, HackerRank, and McKinsey, plus a published FinTech empirical research paper (R² = 0.856).
 4. Immediate Availability: Ready to contribute on day one across Bengaluru, hybrid, or global remote teams.`,
     sourceUrl: '#contact',
     sourceLabel: 'Contact Parth Directly'
   },
 
-  // 13. PORTFOLIO CATALOG & ALL 30 PROJECTS SUMMARY
+  // 14. PORTFOLIO CATALOG & ALL 31 PROJECTS SUMMARY
   {
     id: 'portfolio-catalog-summary',
     category: 'project',
-    title: 'Complete Portfolio Catalog — 30 Verified Engineering & Analytics Systems',
+    title: 'Complete Portfolio Catalog — 31 Verified Engineering & Analytics Systems',
     keywords: ['all projects', 'list projects', 'flagships', 'level 1', 'how many projects', 'live demos', 'github repos', 'catalog', 'portfolio overview'],
-    content: `Parth has built and documented 30 verified systems (22 live production demos, 28 GitHub repositories):
-Level 1 Flagships: MetricHawk (Product Intelligence & Experiment Governance), ProcuraX (Agentic Supply Chain AI), MarketScope.io (Multi-Asset Investment Research), College Canteen Wastage Optimization (Operations/EOQ), Bengaluru Metro Yellow Line Crowd Management.
+    content: `Parth has built and documented 31 verified systems (23 live production demos, 29 GitHub repositories):
+Level 1 Flagships: OpsTrail AI (Local-First IT Incident Process Intelligence), MetricHawk (Product Intelligence & Experiment Governance), ProcuraX (Agentic Supply Chain AI), MarketScope.io (Multi-Asset Investment Research), College Canteen Wastage Optimization (Operations/EOQ), Bengaluru Metro Yellow Line Crowd Management.
 Standout AI, Full-Stack & Data Systems: ProctorShield (WebRTC Computer Vision), Madirae & Co (Three.js 3D Spirits Platform), FoodCue (OCR Label Intelligence), UNNATI (Growth & Assessment Platform), RewindVerse (ML Training Replay), MaskedMind (Anonymous Campus SaaS), API HealthLab, Zentrix AI, TalentForge, Velixo, NeuroSync AI, VChat (WebRTC Video), RaagaWave, NexSpace (Next.js Social), Discord Clone, FlexConvert, LinkWay, and ShoeSavvy.`,
     sourceUrl: '#projects',
-    sourceLabel: 'Browse All 30 Projects'
+    sourceLabel: 'Browse All 31 Projects'
   },
 
   // 14. CONTACT, RESUME & AVAILABILITY

@@ -6,9 +6,9 @@
 
 const PRESET_HUMAN_DIALOGUES: Record<string, string> = {
   pitch:
-    "Hi, I am Parth Ahuja, a Full-Stack AI Engineer with a PGDM in Business Analytics from JagSom. I build production Agentic AI, product intelligence, and computer vision platforms like MetricHawk, ProcuraX, and ProctorShield, backed by thirty verified systems and ninety-three industry certifications.",
+    "Hi, I am Parth Ahuja, a Full-Stack AI Engineer with a PGDM in Business Analytics from JagSom. I build production Agentic AI, process and product intelligence, and computer vision platforms like OpsTrail AI, MetricHawk, ProcuraX, and ProctorShield, backed by thirty-one verified systems and ninety-three industry certifications.",
   fallback:
-    "I have engineered thirty verified systems across Product Intelligence, Generative AI, Full-Stack applications, and Business Analytics. Feel free to explore any project or ask how its architecture works."
+    "I have engineered thirty-one verified systems across Process Intelligence, Product Intelligence, Generative AI, Full-Stack applications, and Business Analytics. Feel free to explore any project or ask how its architecture works."
 };
 
 /**
@@ -60,6 +60,10 @@ function normalizeForSpeech(input: string): string {
     .replace(/β/g, 'beta')
     .replace(/α/g, 'alpha')
     .replace(/\bJAGSoM\b/gi, 'JagSom')
+    .replace(/\bM01–M17\b/gi, 'M zero one to M seventeen')
+    .replace(/\bdefusedxml\b/gi, 'defused XML')
+    .replace(/\bSimPy\b/gi, 'Sim Pie')
+    .replace(/\bXES\b/g, 'X E S')
     .replace(/\bPLS-SEM\b/gi, 'P L S S E M')
     .replace(/\bmSPRT\b/gi, 'sequential M S P R T')
     .replace(/\bSRM\+\+/gi, 'S R M plus plus')

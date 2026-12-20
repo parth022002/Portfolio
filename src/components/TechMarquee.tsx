@@ -13,13 +13,19 @@ export const TechMarquee: React.FC = () => {
     { 
       type: 'MILESTONE', 
       badge: 'VERIFIED REPO', 
-      label: '30 Verified Systems • 93 Ranked Credentials • 22 Live Demos • 28 GitHub Repos' 
+      label: '31 Verified Systems • 93 Ranked Credentials • 23 Live Demos • 29 GitHub Repos' 
     },
     // 2. Primary Target Role
     { 
       type: 'ROLE', 
       badge: 'CAREER PROFILE', 
       label: 'Full-Stack AI Engineer' 
+    },
+    // 2a. Flagship Project (OpsTrail AI)
+    { 
+      type: 'PROJECT', 
+      badge: 'PROCESS INTELLIGENCE', 
+      label: 'OpsTrail AI • Angular 21, FastAPI, DuckDB Process Mining & LangGraph Analyst' 
     },
     // 2b. Flagship Project 0 (MetricHawk)
     { 

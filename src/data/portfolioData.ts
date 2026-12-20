@@ -109,10 +109,10 @@ export const PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/parth--ahuja/",
     linktree: "https://linktr.ee/parthahuja",
     stats: [
-      { label: "Projects Completed", value: "30" },
+      { label: "Projects Completed", value: "31" },
       { label: "Verified Certifications", value: "93" },
       { label: "Ranked Core Skills", value: "100" },
-      { label: "Code Repositories", value: "28+" },
+      { label: "Code Repositories", value: "29+" },
     ]
   },
 
@@ -1910,7 +1910,7 @@ export const PORTFOLIO_DATA = {
     {
       categoryName: "Business Analysis & Product Strategy",
       skills: [
-        { name: "Business Analysis", level: "Expert", proofCount: 7, projectIds: ["metrichawk", "proctorshield", "nexspace", "shoesavvy"] },
+        { name: "Business Analysis", level: "Expert", proofCount: 8, projectIds: ["opstrail-ai", "metrichawk", "proctorshield", "nexspace", "shoesavvy"] },
         { name: "Requirements Gathering", level: "Expert", proofCount: 5, projectIds: ["proctorshield", "taskflow"] },
         { name: "Stakeholder Management", level: "Advanced", proofCount: 4, projectIds: ["proctorshield", "vchat"] },
         { name: "Agile Methodologies", level: "Expert", proofCount: 5, projectIds: ["taskflow", "nexspace"] },
@@ -1923,7 +1923,7 @@ export const PORTFOLIO_DATA = {
     {
       categoryName: "Data Analytics & Business Intelligence",
       skills: [
-        { name: "Data Analysis", level: "Expert", proofCount: 7, projectIds: ["metrichawk", "proctorshield", "shoesavvy", "nexspace"] },
+        { name: "Data Analysis", level: "Expert", proofCount: 8, projectIds: ["opstrail-ai", "metrichawk", "proctorshield", "shoesavvy", "nexspace"] },
         { name: "SQL (Advanced)", level: "Expert", proofCount: 6, projectIds: ["shoesavvy", "spotify-clone", "proctorshield"] },
         { name: "Microsoft Excel", level: "Advanced", proofCount: 4, projectIds: ["shoesavvy"] },
         { name: "Power BI", level: "Expert", proofCount: 8, projectIds: ["metrichawk", "shoesavvy", "taskflow"] },
@@ -1939,7 +1939,7 @@ export const PORTFOLIO_DATA = {
         { name: "Generative AI", level: "Expert", proofCount: 5, projectIds: ["chat-with-pdf", "echo-assistant"] },
         { name: "Large Language Models (LLMs)", level: "Expert", proofCount: 4, projectIds: ["chat-with-pdf"] },
         { name: "Prompt Engineering", level: "Expert", proofCount: 5, projectIds: ["chat-with-pdf"] },
-        { name: "AI Agents", level: "Advanced", proofCount: 3, projectIds: ["chat-with-pdf"] },
+        { name: "AI Agents", level: "Advanced", proofCount: 4, projectIds: ["opstrail-ai", "procurax", "chat-with-pdf"] },
         { name: "TensorFlow", level: "Advanced", proofCount: 4, projectIds: ["proctorshield"] },
         { name: "OpenCV", level: "Advanced", proofCount: 3, projectIds: ["proctorshield"] },
         { name: "Python (Programming Language)", level: "Expert", proofCount: 6, projectIds: ["proctorshield", "chat-with-pdf", "echo-assistant"] },
@@ -1976,7 +1976,7 @@ export const PORTFOLIO_DATA = {
       categoryName: "Operations & Supply Chain",
       skills: [
         { name: "Operations Management", level: "Advanced", proofCount: 3, projectIds: ["shoesavvy"] },
-        { name: "Operations Analytics", level: "Advanced", proofCount: 3, projectIds: ["shoesavvy"] },
+        { name: "Operations Analytics", level: "Advanced", proofCount: 4, projectIds: ["opstrail-ai", "shoesavvy"] },
         { name: "Supply Chain Management", level: "Advanced", proofCount: 3, projectIds: ["shoesavvy"] },
         { name: "Supply Chain Analytics", level: "Advanced", proofCount: 3, projectIds: ["shoesavvy"] },
         { name: "Demand Forecasting & Planning", level: "Proficient", proofCount: 3, projectIds: ["shoesavvy"] },

@@ -2,8 +2,89 @@ import type { Project } from './portfolioData';
 
 export const COMPLETED_PROJECTS: Project[] = [
   {
-    "id": "metrichawk",
+    "id": "opstrail-ai",
     "number": "01",
+    "title": "OpsTrail AI",
+    "tagline": "Local-First AI Process Intelligence, Process Mining & Operations Governance Platform",
+    "category": "AI & GenAI",
+    "status": "Live Demo",
+    "importanceLevel": "Level 1",
+    "projectType": "PERSONAL",
+    "img": "/Feature Project/OpsTrail - AI Powered Process Intelligence/01_landing_hero.jpg",
+    "images": [
+      "/Feature Project/OpsTrail - AI Powered Process Intelligence/01_landing_hero.jpg",
+      "/Feature Project/OpsTrail - AI Powered Process Intelligence/03_process_discovery_map.jpg",
+      "/Feature Project/OpsTrail - AI Powered Process Intelligence/08_operations_kpis_m01_m17.jpg",
+      "/Feature Project/OpsTrail - AI Powered Process Intelligence/04_workspace_quarantine_upload.jpg",
+      "/Feature Project/OpsTrail - AI Powered Process Intelligence/06_evidence_investigations.jpg",
+      "/Feature Project/OpsTrail - AI Powered Process Intelligence/05_improvements_register.jpg",
+      "/Feature Project/OpsTrail - AI Powered Process Intelligence/07_p1_gates_local_ai.jpg",
+      "/Feature Project/OpsTrail - AI Powered Process Intelligence/02_agentic_rag_guide.jpg"
+    ],
+    "imageCaptions": [
+      "OpsTrail AI — Landing Hero & Zero-Cost Local-First Architecture Schematic",
+      "OpsTrail AI — Directly-Follows Process Discovery Map (1,200 Cases, 10,304 Events, 24 Variants)",
+      "OpsTrail AI — Governed Operations KPI Dashboard (M01–M17 with Observed vs Computed Lineage)",
+      "OpsTrail AI — Quarantine-First Secure Upload Staging Across 13+ Event Log Formats",
+      "OpsTrail AI — Evidence-Backed Cohort Investigations (Ping-Pong vs SLA Breach & P90 Cycle Time)",
+      "OpsTrail AI — Improvement Actions Register & Before/After Observational Comparison (12.79% → 4.78%)",
+      "OpsTrail AI — Gated P1 Delay-Risk ML (scikit-learn), SimPy Queue Simulation & LangGraph Process Analyst",
+      "OpsTrail AI — Floating Agentic RAG Project Guide (LangGraph + TF-IDF + Cited SOP Retrieval)"
+    ],
+    "liveUrl": "https://frontend-angular-lime.vercel.app/",
+    "githubUrl": "https://github.com/parth022002/opstrail-ai",
+    "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
+    "businessImpact": "Transforms raw multi-format IT incident logs into reproducible directly-follows process maps and 17 governed KPIs (M01–M17) at $0 default operating cost, isolating ping-pong rework bottlenecks tracked from 12.79% down to 4.78% across longitudinal cohorts.",
+    "technicalSummary": "Full-stack local-first process intelligence POC built with Angular 21 (TypeScript strict, Plotly.js), FastAPI, PostgreSQL 16, SQLAlchemy 2, DuckDB, PyArrow, Pandera, and an AGPL-free defusedxml IEEE 1849 XES parser—pairing a human-approval LangGraph Process Analyst, TF-IDF Agentic RAG Guide, point-in-time scikit-learn delay-risk models, and multi-seed SimPy queue simulations.",
+    "problemStatement": "IT service desks receive fragmented multi-format incident exports riddled with injection risks, opaque queue ping-pong loops, invented SLA numbers, and unsafe cloud LLM wrappers that leak ticket data or fabricate metrics.",
+    "highlights": [
+      "Turns 13+ event-log formats (CSV, TSV, .xlsx, JSON/JSONL/NDJSON, Parquet, YAML, XML/XES, .log/.txt, .gz) into deterministic DFGs, Pandera readiness audits & 17 versioned KPIs (M01–M17) via DuckDB & defusedxml XES.",
+      "Quarantine-first uploads (magic-byte sniffing, XXE/DTD blocking, macro guards, CSV formula neutralization), 4-role RBAC, If-Match locking, HMAC exports, and LangGraph human-approval AI with <untrusted_event_data> prompt-injection delimiters.",
+      "Validated on 1,200 baseline cases (10,304 events, 24 variants) & 1,000 follow-up cases; backed by 57 OpenAPI 3.1 paths, 14 ADRs, 5 Alembic migrations, 44/44 pytest backend tests, 7/7 Angular tests, and 3/3 Playwright E2E suites."
+    ],
+    "solutionArchitecture": "Angular 21 SPA -> FastAPI Monolith (RBAC, Quarantine Upload, Optimistic Locking, Cost Guard) -> opstrail_analytics (Pandera + DuckDB + PyArrow + defusedxml IEEE 1849 XES) -> PostgreSQL 16 / Neon + LangGraph Process Analyst (Ollama qwen3:4b / BYOK) & Agentic TF-IDF RAG + scikit-learn Delay-Risk ML + SimPy Queue Simulator.",
+    "techStack": [
+      "Angular 21",
+      "FastAPI",
+      "DuckDB",
+      "PostgreSQL 16",
+      "LangGraph",
+      "Pandera & PyArrow",
+      "scikit-learn & SimPy",
+      "Ollama (qwen3:4b)"
+    ],
+    "keyMetrics": [
+      {
+        "label": "KPI & Format Coverage",
+        "value": "M01–M17 · 13+ Formats"
+      },
+      {
+        "label": "Verification Battery",
+        "value": "44 API + 7 Unit + 3 E2E"
+      },
+      {
+        "label": "M11 Ping-Pong Tracked",
+        "value": "12.79% → 4.78%"
+      }
+    ],
+    "relatedSkills": [
+      "Process Intelligence",
+      "Business Analysis",
+      "Operations Analytics",
+      "Python (Programming Language)",
+      "FastAPI",
+      "DuckDB",
+      "PostgreSQL",
+      "AI Agents",
+      "LangGraph",
+      "Machine Learning",
+      "Angular",
+      "TypeScript"
+    ]
+  },
+  {
+    "id": "metrichawk",
+    "number": "02",
     "title": "MetricHawk",
     "tagline": "Product Intelligence, Experiment Governance & Telemetry Assurance Platform",
     "category": "Business Analytics & Strategy",
@@ -81,7 +162,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "procurax",
-    "number": "02",
+    "number": "03",
     "title": "ProcuraX",
     "tagline": "Agentic AI for Supply Chain & Procurement Decision Intelligence",
     "category": "AI & GenAI",
@@ -151,7 +232,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "marketscope",
-    "number": "03",
+    "number": "04",
     "title": "MarketScope.io",
     "tagline": "AI-Powered Multi-Asset Investment Research & Decision Support",
     "category": "AI & GenAI",
@@ -227,7 +308,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "canteen-optimization",
-    "number": "04",
+    "number": "05",
     "title": "College Canteen Inventory, Sales & Wastage Optimization System",
     "tagline": "Operations Management & Demand Forecasting Capstone",
     "category": "Business Analytics & Strategy",
@@ -291,7 +372,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "metro-crowd-management",
-    "number": "05",
+    "number": "06",
     "title": "Queue & Crowd Management System in Bengaluru Metro Yellow Line",
     "tagline": "Operations Management & Passenger Throughput Study at Electronic City",
     "category": "Business Analytics & Strategy",
@@ -355,7 +436,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "proctorshield",
-    "number": "06",
+    "number": "07",
     "title": "ProctorShield",
     "tagline": "AI-Powered Real-Time Remote Examination Integrity System",
     "category": "AI & GenAI",
@@ -418,7 +499,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "madirae",
-    "number": "07",
+    "number": "08",
     "title": "Madirae & Co",
     "tagline": "Premium Indian Spirits & Wine Digital Brand Intelligence",
     "category": "Full Stack",
@@ -485,7 +566,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "foodcue",
-    "number": "08",
+    "number": "09",
     "title": "FoodCue",
     "tagline": "Packaged Food Label Intelligence, OCR SmartScan & Expiry Reminder",
     "category": "AI & GenAI",
@@ -549,7 +630,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "unnati",
-    "number": "09",
+    "number": "10",
     "title": "UNNATI",
     "tagline": "AI Career Capability, Resume Matching & Interview Preparation Platform",
     "category": "AI & GenAI",
@@ -628,7 +709,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "rewindverse",
-    "number": "10",
+    "number": "11",
     "title": "RewindVerse",
     "tagline": "Interactive Machine Learning Training Replay & Experiment Intelligence Platform",
     "category": "AI & GenAI",
@@ -696,7 +777,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "maskedmind",
-    "number": "11",
+    "number": "12",
     "title": "MaskedMind",
     "tagline": "SaaS Platform for Anonymous Campus Communities & Support Networks",
     "category": "Full Stack",
@@ -761,7 +842,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "data-visualization",
-    "number": "12",
+    "number": "13",
     "title": "Data Visualization",
     "tagline": "Executive BI Dashboards, ETL Pipelines & Operational Telemetry",
     "category": "Business Analytics & Strategy",
@@ -842,7 +923,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "omnirex",
-    "number": "13",
+    "number": "14",
     "title": "OmniRex",
     "tagline": "Universal Multi-PDF Analytical AI & RAG Intelligence Engine",
     "category": "AI & GenAI",
@@ -904,7 +985,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "nova",
-    "number": "14",
+    "number": "15",
     "title": "Nova",
     "tagline": "Voice Assistant & OS Automation Daemon",
     "category": "AI & GenAI",
@@ -967,7 +1048,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "api-healthlab",
-    "number": "15",
+    "number": "16",
     "title": "API HealthLab",
     "tagline": "Real-Time Microservice Uptime, Latency & SSL Certificate Monitor",
     "category": "Full Stack",
@@ -1036,7 +1117,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "zentrix-ai",
-    "number": "16",
+    "number": "17",
     "title": "Zentrix AI",
     "tagline": "Developer Knowledge Forum & Technical Debate Ecosystem",
     "category": "Full Stack",
@@ -1103,7 +1184,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "talentforge",
-    "number": "17",
+    "number": "18",
     "title": "TalentForge",
     "tagline": "AI Resume & Technical Interview Intelligence Engine",
     "category": "AI & GenAI",
@@ -1169,7 +1250,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "velixo",
-    "number": "18",
+    "number": "19",
     "title": "Velixo",
     "tagline": "Collaborative Agile Task Manager & Work OS",
     "category": "Full Stack",
@@ -1236,7 +1317,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "neurosync",
-    "number": "19",
+    "number": "20",
     "title": "NeuroSync AI",
     "tagline": "Multimodal Intelligence Dashboard & Human Sensory Fusion Architecture",
     "category": "AI & GenAI",
@@ -1300,7 +1381,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "vchat",
-    "number": "20",
+    "number": "21",
     "title": "VChat",
     "tagline": "Encrypted Peer-to-Peer Real-Time WebRTC Video Conferencing Engine",
     "category": "Data & Real-time",
@@ -1362,7 +1443,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "raagawave",
-    "number": "21",
+    "number": "22",
     "title": "RaagaWave",
     "tagline": "High-Fidelity Audio Streaming Engine & Virtual Soundboard",
     "category": "AI & GenAI",
@@ -1425,7 +1506,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "nexspace",
-    "number": "22",
+    "number": "23",
     "title": "NexSpace",
     "tagline": "High-Performance Next.js Social Media Platform",
     "category": "Full Stack",
@@ -1485,7 +1566,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "discord-clone",
-    "number": "23",
+    "number": "24",
     "title": "Discord Clone",
     "tagline": "Full-Stack Real-Time Voice, Video & Text Communication Hub",
     "category": "Full Stack",
@@ -1549,7 +1630,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "flexconvert",
-    "number": "24",
+    "number": "25",
     "title": "FlexConvert",
     "tagline": "Client-Side Automated 3D File, Audio & Media Transformation Platform",
     "category": "Full Stack",
@@ -1613,7 +1694,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "linkway",
-    "number": "25",
+    "number": "26",
     "title": "LinkWay",
     "tagline": "Enterprise Bio-Link & Analytics Redirection Platform",
     "category": "Full Stack",
@@ -1676,7 +1757,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "shoesavvy",
-    "number": "26",
+    "number": "27",
     "title": "ShoeSavvy",
     "tagline": "Scalable Full-Stack Footwear E-Commerce Engine & Dynamic Catalog",
     "category": "E-commerce",
@@ -1736,7 +1817,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "energizewell",
-    "number": "27",
+    "number": "28",
     "title": "EnergizeWell",
     "tagline": "Health, Fitness & Lifestyle Editorial Portal",
     "category": "Full Stack",
@@ -1797,7 +1878,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "techpulse",
-    "number": "28",
+    "number": "29",
     "title": "TechPulse",
     "tagline": "Technology News, Hardware Benchmarks & Editorial Platform",
     "category": "Full Stack",
@@ -1856,7 +1937,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "urbanhaven",
-    "number": "29",
+    "number": "30",
     "title": "UrbanHaven",
     "tagline": "Modern Interior Décor & Furniture E-Commerce Storefront",
     "category": "E-commerce",
@@ -1915,7 +1996,7 @@ export const COMPLETED_PROJECTS: Project[] = [
   },
   {
     "id": "easyshop",
-    "number": "30",
+    "number": "31",
     "title": "EazyShop",
     "tagline": "Multi-Category Retail E-Commerce Portal & Vendor Inventory Hub",
     "category": "E-commerce",
