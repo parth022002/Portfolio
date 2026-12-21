@@ -261,7 +261,7 @@ export async function askParthCopilot(options: CopilotQueryOptions): Promise<RAG
 }
 
 /**
- * Analyzes a Job Description across all 100 ranked skills, 30 projects, and 93 certificates
+ * Analyzes a Job Description across all 100 ranked skills, 32 projects, and 93 certificates
  * and queries /api/jd-match for backend AI executive alignment commentary
  */
 export async function analyzeJobDescription(jdText: string): Promise<JDAnalysisOutput> {
@@ -271,6 +271,8 @@ export async function analyzeJobDescription(jdText: string): Promise<JDAnalysisO
   const extraTerms = [
     'angular', 'duckdb', 'pandera', 'pyarrow', 'simpy', 'process mining', 'process intelligence',
     'crag', 'pgvector', 'bm25', 'rrf', 'rapidocr', 'redis', 'rls', 'ocr',
+    'drizzle', 'turnstile', 'livekit', 'uploadthing', 'ratchet', 'webassembly', 'tesseract',
+    'appwrite', 'resend', 'mcp', 'cloudflare workers', 'recharts', 'indexeddb', 'web workers',
     'next.js', 'fastapi', 'react', 'typescript', 'python', 'sql', 'postgresql', 'power bi',
     'tableau', 'excel', 'a/b testing', 'ab testing', 'experimentation', 'rag', 'langchain',
     'langgraph', 'genai', 'generative ai', 'machine learning', 'tensorflow', 'opencv',

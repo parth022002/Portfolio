@@ -185,13 +185,13 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://procurax-five.vercel.app/",
     "githubUrl": "https://github.com/parth022002/ProcuraX",
     "linkedinUrl": "https://lnkd.in/p/dgsGRphu",
-    "businessImpact": "Transforms supply chain resilience from reactive firefighting into sovereign decision intelligence, eliminating high-cost downtime by predicting shocks, quantifying multi-tier BOM runway exposures, and optimizing mitigation costs.",
-    "technicalSummary": "Agentic decision platform orchestrating external shock ingestion (GDELT, Marketaux, SEC filings), predictive disruption scoring, constraint optimization, and hybrid RAG contract checks with cryptographic human-in-the-loop approval.",
-    "problemStatement": "Traditional ERPs and BI tools are passive record-keepers that alert procurement teams only after safety stocks deplete and production lines halt during unforeseen supplier disruptions.",
+    "businessImpact": "Assesses revenue exposure, mitigation costs, supplier risks, and operational continuity through executive KPI dashboards and explainable human-in-the-loop procurement workflows.",
+    "technicalSummary": "Agentic AI platform integrating external disruption signals, predictive risk assessment, multi-tier BOM analysis, inventory runway calculations, scenario-based optimization, hybrid RAG, and human-in-the-loop approvals.",
+    "problemStatement": "Supply chain and procurement teams struggle to anticipate cascading multi-tier BOM risks, calculate true inventory runway during disruptions, and balance switching costs with explainable auditability.",
     "highlights": [
-      "Ingests external market and trade shock signals to compute exact multi-tier bill-of-materials (BOM) inventory runway exposures.",
-      "Solves constraint optimization balancing supplier switching costs against production line-down penalties with hybrid RAG verification.",
-      "Enforces cryptographic human-in-the-loop approval workflows with immutable decision packets before action staging."
+      "Integrates external disruption signals, predictive risk assessment, and multi-tier Bill-of-Materials (BOM) analysis to pinpoint supply-chain vulnerabilities.",
+      "Executes inventory runway calculations, scenario-based optimization, hybrid RAG grounding, and human-in-the-loop approval workflows for explainable procurement decisions.",
+      "Surfaces executive KPI dashboards tracking revenue exposure, mitigation costs, supplier risks, and operational continuity."
     ],
     "solutionArchitecture": "FastAPI ASGI backend orchestrating multi-agent state graphs -> Neon Serverless PostgreSQL persistence -> Hybrid RAG document embedding -> React 19 / TypeScript responsive executive cockpit on Vercel.",
     "techStack": [
@@ -206,27 +206,27 @@ export const COMPLETED_PROJECTS: Project[] = [
     ],
     "keyMetrics": [
       {
-        "label": "Signal Ingestion Recall",
-        "value": "99.4%"
+        "label": "Risk Scope",
+        "value": "Multi-Tier BOM"
       },
       {
-        "label": "Optimization Solve Time",
-        "value": "< 1.4s"
+        "label": "Optimization",
+        "value": "Scenario Engine"
       },
       {
-        "label": "Mitigation Packet Audit",
-        "value": "100% Traceable"
+        "label": "Governance",
+        "value": "Human-in-the-Loop"
       }
     ],
     "relatedSkills": [
-      "Python",
+      "Python (Programming Language)",
       "FastAPI",
       "LangGraph",
-      "Supply Chain",
+      "AI Agents",
+      "Supply Chain Management",
+      "Procurement & Supplier Risk",
       "PostgreSQL",
-      "RAG",
-      "Decision Intelligence",
-      "React",
+      "React.js",
       "TypeScript"
     ]
   },
@@ -263,47 +263,48 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://marketscope-two.vercel.app/",
     "githubUrl": "https://github.com/parth022002/marketscope",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Consolidates complex market signals, filings, and financial metrics into an explainable quantitative score, reducing research time from hours to seconds for institutional and retail investors.",
-    "technicalSummary": "AI-powered investment research platform combining live market data, financial statement analysis, DuPont ROE decomposition, and sentiment signals into a normalized composite score.",
-    "problemStatement": "Investors struggle with fragmented data across terminals, filings, and charts, leading to slow synthesis, subjective decisions, and missed market opportunities.",
+    "businessImpact": "Unifies market data, financial-statement analysis, peer valuation, DuPont ROE decomposition, and cited AI company research into a transparent quantitative scoring framework.",
+    "technicalSummary": "Full-stack multi-asset investment research and decision-support platform pairing a weighted scoring engine (35% fundamental quality, 25% growth momentum, 20% technical trends, 20% sentiment) with interactive charts and virtual paper trading.",
+    "problemStatement": "Equity and multi-asset analysts spend hours switching across disconnected market feeds, ratio spreadsheets, technical charts, and sentiment news without an integrated research workflow.",
     "highlights": [
-      "Proprietary quantitative scoring engine weighting fundamental quality (35%), growth momentum (25%), technical trends (20%), and sentiment (20%).",
-      "DuPont 3-stage / 5-stage ROE decomposition with peer valuation multiples and real-time interactive technical screening.",
-      "Cited AI company research with grounded financial citations and interactive virtual paper trading simulation."
+      "Quantitative scoring engine weighting fundamental quality (35%), growth momentum (25%), technical trends (20%), and sentiment (20%) into a normalized research score.",
+      "Brings together financial-statement analysis, peer valuation, DuPont analysis, technical screening, and interactive charting in one workspace.",
+      "Integrates cited AI-assisted company research (Gemini & OpenRouter) alongside virtual paper trading over live WebSockets, Twelve Data, and Financial Modeling Prep feeds."
     ],
-    "solutionArchitecture": "Next.js App Router & React 19 -> FastAPI / Python quantitative analytics engine -> PostgreSQL time-series store -> Twelve Data & FMP streaming APIs -> OpenRouter / Gemini LLM research citing.",
+    "solutionArchitecture": "Next.js & React frontend -> FastAPI / Python quantitative engine -> PostgreSQL store + WebSockets -> Twelve Data, Financial Modeling Prep, Gemini & OpenRouter.",
     "techStack": [
       "Next.js",
-      "React 19",
+      "React",
       "FastAPI",
       "Python",
       "PostgreSQL",
       "WebSockets",
-      "TradingView",
-      "TailwindCSS"
+      "Twelve Data",
+      "Financial Modeling Prep",
+      "Gemini & OpenRouter"
     ],
     "keyMetrics": [
       {
-        "label": "Scoring Engine Weights",
-        "value": "4 Factor Model"
+        "label": "Scoring Engine",
+        "value": "35 / 25 / 20 / 20"
       },
       {
-        "label": "Financial Citation Accuracy",
-        "value": "100% Grounded"
+        "label": "Research Toolkit",
+        "value": "DuPont · Peer Comps"
       },
       {
-        "label": "Streaming Latency",
-        "value": "< 95ms"
+        "label": "Simulation Mode",
+        "value": "Paper Trading"
       }
     ],
     "relatedSkills": [
-      "Financial Analysis",
-      "Python",
+      "Data Analysis",
+      "Business Intelligence (BI)",
+      "Python (Programming Language)",
       "FastAPI",
       "Next.js",
       "PostgreSQL",
-      "Data Analytics",
-      "Quantitative Modeling"
+      "Generative AI"
     ]
   },
   {
@@ -374,7 +375,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "metro-crowd-management",
     "number": "06",
     "title": "Queue & Crowd Management System in Bengaluru Metro Yellow Line",
-    "tagline": "Operations Management & Passenger Throughput Study at Electronic City",
+    "tagline": "Operations Management & Passenger Queue Study — Bengaluru Metro Yellow Line",
     "category": "Business Analytics & Strategy",
     "status": "Case Study",
     "importanceLevel": "Level 1",
@@ -394,15 +395,15 @@ export const COMPLETED_PROJECTS: Project[] = [
       "Queue & Crowd Management System in Bengaluru Metro Yellow Line — Bengaluru Metro Queue Management Infographic 5",
       "Queue & Crowd Management System in Bengaluru Metro Yellow Line — Bengaluru Metro Yellow Line Project Showcase 3"
     ],
-    "businessImpact": "Formulated operational interventions reducing peak-hour passenger platform dwell times by an estimated 35% and cutting ticketing counter queues through digital QR ticketing and dynamic gate allocation.",
-    "technicalSummary": "Empirical Operations Management study examining passenger movement, queuing dynamics, and station capacity bottlenecks at Electronic City station during evening peak hours.",
-    "problemStatement": "Rapid urban transit expansions face intense localized crowding at suburban tech hubs, creating severe platform bottlenecks, missed train departures, and safety hazards.",
+    "businessImpact": "Evaluated evening-peak ticket-counter, security, and platform bottlenecks at Electronic City station and framed actionable interventions spanning digital ticketing, queue layout, feeder coordination, and AI/sensor crowd monitoring.",
+    "technicalSummary": "Operations Management study applying descriptive research, convenience sampling, passenger interactions, queue observations, and approximate wait-time checks to assess projected passenger demand versus train and station capacity.",
+    "problemStatement": "Rapid transit corridors serving major tech hubs experience acute evening-peak congestion across ticketing, security screening, and platform boarding zones.",
     "highlights": [
-      "Conducted on-site descriptive research and wait-time observational sampling at Electronic City Metro Station during evening peak hours.",
-      "Pinpointed station bottlenecks across manual token kiosks, single-file security checks, and platform boarding zones.",
-      "Formulated strategic recommendations spanning digital ticketing, serpentine queue redesign, peak-hour feeder alignment, and computer-vision crowd density monitoring."
+      "Conducted focused observational fieldwork at Electronic City station during evening peak hours using convenience sampling, passenger interactions, and approximate wait-time checks.",
+      "Examined bottlenecks across ticket counters, security checkpoints, and platform zones against projected passenger demand and train/station capacity.",
+      "Recommended digital ticketing, improved queue layouts, peak-hour staffing, clearer wayfinding, feeder coordination, and sensor/AI-assisted crowd monitoring (noting observational scope and limited sampling duration)."
     ],
-    "solutionArchitecture": "Field observation & convenience sampling -> Bottleneck identification via queuing theory -> Capacity vs demand variance modeling -> Actionable policy roadmap for BMRCL leadership.",
+    "solutionArchitecture": "Evening-peak observational study & convenience sampling -> Ticket-counter/security/platform bottleneck analysis -> Capacity vs demand review -> Operational & sensor/AI recommendations.",
     "techStack": [
       "Operations Management",
       "Queuing Theory",
@@ -413,25 +414,24 @@ export const COMPLETED_PROJECTS: Project[] = [
     ],
     "keyMetrics": [
       {
-        "label": "Dwell Time Reduction",
-        "value": "35% Projected"
+        "label": "Study Site",
+        "value": "Electronic City"
       },
       {
-        "label": "Observed Peak Congestion",
-        "value": "Evening Rush"
+        "label": "Methodology",
+        "value": "Observational Peak"
       },
       {
-        "label": "Key Bottleneck Stations",
-        "value": "Security & Gates"
+        "label": "Scope Note",
+        "value": "Limited Sampling"
       }
     ],
     "relatedSkills": [
       "Operations Management",
-      "Queuing Theory",
-      "Data Analytics",
-      "Process Optimization",
-      "Capacity Planning",
-      "Field Research"
+      "Operations Analytics",
+      "Statistical Analysis",
+      "Business Analysis",
+      "Stakeholder Management"
     ]
   },
   {
@@ -510,7 +510,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "proctorshield",
     "number": "08",
     "title": "ProctorShield",
-    "tagline": "AI-Powered Real-Time Remote Examination Integrity System",
+    "tagline": "AI-Powered Real-Time Remote Examination Integrity Platform",
     "category": "AI & GenAI",
     "status": "Live Demo",
     "importanceLevel": "Level 2",
@@ -527,53 +527,49 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://proctor-shield-phi.vercel.app/",
     "githubUrl": "https://github.com/parth022002/ProctorShield",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Eliminates high-cost human invigilator overhead by automating exam fraud detection across 1,000+ simultaneous test-takers with tamper-proof audit trails.",
-    "technicalSummary": "End-to-end proctoring platform combining WebRTC streaming with custom TensorFlow, MediaPipe FaceMesh, and OpenCV models for head-pose estimation, multi-face verification, and audio anomaly detection.",
-    "problemStatement": "High-stakes online examinations suffer from impersonation, secondary screen usage, and background collaboration without an economical automated supervision solution.",
+    "businessImpact": "Strengthens online examination integrity by automating suspicious-activity detection across video streams using computer vision anomaly detection and Bayesian risk scoring.",
+    "technicalSummary": "AI-powered online proctoring platform combining Flask, TensorFlow, MediaPipe FaceMesh, and WebRTC for real-time examination monitoring, anomaly detection, and Bayesian risk scoring.",
+    "problemStatement": "Remote online assessments face impersonation and unmonitored malpractice risks when relying solely on manual invigilation.",
     "highlights": [
-      "Sub-140ms edge inference for multi-face verification, head-pose angles, and acoustic anomaly detection.",
-      "Tamper-proof SQLite audit logging with automated infraction screenshot generation.",
-      "Reduced bandwidth consumption by 45% using selective keyframe delta streaming."
+      "Real-time WebRTC video examination monitoring backed by Python Flask and TensorFlow models.",
+      "Integrates MediaPipe FaceMesh facial landmark tracking to detect off-frame gaze and anomalous head/face patterns.",
+      "Computes structured Bayesian risk scoring to flag potentially suspicious exam activities for integrity review."
     ],
-    "solutionArchitecture": "Client browser streams media via WebRTC -> Flask ASGI server -> Quantized TensorFlow and MediaPipe neural network pipeline -> SQLite audit trail.",
+    "solutionArchitecture": "WebRTC browser stream -> Flask server -> TensorFlow & MediaPipe FaceMesh inference -> Anomaly detection & Bayesian risk scoring.",
     "techStack": [
       "Python",
       "Flask",
       "TensorFlow",
-      "MediaPipe",
-      "OpenCV",
-      "WebRTC",
-      "TailwindCSS",
-      "SQLite"
+      "MediaPipe FaceMesh",
+      "WebRTC"
     ],
     "keyMetrics": [
       {
-        "label": "Detection Latency",
-        "value": "< 140ms"
+        "label": "Vision Pipeline",
+        "value": "MediaPipe FaceMesh"
       },
       {
-        "label": "Face Anomaly Precision",
-        "value": "99.2%"
+        "label": "Risk Engine",
+        "value": "Bayesian Scoring"
       },
       {
-        "label": "Bandwidth Optimization",
-        "value": "45% saved"
+        "label": "Transport",
+        "value": "Real-Time WebRTC"
       }
     ],
     "relatedSkills": [
-      "Python",
+      "Python (Programming Language)",
       "TensorFlow",
-      "Computer Vision",
+      "Machine Learning",
       "WebRTC",
-      "Flask",
-      "Machine Learning"
+      "OpenCV"
     ]
   },
   {
     "id": "madirae",
     "number": "09",
     "title": "Madirae & Co",
-    "tagline": "Premium Indian Spirits & Wine Digital Brand Intelligence",
+    "tagline": "Digital Brand & Product-Intelligence Experience for Indian Spirits & Wines",
     "category": "Full Stack",
     "status": "Live Demo",
     "importanceLevel": "Level 2",
@@ -594,36 +590,35 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://madirae.vercel.app/",
     "githubUrl": "https://github.com/parth022002/madirae",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Created an immersive, compliance-ready digital commerce experience showcasing 40 curated artisanal craft spirits with real-time 3D product visualizations and AI-assisted mixology.",
-    "technicalSummary": "Next.js 15 and React 19 web application combining Three.js 3D model rendering, GSAP timeline animations, Lenis smooth scrolling, and AI recipe recommendations.",
-    "problemStatement": "Premium craft beverage brands struggle to communicate sensory tasting profiles, heritage, and cocktail pairings through static 2D e-commerce templates.",
+    "businessImpact": "Transforms craft beverage discovery across 40 products in seven categories through interactive 3D bottle inspection, flavour matching, AI-assisted mixology, and location-aware age compliance.",
+    "technicalSummary": "Premium digital brand and product-intelligence platform built with Next.js 15, React 19, Three.js, GSAP, Framer Motion, and Tailwind CSS for Indian wines, craft beverages, and artisanal spirits.",
+    "problemStatement": "Artisanal Indian wine and spirit labels need engaging product storytelling, flavour discovery, cocktail guidance, and strict age/region compliance in one cohesive digital experience.",
     "highlights": [
-      "Interactive 3D bottle visualizer built with Three.js enabling 360-degree rotation and dynamic lighting reflection.",
-      "Curated catalog of 40 products across 7 categories with provenance notes and pricing analytics.",
-      "Integrated AI mixology assistant delivering bespoke cocktail pairing suggestions based on selected ingredients."
+      "Documents a curated 40-product catalog across 7 categories detailing pricing, regional origin, alcohol content, tasting profiles, and specifications.",
+      "Delivers interactive Three.js 3D bottle visualizations, flavour matching, cocktail recommendations, and AI-assisted mixology.",
+      "Enforces dedicated age-verification and location-aware compliance workflows alongside GSAP and Framer Motion transitions."
     ],
-    "solutionArchitecture": "Next.js 15 App Router -> Three.js WebGL canvas -> GSAP animation orchestrations -> TailwindCSS -> Vercel edge deployment.",
+    "solutionArchitecture": "Next.js 15 & React 19 -> Three.js 3D Bottle Visualizer + GSAP / Framer Motion -> Age & Location Compliance Gate -> Tailwind CSS.",
     "techStack": [
       "Next.js 15",
       "React 19",
       "Three.js",
       "GSAP",
       "Framer Motion",
-      "Tailwind CSS",
-      "TypeScript"
+      "Tailwind CSS"
     ],
     "keyMetrics": [
       {
-        "label": "Product Catalog",
-        "value": "40 Spirits"
+        "label": "Catalog Scope",
+        "value": "40 Products · 7 Cats"
       },
       {
-        "label": "3D Frame Rate",
-        "value": "60 FPS WebGL"
+        "label": "3D Experience",
+        "value": "Three.js + GSAP"
       },
       {
-        "label": "Mobile Responsiveness",
-        "value": "100%"
+        "label": "Compliance",
+        "value": "Age & Geo Gate"
       }
     ],
     "relatedSkills": [
@@ -640,7 +635,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "foodcue",
     "number": "10",
     "title": "FoodCue",
-    "tagline": "Packaged Food Label Intelligence, OCR SmartScan & Expiry Reminder",
+    "tagline": "Local-First Packaged-Food Label Intelligence Specification & Pantry Prototype",
     "category": "AI & GenAI",
     "status": "Live Demo",
     "importanceLevel": "Level 2",
@@ -659,36 +654,35 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://food-cue.vercel.app/",
     "githubUrl": "https://github.com/parth022002/FoodCue",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Protects consumers with immediate ingredient transparency, allergen detection, and intelligent pantry management that reduces household food spoilage.",
-    "technicalSummary": "Local-first progressive web application combining on-device OCR label parsing, barcode scanning, ingredient health scoring, and smart pantry inventory tracking.",
-    "problemStatement": "Consumers with dietary restrictions and allergies struggle to decipher tiny, complex chemical additives on packaged food labels, while forgotten pantry items expire and get discarded.",
+    "businessImpact": "Establishes a privacy-first safety specification requiring explicit user confirmation of product identity and label version before displaying decoded ingredient, allergen, and nutrition data.",
+    "technicalSummary": "Detailed product, technical, privacy, safety, and release specification (plus pantry prototype) designing camera/photo/gallery/manual SmartScan for barcode/QR/GS1 decoding and local OCR label extraction, with AI assistance and web research deferred to Phase 2.",
+    "problemStatement": "Packaged-food scanning apps often trust noisy OCR parses blindly or upload household pantry photos to remote servers without verifying product/label accuracy.",
     "highlights": [
-      "SmartScan on-device OCR parsing ingredient lists from camera snapshots and photos in seconds.",
-      "Automated cross-referencing against allergen databases flagging gluten, nuts, dairy, and artificial preservatives.",
-      "Pantry inventory tracker with automated expiry reminders and replenishment shopping lists."
+      "Authored comprehensive product, technical, privacy, safety, and release specification serving as the formal development baseline.",
+      "SmartScan workflow designed for camera, photo, gallery, or manual input to decode barcodes/QR/GS1 data and extract text via local OCR with mandatory user confirmation before showing allergen/nutrition panels.",
+      "Companion prototype covers pantry inventory, expiry dates, reminders, and shopping lists; AI assistance and web research are explicitly deferred to Phase 2."
     ],
-    "solutionArchitecture": "PWA frontend -> Tesseract / Vision OCR engine -> Local IndexedDB persistence -> Nutritional scoring API -> Vercel edge.",
+    "solutionArchitecture": "Product/Safety Specification Baseline -> SmartScan Barcode/QR/GS1 & Local OCR Design -> Mandatory User Identity Confirmation -> Pantry/Expiry/Shopping Prototype (Phase 2: AI/Web Deferred).",
     "techStack": [
+      "Product Specification",
+      "Local OCR",
+      "Barcode / QR / GS1",
       "Next.js",
       "React",
-      "TypeScript",
-      "OCR",
-      "PWA",
-      "TailwindCSS",
-      "IndexedDB"
+      "TypeScript"
     ],
     "keyMetrics": [
       {
-        "label": "OCR Scan Time",
-        "value": "< 1.8s"
+        "label": "Safety Gate",
+        "value": "User Confirm Label"
       },
       {
-        "label": "Allergen Recall",
-        "value": "98.5%"
+        "label": "Maturity Scope",
+        "value": "Spec + Prototype"
       },
       {
-        "label": "Pantry Spoilage Cut",
-        "value": "30%"
+        "label": "Phase 2 Roadmap",
+        "value": "AI & Web Deferred"
       }
     ],
     "relatedSkills": [
@@ -704,7 +698,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "unnati",
     "number": "11",
     "title": "UNNATI",
-    "tagline": "AI Career Capability, Resume Matching & Interview Preparation Platform",
+    "tagline": "AI Career-Development, Skill-Gap & Opportunity Growth Companion",
     "category": "AI & GenAI",
     "status": "Live Demo",
     "importanceLevel": "Level 2",
@@ -737,13 +731,13 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://unnati-connect-learning-capability.vercel.app/",
     "githubUrl": "https://github.com/parth022002/UNNATI---Connect-learning-capability-and-opportunity.",
     "linkedinUrl": "https://lnkd.in/p/d3JZShRe",
-    "businessImpact": "Accelerates job-seeker career advancement by diagnosing exact skill deficiencies against live market job descriptions and generating personalized learning roadmaps.",
-    "technicalSummary": "AI-driven talent growth platform integrating resume parsing, NLP skill-gap benchmarking, competency assessment, and dynamic mock interview simulations.",
-    "problemStatement": "Job applicants send hundreds of generic resumes without understanding why they fail ATS screening or what critical technical skills they lack for target roles.",
+    "businessImpact": "Evaluates candidate-role alignment and skill readiness by uniting resume analysis, job-description matching, competency assessments, personalized learning roadmaps, and AI interview simulations.",
+    "technicalSummary": "AI-powered career-growth platform integrating resume analysis, JD matching, skill-gap assessment, job discovery, AI interview simulations, competency assessments, and guided learning pathways.",
+    "problemStatement": "Candidates lack unified feedback connecting resume screening, objective competency evaluation, targeted upskilling, and relevant job discovery.",
     "highlights": [
-      "Deep semantic comparison between candidate resumes and target job descriptions with quantified ATS match scores.",
-      "Algorithmic competency gap analysis delivering tailored skill roadmaps and curated learning resources.",
-      "Interactive AI mock interview simulator testing technical problem solving with instant feedback."
+      "Combines resume analysis and job-description matching to evaluate candidate-role alignment and skill readiness.",
+      "Runs AI interview simulations, structured competency assessments, and personalized skill-gap learning roadmaps.",
+      "Connects diagnostic skill readiness directly with targeted job discovery workflows."
     ],
     "solutionArchitecture": "Next.js App Router -> Python FastAPI NLP parser -> OpenAI / Gemini embeddings -> PostgreSQL user progress store -> Vercel edge.",
     "techStack": [
@@ -757,16 +751,16 @@ export const COMPLETED_PROJECTS: Project[] = [
     ],
     "keyMetrics": [
       {
-        "label": "Resume Parsing Speed",
-        "value": "2.4s"
+        "label": "Core Modules",
+        "value": "Resume · JD · Jobs"
       },
       {
-        "label": "Skill-Gap Precision",
-        "value": "96.4%"
+        "label": "Readiness Suite",
+        "value": "Assessments & Mocks"
       },
       {
-        "label": "Mock Question Bank",
-        "value": "500+ Scenarios"
+        "label": "Learning Flow",
+        "value": "Skill-Gap Roadmaps"
       }
     ],
     "relatedSkills": [
@@ -783,7 +777,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "rewindverse",
     "number": "12",
     "title": "RewindVerse",
-    "tagline": "Interactive Machine Learning Training Replay & Experiment Intelligence Platform",
+    "tagline": "Interactive ML Training Replay & Optimizer Convergence Observatory",
     "category": "AI & GenAI",
     "status": "Live Demo",
     "importanceLevel": "Level 2",
@@ -806,52 +800,55 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://rewindverse.vercel.app/",
     "githubUrl": "https://github.com/parth022002/RewindVerse",
     "linkedinUrl": "https://lnkd.in/p/dgRJFeu4",
-    "businessImpact": "Demystifies deep learning model training by transforming abstract training logs into interactive scrubbable visual replays, cutting model debugging time by 60%.",
-    "technicalSummary": "Full-stack developer platform providing scrubbable epoch-by-epoch replays of neural network training runs, weight gradients, loss trajectories, and decision boundary shifts.",
-    "problemStatement": "Machine learning engineers waste hours examining static TensorBoard logs without an intuitive way to visually inspect exactly when and why their models overfit or destabilize.",
+    "businessImpact": "Helps ML practitioners visualize optimization trajectories in synchronized 2D/3D views, compare optimizer stability side-by-side, and diagnose divergence, plateaus, vanishing, or exploding gradients.",
+    "technicalSummary": "Interactive machine-learning experimentation platform built with Python, TypeScript, Next.js, React, Three.js, IndexedDB, Neon PostgreSQL, Drizzle ORM, and Web Workers supporting 6 optimizers, trace recording, Python SDK, and local-first reproducibility.",
+    "problemStatement": "Static loss plots hide how optimizers navigate rugged loss landscapes, making divergence, plateaus, and gradient pathologies hard to inspect and reproduce.",
     "highlights": [
-      "Interactive time-scrubbing slider to replay model weights, loss curves, and validation metrics epoch-by-epoch.",
-      "Side-by-side run comparison identifying learning rate divergence and vanishing gradients.",
-      "Visual decision boundary transformation canvas for 2D classification models."
+      "Optimization lab supporting SGD, Momentum, Adam, AdamW, RMSProp, and Adagrad with configurable learning parameters.",
+      "Records training traces, synchronizes 2D/3D Three.js trajectory views, compares convergence, and diagnoses divergence, plateaus, vanishing gradients, and exploding gradients.",
+      "Includes benchmark comparisons, local-first IndexedDB storage, Web Workers compute offloading, Python SDK, and optional Neon PostgreSQL / Drizzle ORM cloud sharing."
     ],
-    "solutionArchitecture": "React 19 / TypeScript UI -> HTML5 Canvas 2D / WebGL rendering -> Python PyTorch telemetry parser -> Vercel edge deployment.",
+    "solutionArchitecture": "Next.js & React + Three.js 2D/3D Replay -> Web Workers & IndexedDB Local-First Store -> Python SDK -> Neon PostgreSQL & Drizzle ORM Optional Cloud Sharing.",
     "techStack": [
-      "React 19",
-      "Next.js",
+      "Python",
       "TypeScript",
-      "Canvas API",
-      "PyTorch",
-      "TailwindCSS",
-      "Framer Motion"
+      "Next.js",
+      "React",
+      "Three.js",
+      "IndexedDB",
+      "Neon PostgreSQL",
+      "Drizzle ORM",
+      "Web Workers"
     ],
     "keyMetrics": [
       {
-        "label": "Replay Rendering Rate",
-        "value": "60 FPS"
+        "label": "Optimizers",
+        "value": "SGD · AdamW · 4 More"
       },
       {
-        "label": "Telemetry Ingestion",
-        "value": "Instant JSON"
+        "label": "Trajectory Views",
+        "value": "Synced 2D / 3D"
       },
       {
-        "label": "Debug Time Cut",
-        "value": "60%"
+        "label": "Diagnostics",
+        "value": "Gradient & Plateau"
       }
     ],
     "relatedSkills": [
       "Machine Learning",
-      "PyTorch",
-      "React",
-      "TypeScript",
-      "Data Visualization",
-      "Deep Learning"
+      "Python (Programming Language)",
+      "TypeScript & JavaScript",
+      "Next.js",
+      "React.js",
+      "PostgreSQL",
+      "Data Visualization"
     ]
   },
   {
     "id": "maskedmind",
     "number": "13",
     "title": "MaskedMind",
-    "tagline": "SaaS Platform for Anonymous Campus Communities & Support Networks",
+    "tagline": "Multi-Tenant SaaS Platform for Anonymous Campus Communities",
     "category": "Full Stack",
     "status": "Live Demo",
     "importanceLevel": "Level 2",
@@ -870,53 +867,52 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://masked-mind.vercel.app/",
     "githubUrl": "https://github.com/parth022002/MaskedMind",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Provides a safe, pseudonymized digital town square for university students to discuss mental health, academic stress, and campus life without social stigma.",
-    "technicalSummary": "SaaS community platform featuring zero-knowledge student verification, cryptographic pseudonym generation, automated content moderation, and real-time feeds.",
-    "problemStatement": "University students hesitate to seek peer support or express candid feedback regarding campus policies due to fear of social judgment or institutional repercussions.",
+    "businessImpact": "Gives educational institutions dedicated, tenant-isolated campus community spaces balancing anonymous student expression with AI-assisted safety moderation and centralized institutional admin controls.",
+    "technicalSummary": "Multi-tenant campus community SaaS engineered with Next.js, React, Tailwind CSS, Cloudflare Turnstile, OpenAI, Google Gemini, and Recharts—featuring super-admin institutional approval, tenant isolation, AI moderation, QR codes, and story cards.",
+    "problemStatement": "Generic social platforms lack institution-level tenant boundaries, verified campus onboarding, and proactive moderation for anonymous student communities.",
     "highlights": [
-      "Campus email verification with zero-knowledge cryptographic pseudonym mapping protecting user identities.",
-      "Automated toxic content moderation and sentiment analysis using NLP classifiers.",
-      "Real-time threaded community boards with upvoting, bookmarks, and peer support tags."
+      "Supports institution registration, administrator authentication, super-admin approval, and tenant-level data isolation per campus.",
+      "Powers anonymous posts, categorized feeds, reactions, nested comments, polls, QR-code generation, and social-media story cards.",
+      "Applies OpenAI & Google Gemini AI-assisted moderation flagging harmful content, profanity, hate speech, and PII, backed by Recharts admin analytics and Cloudflare Turnstile protection."
     ],
-    "solutionArchitecture": "Next.js App Router -> Supabase PostgreSQL with Row Level Security (RLS) -> NextAuth authentication -> TailwindCSS -> Vercel.",
+    "solutionArchitecture": "Next.js & React Frontend -> Cloudflare Turnstile Bot Guard -> Multi-Tenant Institutional Backend + OpenAI / Gemini Moderation -> Recharts Admin Analytics.",
     "techStack": [
       "Next.js",
       "React",
-      "TypeScript",
-      "Supabase",
-      "PostgreSQL",
-      "TailwindCSS",
-      "Prisma"
+      "Tailwind CSS",
+      "Cloudflare Turnstile",
+      "OpenAI",
+      "Google Gemini",
+      "Recharts"
     ],
     "keyMetrics": [
       {
-        "label": "Identity Anonymity",
-        "value": "100% Cryptographic"
+        "label": "Architecture",
+        "value": "Multi-Tenant SaaS"
       },
       {
-        "label": "Moderation Latency",
-        "value": "< 120ms"
+        "label": "AI Moderation",
+        "value": "OpenAI + Gemini"
       },
       {
-        "label": "Community Engagement",
-        "value": "Active Discussions"
+        "label": "Ops Tools",
+        "value": "QR · Story · Polls"
       }
     ],
     "relatedSkills": [
       "Next.js",
-      "React",
-      "Supabase",
-      "PostgreSQL",
-      "TypeScript",
-      "Cybersecurity",
-      "Full Stack"
+      "React.js",
+      "TypeScript & JavaScript",
+      "Generative AI",
+      "TailwindCSS",
+      "Authentication & Authorization (RBAC)"
     ]
   },
   {
     "id": "data-visualization",
     "number": "14",
     "title": "Data Visualization",
-    "tagline": "Executive BI Dashboards, ETL Pipelines & Operational Telemetry",
+    "tagline": "Executive BI Dashboards Across Workforce, Commerce, Finance & Energy",
     "category": "Business Analytics & Strategy",
     "status": "Case Study",
     "importanceLevel": "Level 2",
@@ -950,37 +946,34 @@ export const COMPLETED_PROJECTS: Project[] = [
     ],
     "githubUrl": "https://github.com/parth022002/Data-Visualization",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Replaced manual spreadsheet reporting with interactive executive Tableau dashboards across 19,000+ business records, pinpointing key operational cost drivers and employee attrition factors.",
-    "technicalSummary": "Comprehensive business intelligence portfolio featuring advanced Tableau workbooks, automated Excel models, and Python exploratory data analysis (EDA) pipelines.",
-    "problemStatement": "Corporate executives struggle to extract strategic insights from raw, disparate tabular data trapped in legacy operational databases.",
+    "businessImpact": "Delivers decision-ready visual analytics across 8,950 employee records and 10,372 commercial orders alongside mutual-fund flows, asset allocation, and renewable energy datasets.",
+    "technicalSummary": "Business-intelligence portfolio crafted with Tableau, Power BI, and Python data preparation utilizing Level of Detail (LOD) expressions, table calculations, parameter actions, cohort analysis, and profitability segmentation.",
+    "problemStatement": "Decision-makers across HR, retail commerce, energy, and capital markets need cohesive visual narratives rather than fragmented raw spreadsheets.",
     "highlights": [
-      "Constructed multi-parameter Tableau dashboard analyzing 8,950 employee records to identify key attrition drivers by department.",
-      "Engineered global retail sales dashboard evaluating 10,372 orders to model product segment profitability and discount impacts.",
-      "Authored automated Python data cleaning and transformation scripts producing decision-ready datasets."
+      "Analyzes 8,950 workforce employee records and 10,372 commercial orders alongside financial markets and renewable energy portfolios.",
+      "Explores customer lifetime value (CLV), revenue, profitability, retention, mutual-fund flows, asset allocation, and market participation.",
+      "Applies advanced BI techniques including Level of Detail (LOD) expressions, table calculations, parameter actions, cohort analysis, and profitability segmentation."
     ],
-    "solutionArchitecture": "Raw data extraction (CSV/SQL) -> Python Pandas ETL pipeline -> Normalized star schema -> Tableau Desktop interactive dashboards with Level of Detail (LOD) expressions.",
+    "solutionArchitecture": "Python Data Preparation -> Structured Analytical Tables -> Tableau & Power BI Dashboards (LOD Expressions, Parameter Actions & Cohorts).",
     "techStack": [
       "Tableau",
       "Power BI",
       "Python",
       "SQL",
-      "Excel",
-      "Pandas",
-      "Matplotlib",
-      "Seaborn"
+      "Excel"
     ],
     "keyMetrics": [
       {
-        "label": "Records Analyzed",
-        "value": "19,000+"
+        "label": "Documented Datasets",
+        "value": "8,950 HR · 10,372 Orders"
       },
       {
-        "label": "Data Quality Score",
-        "value": "99.8%"
+        "label": "BI Techniques",
+        "value": "LOD · Cohort · Params"
       },
       {
-        "label": "Reporting Efficiency",
-        "value": "85% Saved"
+        "label": "Domain Coverage",
+        "value": "HR · Retail · Markets"
       }
     ],
     "relatedSkills": [
@@ -997,7 +990,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "omnirex",
     "number": "15",
     "title": "OmniRex",
-    "tagline": "Universal Multi-PDF Analytical AI & RAG Intelligence Engine",
+    "tagline": "Full-Stack Multi-Agent AI Workspace with Document RAG & Speech",
     "category": "AI & GenAI",
     "status": "Live Demo",
     "importanceLevel": "Level 3",
@@ -1014,52 +1007,51 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://omni-rex.vercel.app/",
     "githubUrl": "https://github.com/parth022002/OmniRex",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Accelerates complex research and regulatory compliance reviews by allowing users to cross-examine dozens of dense PDF manuals simultaneously with grounded citations.",
-    "technicalSummary": "Next.js and Python RAG application utilizing semantic chunking, FAISS vector indexing, and grounded LLM synthesis to analyze multi-document corpuses.",
-    "problemStatement": "Reviewing multiple 100+ page technical manuals, contracts, or financial reports requires hours of manual cross-referencing prone to human oversight.",
+    "businessImpact": "Unites multi-agent reasoning, PDF/DOCX document RAG with source citations, parallel model responses, web research, and voice interaction inside privacy-oriented contextual memory controls.",
+    "technicalSummary": "Modular multi-agent AI workspace built with React, TypeScript, Vite, Node.js, Express, and the OpenAI API spanning specialized planning, memory, research, tool execution, response, and verification roles.",
+    "problemStatement": "Single-prompt chat interfaces mix retrieval, tool calls, and verification in one opaque loop while lacking parallel comparison and fine-grained memory controls.",
     "highlights": [
-      "Processes and indexes multi-hundred page PDF documents in under 4 seconds.",
-      "Cross-document comparative synthesis highlighting discrepancies between contract versions.",
-      "Interactive conversational UI with pinpoint page-number citations."
+      "Modular agent pipeline separating planning, memory, research, tool execution, response, and verification roles.",
+      "Supports PDF/DOCX ingestion and RAG with source citations, parallel model responses, web research, and knowledge retrieval.",
+      "Includes speech-to-text, text-to-speech, contextual memory controls, and privacy-oriented interaction settings."
     ],
-    "solutionArchitecture": "Next.js UI -> Python FastAPI RAG service -> PyMuPDF document extraction -> FAISS vector search -> Gemini / OpenAI API.",
+    "solutionArchitecture": "React & TypeScript (Vite) UI -> Node.js & Express API -> Modular Multi-Agent Orchestrator (OpenAI API, Document RAG, Web Search, STT/TTS).",
     "techStack": [
-      "Next.js",
       "React",
-      "Python",
-      "FastAPI",
-      "LangChain",
-      "FAISS",
-      "TailwindCSS"
+      "TypeScript",
+      "Vite",
+      "Node.js",
+      "Express",
+      "OpenAI API"
     ],
     "keyMetrics": [
       {
-        "label": "Ingestion Speed",
-        "value": "< 4.0s"
+        "label": "Agent Roles",
+        "value": "6 Specialized Stages"
       },
       {
-        "label": "Citation Accuracy",
-        "value": "100%"
+        "label": "Modalities",
+        "value": "PDF/DOCX + STT/TTS"
       },
       {
-        "label": "Max Supported Pages",
-        "value": "500+ Pages"
+        "label": "Privacy Controls",
+        "value": "Memory Scoped"
       }
     ],
     "relatedSkills": [
-      "Python",
-      "FastAPI",
-      "LangChain",
-      "RAG",
-      "Next.js",
-      "Vector Search"
+      "AI Agents",
+      "Generative AI",
+      "React.js",
+      "TypeScript & JavaScript",
+      "REST API",
+      "Large Language Models (LLMs)"
     ]
   },
   {
     "id": "nova",
     "number": "16",
     "title": "Nova",
-    "tagline": "Voice Assistant & OS Automation Daemon",
+    "tagline": "Voice-Controlled Desktop Assistant & System Telemetry Companion",
     "category": "AI & GenAI",
     "status": "Live Demo",
     "importanceLevel": "Level 3",
@@ -1078,51 +1070,51 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://nova-voice-assistant-one.vercel.app/",
     "githubUrl": "https://github.com/parth022002/NOVA-Voice-Assistant",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Automates repetitive daily OS workflows, application launches, system queries, and email drafting through natural voice commands, saving hours of manual mouse navigation.",
-    "technicalSummary": "Voice-driven operating system interface combining Web Speech API, Python OS daemons, WebSocket telemetry, and a cyberpunk glassmorphic UI.",
-    "problemStatement": "Desktop multi-tasking is bogged down by manual application switching and repetitive command-line workflows that could be executed hands-free.",
+    "businessImpact": "Enables hands-free execution of natural-language desktop commands—app launches, text entry, browser searches, and media controls—paired with live CPU, memory, and battery monitoring.",
+    "technicalSummary": "Voice-driven desktop assistant engineered with Python, FastAPI, WebSockets, Neon PostgreSQL, PyAutoGUI, psutil, and browser speech APIs featuring wake-word activation, speech synthesis, agent command orchestration, and session logging.",
+    "problemStatement": "Routine desktop app orchestration and hardware status checks interrupt focus when performed through repetitive manual switching.",
     "highlights": [
-      "Voice recognition engine with custom wake-word detection and 96.8% command accuracy.",
-      "Sub-350ms OS automation executing system commands, app launches, and queries.",
-      "Real-time visualizer dashboard showing live CPU, RAM, and network telemetry."
+      "Combines voice recognition, wake-word activation, speech synthesis, and live WebSocket communication between browser UI and Python backend.",
+      "Executes desktop automation via PyAutoGUI for application launch/termination, text entry, browser searches, and media controls.",
+      "Monitors real-time CPU, memory, and battery telemetry via psutil alongside agent-based command orchestration and Neon PostgreSQL session logging."
     ],
-    "solutionArchitecture": "Browser Speech API -> WebSockets -> FastAPI backend daemon -> psutil & PyAutoGUI OS automation -> React dashboard.",
+    "solutionArchitecture": "Browser Speech APIs -> WebSockets -> FastAPI Agent Command Orchestrator -> PyAutoGUI & psutil -> Neon PostgreSQL Session Logs.",
     "techStack": [
       "Python",
       "FastAPI",
       "WebSockets",
-      "React",
-      "TailwindCSS",
-      "PyAutoGUI"
+      "Neon PostgreSQL",
+      "PyAutoGUI",
+      "psutil",
+      "Browser Speech APIs"
     ],
     "keyMetrics": [
       {
-        "label": "Voice Recognition Accuracy",
-        "value": "96.8%"
+        "label": "Interaction Loop",
+        "value": "Wake Word + Speech"
       },
       {
-        "label": "Command Execution Delay",
-        "value": "< 350ms"
+        "label": "OS & Telemetry",
+        "value": "PyAutoGUI + psutil"
       },
       {
-        "label": "Supported OS Automations",
-        "value": "40+ Actions"
+        "label": "Transport & Store",
+        "value": "WebSockets + Neon"
       }
     ],
     "relatedSkills": [
-      "Python",
+      "Python (Programming Language)",
       "FastAPI",
-      "WebSockets",
-      "Speech Recognition",
-      "Automation",
-      "React"
+      "PostgreSQL",
+      "AI Agents",
+      "WebSockets"
     ]
   },
   {
     "id": "api-healthlab",
     "number": "17",
     "title": "API HealthLab",
-    "tagline": "Real-Time Microservice Uptime, Latency & SSL Certificate Monitor",
+    "tagline": "Evidence-Driven API Credential & Deterministic Policy Diagnostics",
     "category": "Full Stack",
     "status": "Live Demo",
     "importanceLevel": "Level 3",
@@ -1147,51 +1139,50 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://api-health-lab.vercel.app/",
     "githubUrl": "https://github.com/parth022002/APIHealthLab",
     "linkedinUrl": "https://lnkd.in/p/dJC8uFpU",
-    "businessImpact": "Protects critical business services from undetected downtime with automated multi-region HTTP health checks, latency tracking, and SSL certificate expiration alerts.",
-    "technicalSummary": "Cloud monitoring application performing scheduled synthetic HTTP requests, calculating p95/p99 latency distributions, and alerting on service degradation.",
-    "problemStatement": "Engineering teams are frequently blindsided by third-party API outages or expired SSL certificates before their customers report the failure.",
+    "businessImpact": "Eliminates guesswork around broken third-party AI/API keys by running intent-aware provider probes gated by a deterministic 128-state risk and cost policy engine under zero-retention handling.",
+    "technicalSummary": "Evidence-driven API diagnostics platform built with TypeScript, React, Vite, Cloudflare Workers, Node.js, and pnpm—verifying credentials against intended provider operations rather than regex format checks.",
+    "problemStatement": "Regex key validation misses revoked scopes, depleted quotas, and permission mismatches while naive probes risk unwanted side effects or credential leaks.",
     "highlights": [
-      "Automated periodic health pings measuring DNS resolution, TTFB, and total response time.",
-      "Real-time status page with public shareable links and incident timeline updates.",
-      "SSL certificate expiration tracking with proactive multi-day email warning alerts."
+      "Runs intent-aware probes for identity verification, model discovery, minimal chat, embeddings, and resource access rather than superficial format checks.",
+      "Evaluates a deterministic 128-state policy engine covering risk, side effects, execution mode, and potential cost before issuing network requests.",
+      "Delivers structured error classification, credential redaction, actionable remediation guidance, zero-retention handling, provider allowlisting, and bounded processing."
     ],
-    "solutionArchitecture": "Next.js App Router -> Serverless cron workers -> PostgreSQL metric storage -> TailwindCSS live status board -> Vercel.",
+    "solutionArchitecture": "React & TypeScript (Vite) Console -> Cloudflare Workers & Node.js Monorepo -> 128-State Deterministic Policy Engine -> Allowlisted Provider Probes.",
     "techStack": [
-      "Next.js",
-      "React",
       "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "TailwindCSS"
+      "React",
+      "Vite",
+      "Cloudflare Workers",
+      "Node.js",
+      "pnpm"
     ],
     "keyMetrics": [
       {
-        "label": "Monitoring Interval",
-        "value": "60 Seconds"
+        "label": "Policy Matrix",
+        "value": "128-State Engine"
       },
       {
-        "label": "Latency Precision",
-        "value": "± 2ms"
+        "label": "Probe Coverage",
+        "value": "Auth · Chat · Embed"
       },
       {
-        "label": "Uptime Calculation",
-        "value": "99.99% SLA"
+        "label": "Security Posture",
+        "value": "Zero-Retention"
       }
     ],
     "relatedSkills": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "PostgreSQL",
-      "DevOps",
-      "Microservices"
+      "TypeScript & JavaScript",
+      "React.js",
+      "REST API",
+      "Cloudflare Workers",
+      "Authentication & Authorization (RBAC)"
     ]
   },
   {
     "id": "zentrix-ai",
     "number": "18",
     "title": "Zentrix AI",
-    "tagline": "Developer Knowledge Forum & Technical Debate Ecosystem",
+    "tagline": "AI-Enabled Tech & Business Community, Code Review & Career Platform",
     "category": "Full Stack",
     "status": "Live Demo",
     "importanceLevel": "Level 3",
@@ -1214,35 +1205,36 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://zentrix-ai-forum.vercel.app/",
     "githubUrl": "https://github.com/parth022002/Zentrix---AI-Forum",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Fosters high-signal peer collaboration for software engineers and business analysts to dissect architectural trade-offs, AI research, and implementation blueprints.",
-    "technicalSummary": "Full-stack community knowledge platform featuring rich markdown authoring, syntax-highlighted code snippets, threaded replies, and voting algorithms.",
-    "problemStatement": "Developers need specialized spaces to discuss emerging AI architectures and enterprise tooling without low-effort spam and outdated answers.",
+    "businessImpact": "Unites technical discussions, AI discussion summaries, semantic search, automated code review, skill-matrix visualization, resume-to-job matching, mentor booking, and community analytics in one ecosystem.",
+    "technicalSummary": "Full-stack community intelligence platform built with Next.js, React, TypeScript, PostgreSQL, Neon, Prisma, and pgvector spanning multi-community discussions, semantic discovery, collaboration workspaces, and structured data export.",
+    "problemStatement": "Developers, researchers, founders, and students fragment discussions, code reviews, mentoring, and job discovery across disconnected tools.",
     "highlights": [
-      "Rich markdown editor with automatic syntax highlighting for 30+ programming languages.",
-      "Algorithmic discussion ranking rewarding verified technical explanations and code solutions.",
-      "Full-text search indexing topics across artificial intelligence, systems, and product engineering."
+      "Supports multi-community discussions, user profiles, authentication, AI-assisted discussion summaries, and pgvector semantic search.",
+      "Integrates automated code review, resume-to-job matching, skill-matrix visualization, job discovery, and mentor booking.",
+      "Includes workspace task management, engagement analytics, and structured community-data exports backed by Neon PostgreSQL and Prisma."
     ],
-    "solutionArchitecture": "Next.js App Router -> Prisma ORM -> PostgreSQL database -> TailwindCSS -> Vercel deployment.",
+    "solutionArchitecture": "Next.js & React TypeScript -> Prisma ORM -> Neon PostgreSQL + pgvector Semantic Index -> AI Summaries, Code Review & Career Matching.",
     "techStack": [
       "Next.js",
       "React",
       "TypeScript",
-      "Prisma",
       "PostgreSQL",
-      "TailwindCSS"
+      "Neon",
+      "Prisma",
+      "pgvector"
     ],
     "keyMetrics": [
       {
-        "label": "Render Performance",
-        "value": "98 Lighthouse"
+        "label": "Semantic Search",
+        "value": "pgvector Index"
       },
       {
-        "label": "Query Time",
-        "value": "< 45ms"
+        "label": "AI Utilities",
+        "value": "Summaries · Code Review"
       },
       {
-        "label": "Supported Languages",
-        "value": "30+ Syntax"
+        "label": "Growth Modules",
+        "value": "Skills · Mentors · Jobs"
       }
     ],
     "relatedSkills": [
@@ -1258,7 +1250,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "talentforge",
     "number": "19",
     "title": "TalentForge",
-    "tagline": "AI Resume & Technical Interview Intelligence Engine",
+    "tagline": "Multi-Agent Career Intelligence, 7-Factor Fit Scoring & Job Discovery",
     "category": "AI & GenAI",
     "status": "Live Demo",
     "importanceLevel": "Level 3",
@@ -1279,52 +1271,53 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://talentforge-three.vercel.app/",
     "githubUrl": "https://github.com/parth022002/Resume-Analyser",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Empowers candidates to optimize resumes for institutional ATS systems, boosting interview callback probability by over 3x through automated keyword optimization.",
-    "technicalSummary": "Natural language processing platform parsing PDF resumes, extracting technical skill taxonomies, and scoring match relevance against job descriptions.",
-    "problemStatement": "Over 75% of qualified resumes are filtered out by automated ATS scanners due to missing taxonomy keywords and poor layout structure.",
+    "businessImpact": "Delivers explainable job-fit breakdowns via a seven-factor evaluation engine, multi-platform job discovery, tailored resume generation, application tracking, and human-review checkpoints.",
+    "technicalSummary": "Multi-agent career-intelligence platform engineered with React 19, Python, FastAPI, PostgreSQL, Neon, LangGraph, pgvector, and Resend covering candidate profiling, job discovery, company research, ATS compatibility, and interview prep.",
+    "problemStatement": "Generic job boards and opaque ATS scorers give candidates little insight into why roles fit, how companies compare, or how to tailor applications responsibly.",
     "highlights": [
-      "Instant PDF resume parsing extracting experience, education, and technical competencies.",
-      "Keyword density and taxonomy matching against industry standard job descriptions.",
-      "Actionable recommendations to enhance quantifiable bullet points and impact metrics."
+      "Orchestrates a LangGraph multi-agent workflow spanning candidate profiling, job discovery across employment & ATS platforms, company research, ATS compatibility, and application strategy.",
+      "Runs a seven-factor job-fit engine evaluating candidate-role alignment, identifying skill gaps, and generating explainable match breakdowns.",
+      "Includes tailored resume generation, application tracking, interview preparation, automated Resend job alerts, and human-review checkpoints."
     ],
-    "solutionArchitecture": "React frontend -> Python backend -> NLP entity recognition pipeline -> TailwindCSS responsive dashboard -> Vercel.",
+    "solutionArchitecture": "React 19 Frontend -> FastAPI & LangGraph Multi-Agent Orchestrator -> Neon PostgreSQL & pgvector -> Seven-Factor Fit Engine + Resend Alerts.",
     "techStack": [
+      "React 19",
       "Python",
-      "NLP",
-      "React",
-      "Next.js",
       "FastAPI",
-      "TailwindCSS",
-      "TypeScript"
+      "PostgreSQL",
+      "Neon",
+      "LangGraph",
+      "pgvector",
+      "Resend"
     ],
     "keyMetrics": [
       {
-        "label": "Parsing Accuracy",
-        "value": "97.2%"
+        "label": "Scoring Engine",
+        "value": "7-Factor Job Fit"
       },
       {
-        "label": "Analysis Latency",
-        "value": "< 2.0s"
+        "label": "Orchestration",
+        "value": "LangGraph Multi-Agent"
       },
       {
-        "label": "ATS Optimization",
-        "value": "+300% Matches"
+        "label": "Safeguard",
+        "value": "Human Review Gates"
       }
     ],
     "relatedSkills": [
-      "NLP",
-      "Python",
-      "React",
+      "LangGraph",
+      "AI Agents",
+      "Python (Programming Language)",
       "FastAPI",
-      "Data Analytics",
-      "AI Engineering"
+      "React.js",
+      "PostgreSQL"
     ]
   },
   {
     "id": "velixo",
     "number": "20",
     "title": "Velixo",
-    "tagline": "Collaborative Agile Task Manager & Work OS",
+    "tagline": "AI Productivity Workspace with Multimodal Capture & Knowledge Graph",
     "category": "Full Stack",
     "status": "Live Demo",
     "importanceLevel": "Level 3",
@@ -1347,51 +1340,53 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://velixo-task-manager.vercel.app/",
     "githubUrl": "https://github.com/parth022002/Velixo-Task-Manager",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Streamlines sprint delivery and cross-functional task tracking for engineering teams, boosting sprint velocity by 30% through visual milestone management.",
-    "technicalSummary": "Cloud collaborative task and project management suite featuring drag-and-drop Kanban boards, team assignments, milestone timelines, and role-based access control.",
-    "problemStatement": "Teams often become overwhelmed by complex, heavyweight project management tools that create administrative friction rather than clarifying priorities.",
+    "businessImpact": "Converts ambiguous goals and unstructured inputs—docs, voice notes, emails, code snippets, screenshots, and web links—into structured tasks, daily plans, and connected context.",
+    "technicalSummary": "AI-powered productivity and work-management platform built with React, Vite, Python, FastAPI, Gemini, Groq, OpenRouter, and PostgreSQL featuring persistent AI memory and an interconnected knowledge graph.",
+    "problemStatement": "Conventional task managers force manual triage of scattered notes, screenshots, and messages without connecting tasks back to underlying knowledge and skills.",
     "highlights": [
-      "Interactive drag-and-drop Kanban sprint board with optimistic UI state transitions.",
-      "Granular team role permissions (Admin, Project Manager, Contributor) with secure JWT auth.",
-      "Sub-45ms task query responses and instant task assignment notifications."
+      "Performs intent-based task breakdown turning high-level goals into structured tasks, priorities, and daily plans.",
+      "Supports multimodal capture across documents, voice notes, emails, code snippets, screenshots, and web links.",
+      "Maintains persistent AI memory and a knowledge graph linking projects, tasks, skills, and documents across Gemini, Groq, and OpenRouter."
     ],
-    "solutionArchitecture": "React 19 / TypeScript UI -> Node.js & Express REST API -> MongoDB Atlas aggregation pipelines -> Vercel edge.",
+    "solutionArchitecture": "React & Vite Client -> Python & FastAPI Backend -> Multi-Provider LLM Router (Gemini, Groq, OpenRouter) -> PostgreSQL Knowledge Graph & Persistent Memory.",
     "techStack": [
-      "React 19",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "TailwindCSS"
+      "React",
+      "Vite",
+      "Python",
+      "FastAPI",
+      "Gemini",
+      "Groq",
+      "OpenRouter",
+      "PostgreSQL"
     ],
     "keyMetrics": [
       {
-        "label": "Task Query Latency",
-        "value": "< 45ms"
+        "label": "Capture Inputs",
+        "value": "6 Input Formats"
       },
       {
-        "label": "Sprint Velocity Gain",
-        "value": "+30%"
+        "label": "Context Engine",
+        "value": "Knowledge Graph"
       },
       {
-        "label": "Concurrent Users",
-        "value": "500+ Active"
+        "label": "AI Providers",
+        "value": "Gemini · Groq · OR"
       }
     ],
     "relatedSkills": [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "MongoDB",
-      "Agile Methodologies",
-      "Full Stack"
+      "React.js",
+      "Python (Programming Language)",
+      "FastAPI",
+      "PostgreSQL",
+      "Generative AI",
+      "Product Management"
     ]
   },
   {
     "id": "neurosync",
     "number": "21",
     "title": "NeuroSync AI",
-    "tagline": "Multimodal Intelligence Dashboard & Human Sensory Fusion Architecture",
+    "tagline": "Multimodal Vision, Voice Telemetry & Ensemble Forecasting Dashboard",
     "category": "AI & GenAI",
     "status": "Live Demo",
     "importanceLevel": "Level 3",
@@ -1410,36 +1405,36 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://neuro-sync-ai-cyan.vercel.app/",
     "githubUrl": "https://github.com/parth022002/NeuroSync-AI",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Pioneers human-in-the-loop sensory computing by fusing live computer vision, voice tone telemetry, and predictive forecasting to enhance operator focus and prevent burnout.",
-    "technicalSummary": "Multimodal dashboard uniting real-time webcam perception (MediaPipe 468-point face mesh, 21-point hand tracking), vocal frequency analysis, and ensemble predictive models.",
-    "problemStatement": "High-stress knowledge workers and remote operators lack objective, real-time indicators of fatigue, stress, and cognitive overload.",
+    "businessImpact": "Unifies webcam landmark perception, speech instability analysis, and statistical time-series forecasting with downloadable session reports.",
+    "technicalSummary": "Multimodal intelligence dashboard engineered with Python, FastAPI, MediaPipe, scikit-learn, NumPy, JavaScript, and browser speech APIs—combining 21 hand + 468 facial landmarks, vocal pitch/energy telemetry, and ensemble anomaly detection.",
+    "problemStatement": "Multimodal analytics experiments often treat computer vision, vocal signals, and time-series anomaly detection as isolated scripts rather than fused live pipelines.",
     "highlights": [
-      "Real-time webcam perception lab tracking facial landmarks, emotion, and head orientation.",
-      "Vocal tone analyzer evaluating speech pitch, jitter, and energy variations.",
-      "Signal fusion engine blending multi-stream metrics into recommended intervention actions."
+      "MediaPipe computer-vision pipeline tracking 21 hand landmarks and 468 facial landmarks from live webcam input.",
+      "Audio pipeline handling speech recognition, synthesis, and analysis of pitch, speech energy, and frequency instability.",
+      "Ensemble analytics combining linear forecasting, exponential moving averages, momentum, and seasonal-naive models with signal fusion and downloadable reports."
     ],
-    "solutionArchitecture": "FastAPI Python backend -> MediaPipe browser-native vision models -> Web Audio API pitch analysis -> Glassmorphic Neon React dashboard.",
+    "solutionArchitecture": "JavaScript & Browser Speech UI -> Python & FastAPI Backend -> MediaPipe (21 Hand / 468 Face) + scikit-learn / NumPy Ensemble Fusion.",
     "techStack": [
       "Python",
       "FastAPI",
       "MediaPipe",
-      "Computer Vision",
-      "React",
-      "Web Audio API",
-      "TailwindCSS"
+      "scikit-learn",
+      "NumPy",
+      "JavaScript",
+      "Browser Speech APIs"
     ],
     "keyMetrics": [
       {
-        "label": "Vision Tracking Points",
-        "value": "489 Landmarks"
+        "label": "Vision Tracking",
+        "value": "21 Hand + 468 Face"
       },
       {
-        "label": "Inference Latency",
-        "value": "< 60ms"
+        "label": "Forecast Suite",
+        "value": "4 Ensemble Models"
       },
       {
-        "label": "UI Theme Presets",
-        "value": "6 Stylesheets"
+        "label": "Voice Telemetry",
+        "value": "Pitch · Energy · Drift"
       }
     ],
     "relatedSkills": [
@@ -1455,7 +1450,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "vchat",
     "number": "22",
     "title": "VChat",
-    "tagline": "Encrypted Peer-to-Peer Real-Time WebRTC Video Conferencing Engine",
+    "tagline": "Real-Time WebRTC Video Calling, Ratchet WebSocket Chat & Collaboration",
     "category": "Data & Real-time",
     "status": "Live Demo",
     "importanceLevel": "Level 4",
@@ -1472,52 +1467,50 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://vchat-ruddy.vercel.app/",
     "githubUrl": "https://github.com/parth022002/Vchat",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Developed during internship at CreArt Solutions to provide distributed enterprise teams with secure, zero-installation video calls directly in browser without middleman servers.",
-    "technicalSummary": "Real-time communication suite leveraging WebRTC RTCPeerConnection for encrypted P2P audio/video streaming, paired with PHP signaling and STUN/TURN NAT traversal.",
-    "problemStatement": "Enterprise remote teams require frictionless video meetings without installing heavy proprietary client software that consumes high system resources.",
+    "businessImpact": "Supports direct one-to-one browser video calling, screen sharing, contact management, and persistent real-time chat inside a unified PHP and Neon PostgreSQL architecture.",
+    "technicalSummary": "Real-time communication platform built with PHP, JavaScript, WebRTC, Ratchet WebSockets, Neon PostgreSQL, and Tailwind CSS providing P2P audio/video calling, live messaging, and call history.",
+    "problemStatement": "Team communication tools need synchronized WebRTC media controls alongside persistent WebSocket messaging and contact histories without client installs.",
     "highlights": [
-      "Direct peer-to-peer WebRTC RTP media streaming with sub-80ms end-to-end latency.",
-      "PHP signaling backend with dynamic room generation and ICE candidate exchange.",
-      "Optimized 10+ SQL database queries during CreArt Solutions internship to boost server throughput."
+      "WebRTC one-to-one audio/video calling featuring camera/microphone toggles, screen sharing, and call lifecycle controls.",
+      "Ratchet WebSockets handling live messaging and real-time call-state synchronization across active sessions.",
+      "Includes user authentication, contact management, call history, and persistent message storage in Neon PostgreSQL."
     ],
-    "solutionArchitecture": "Browser WebRTC media pipeline -> PHP signaling API -> STUN NAT traversal -> MySQL session state -> Vercel / Apache.",
+    "solutionArchitecture": "Browser WebRTC P2P Media & Screen Share -> Ratchet WebSockets Signaling/Chat -> PHP Backend -> Neon PostgreSQL & Tailwind CSS.",
     "techStack": [
-      "WebRTC",
       "PHP",
       "JavaScript",
-      "HTML5",
-      "CSS3",
-      "MySQL",
-      "STUN/TURN"
+      "WebRTC",
+      "Ratchet WebSockets",
+      "Neon PostgreSQL",
+      "Tailwind CSS"
     ],
     "keyMetrics": [
       {
-        "label": "End-to-End Latency",
-        "value": "< 80ms"
+        "label": "Media Stack",
+        "value": "1:1 WebRTC + Share"
       },
       {
-        "label": "P2P Encryption",
-        "value": "DTLS-SRTP"
+        "label": "Realtime Engine",
+        "value": "Ratchet WebSockets"
       },
       {
-        "label": "Client Modules Shipped",
-        "value": "5 Modules"
+        "label": "Persistence",
+        "value": "Neon PostgreSQL"
       }
     ],
     "relatedSkills": [
-      "WebRTC",
       "PHP",
-      "JavaScript",
-      "Real-Time Streaming",
-      "Networking",
-      "MySQL"
+      "WebRTC",
+      "PostgreSQL",
+      "TypeScript & JavaScript",
+      "TailwindCSS"
     ]
   },
   {
     "id": "raagawave",
     "number": "23",
     "title": "RaagaWave",
-    "tagline": "High-Fidelity Audio Streaming Engine & Virtual Soundboard",
+    "tagline": "AI Music Creation, Raga Sequencer, Web Audio DSP & MCP Studio",
     "category": "AI & GenAI",
     "status": "Live Demo",
     "importanceLevel": "Level 4",
@@ -1536,51 +1529,52 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://raaga-wave.vercel.app/",
     "githubUrl": "https://github.com/parth022002/RaagaWave",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Provides continuous, zero-stutter commercial audio streaming with predictive buffering and rich playlist customization for music lovers.",
-    "technicalSummary": "Full-scale modern web audio player built with Next.js, Redux global audio controllers, HTML5 Web Audio API, and responsive UI design.",
-    "problemStatement": "Web-based audio applications frequently stutter and freeze when navigating across pages without dedicated persistent global audio controllers.",
+    "businessImpact": "Blends Indian classical music concepts with generative multilingual lyrics, a 16-step raga sequencer, browser DSP effects, RAG music knowledge, and MCP tool integration.",
+    "technicalSummary": "AI-powered music creation and audio-production platform built with Next.js, React, TypeScript, Gemini, Hugging Face, Web Audio API, and Neon PostgreSQL.",
+    "problemStatement": "Western browser DAWs rarely support Indian classical raga scales, trilingual regional lyrics, or AI music knowledge assistants connected via open protocols.",
     "highlights": [
-      "HTML5 Web Audio API engine wrapped in global Redux state controllers for seamless page-to-page playback.",
-      "Predictive 3-track preloading buffer ensuring zero stutter across varying network conditions.",
-      "Custom playlist studio and responsive audio visualizer."
+      "Supports multilingual lyric generation in Hindi, English, and Punjabi with configurable emotion, style, and raga preferences via Gemini & Hugging Face.",
+      "Includes a 16-step sequencer with raga scales, BPM controls, synthesized sounds, humming input, 5-band EQ, spatial positioning, frequency visualization, and recording via Web Audio API.",
+      "Integrates a retrieval-augmented Indian music knowledge assistant and an MCP server exposing music and raga context to external AI tools."
     ],
-    "solutionArchitecture": "Next.js App Router -> Redux Toolkit audio state -> Web Audio API -> TailwindCSS player cockpit -> Vercel.",
+    "solutionArchitecture": "Next.js, React & TypeScript Studio -> Web Audio API 16-Step Raga DSP -> Gemini & Hugging Face Lyrics -> RAG Raga Assistant & MCP Server -> Neon PostgreSQL.",
     "techStack": [
       "Next.js",
       "React",
-      "Redux Toolkit",
-      "Web Audio API",
       "TypeScript",
-      "TailwindCSS"
+      "Gemini",
+      "Hugging Face",
+      "Web Audio API",
+      "Neon PostgreSQL"
     ],
     "keyMetrics": [
       {
-        "label": "Playback Stutter",
-        "value": "Zero Buffering"
+        "label": "Sequencer & DSP",
+        "value": "16-Step Raga · 5-Band EQ"
       },
       {
-        "label": "Preload Buffer",
-        "value": "3 Tracks Ahead"
+        "label": "Multilingual AI",
+        "value": "EN · HI · PA Lyrics"
       },
       {
-        "label": "Lighthouse Score",
-        "value": "96 / 100"
+        "label": "Interoperability",
+        "value": "RAG + MCP Server"
       }
     ],
     "relatedSkills": [
       "Next.js",
-      "React",
-      "Redux",
-      "TypeScript",
-      "Audio Engineering",
-      "Frontend"
+      "React.js",
+      "TypeScript & JavaScript",
+      "Generative AI",
+      "AI Agents",
+      "PostgreSQL"
     ]
   },
   {
     "id": "nexspace",
     "number": "24",
     "title": "NexSpace",
-    "tagline": "High-Performance Next.js Social Media Platform",
+    "tagline": "AI-Powered Social Networking, Vector Discovery & Live Multimedia Platform",
     "category": "Full Stack",
     "status": "Live Demo",
     "importanceLevel": "Level 4",
@@ -1597,50 +1591,52 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://nex-space-kappa.vercel.app/",
     "githubUrl": "https://github.com/parth022002/NexSpace",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Engineered for community engagement, instant media sharing, and frictionless micro-community interactions with sub-100ms render speeds.",
-    "technicalSummary": "Modern social network built on Next.js App Router with optimistic UI updates, edge asset caching, and JWT authentication.",
-    "problemStatement": "Modern social networks are bogged down by megabytes of tracking scripts and slow client-side rendering.",
+    "businessImpact": "Unites community feeds, creator-growth AI agents, vector similarity discovery, short-form video, live streaming, voice/screen share, RBAC, and MCP connectivity.",
+    "technicalSummary": "AI-enabled social networking platform engineered with React 19, TypeScript, Google Gemini, Neon PostgreSQL, Appwrite, WebRTC, and Tailwind CSS.",
+    "problemStatement": "Traditional social feeds lack semantic vector content matching, integrated creator/moderation agents, and open MCP extensibility alongside live multimedia.",
     "highlights": [
-      "98/100 Google Lighthouse performance with zero tracking scripts and instant routing.",
-      "Optimistic UI state updates making likes, comments, and posts appear on screen instantaneously.",
-      "Sub-65ms edge API responses and secure user vaults."
+      "Full social graph featuring profiles, follow relationships, feeds, reactions, engagement counters, short-form video, stories, live streaming, voice calls, and screen sharing.",
+      "Embeds AI agents for content creation, creator-growth recommendations, community management, and moderation alongside vector cosine-similarity semantic discovery.",
+      "Extends platform capabilities with role-based administration and Model Context Protocol (MCP) connectivity backed by Neon PostgreSQL, Appwrite, and WebRTC."
     ],
-    "solutionArchitecture": "Next.js App Router -> Edge API routes -> PostgreSQL database -> TailwindCSS -> Vercel edge network.",
+    "solutionArchitecture": "React 19 & TypeScript UI -> Google Gemini AI Agents + Cosine Similarity Discovery + MCP -> WebRTC Live Media -> Neon PostgreSQL & Appwrite.",
     "techStack": [
-      "Next.js",
-      "React",
+      "React 19",
       "TypeScript",
-      "TailwindCSS",
-      "Framer Motion",
-      "Vercel"
+      "Google Gemini",
+      "Neon PostgreSQL",
+      "Appwrite",
+      "WebRTC",
+      "Tailwind CSS"
     ],
     "keyMetrics": [
       {
-        "label": "Lighthouse Performance",
-        "value": "98 / 100"
+        "label": "Discovery Engine",
+        "value": "Cosine Vector Match"
       },
       {
-        "label": "Edge Latency",
-        "value": "< 65ms"
+        "label": "Live Media",
+        "value": "WebRTC + Stories"
       },
       {
-        "label": "First Contentful Paint",
-        "value": "0.6s"
+        "label": "Extensibility",
+        "value": "RBAC + MCP Server"
       }
     ],
     "relatedSkills": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "TailwindCSS",
-      "Performance Optimization"
+      "React.js",
+      "TypeScript & JavaScript",
+      "Generative AI",
+      "AI Agents",
+      "WebRTC",
+      "PostgreSQL"
     ]
   },
   {
     "id": "discord-clone",
     "number": "25",
     "title": "Discord Clone",
-    "tagline": "Full-Stack Real-Time Voice, Video & Text Communication Hub",
+    "tagline": "Full-Stack Real-Time Servers, Socket.io Chat & LiveKit Video Platform",
     "category": "Full Stack",
     "status": "Live Demo",
     "importanceLevel": "Level 4",
@@ -1657,54 +1653,53 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://discord-clone-henna-tau.vercel.app/sign-in",
     "githubUrl": "https://github.com/parth022002/Discord-Clone",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Replicates high-scale real-time communication architectures, providing enterprise teams with instant text channels, voice rooms, and dynamic role permissions.",
-    "technicalSummary": "Full-scale Discord web replica built with Next.js App Router, Socket.io real-time websockets, LiveKit WebRTC video/audio rooms, and Prisma PostgreSQL.",
-    "problemStatement": "Building low-latency multi-channel chat and video applications requires complex socket lifecycle management, optimistic message delivery, and robust permissions.",
+    "businessImpact": "Delivers structured multi-server team communication with role permissions, persistent messaging, real-time audio/video rooms, screen sharing, and customizable themes.",
+    "technicalSummary": "Full-stack real-time community and communication platform built with Next.js, TypeScript, Neon PostgreSQL, Prisma, Socket.io, LiveKit, UploadThing, and Tailwind CSS.",
+    "problemStatement": "Synchronizing structured channels, hierarchical moderation permissions, file attachments, and real-time audio/video calls demands coordinated state and media infrastructure.",
     "highlights": [
-      "Real-time bidirectional text messaging powered by Socket.io with infinite scroll pagination.",
-      "1-on-1 and group voice/video calling powered by LiveKit WebRTC media servers.",
-      "Server management with channel creation (Text, Audio, Video) and member role management (Guest, Moderator, Admin)."
+      "Supports server and channel management alongside role-based permissions for administrators, moderators, and members.",
+      "Powers direct and channel messaging via Socket.io alongside audio/video sessions and screen sharing through LiveKit.",
+      "Includes authentication, user profiles, UploadThing file/image attachments, persistent Neon PostgreSQL storage, and customizable themes."
     ],
-    "solutionArchitecture": "Next.js 14 App Router -> Socket.io WebSocket server -> LiveKit WebRTC cloud -> Neon PostgreSQL with Prisma ORM -> TailwindCSS.",
+    "solutionArchitecture": "Next.js & TypeScript -> Socket.io Real-Time Messaging + LiveKit Audio/Video -> UploadThing Media -> Prisma & Neon PostgreSQL.",
     "techStack": [
       "Next.js",
-      "React",
+      "TypeScript",
+      "Neon PostgreSQL",
+      "Prisma",
       "Socket.io",
       "LiveKit",
-      "WebRTC",
-      "Prisma",
-      "PostgreSQL",
-      "TailwindCSS"
+      "UploadThing",
+      "Tailwind CSS"
     ],
     "keyMetrics": [
       {
-        "label": "Message Latency",
-        "value": "< 50ms"
+        "label": "Realtime Chat",
+        "value": "Socket.io Channels"
       },
       {
-        "label": "Media Engine",
-        "value": "LiveKit WebRTC"
+        "label": "Audio / Video",
+        "value": "LiveKit + Screen Share"
       },
       {
-        "label": "Database Persistence",
-        "value": "Neon PostgreSQL"
+        "label": "Storage & RBAC",
+        "value": "Neon + Prisma + Themes"
       }
     ],
     "relatedSkills": [
       "Next.js",
-      "Socket.io",
-      "WebRTC",
+      "TypeScript & JavaScript",
       "PostgreSQL",
-      "Prisma",
-      "TypeScript",
-      "Full Stack"
+      "Prisma ORM",
+      "WebRTC",
+      "Authentication & Authorization (RBAC)"
     ]
   },
   {
     "id": "flexconvert",
     "number": "26",
     "title": "FlexConvert",
-    "tagline": "Client-Side Automated 3D File, Audio & Media Transformation Platform",
+    "tagline": "Privacy-Focused Hybrid WebAssembly File Converter & Developer API Portal",
     "category": "Full Stack",
     "status": "Live Demo",
     "importanceLevel": "Level 4",
@@ -1723,52 +1718,53 @@ export const COMPLETED_PROJECTS: Project[] = [
     "liveUrl": "https://flex-convert.vercel.app/",
     "githubUrl": "https://github.com/parth022002/FlexConvert",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Eliminates server transcoding bills and guarantees 100% data privacy by executing media transformations directly inside the user's web browser using WebAssembly.",
-    "technicalSummary": "High-performance client-side file transformation suite utilizing FFmpeg WebAssembly (WASM) and Three.js 3D model parsers to convert video, audio, image, and 3D files.",
-    "problemStatement": "Traditional file conversion sites upload private documents to third-party servers, posing serious data privacy risks and bandwidth costs.",
+    "businessImpact": "Executes supported document, image, audio, video, and spreadsheet conversions locally in-browser via WebAssembly without uploading file contents, paired with an API-key developer portal.",
+    "technicalSummary": "Hybrid browser-first and cloud-enabled file-conversion platform built with Next.js, TypeScript, WebAssembly, Tesseract.js, Three.js, Neon PostgreSQL, Prisma, Cloudflare R2, and Upstash Redis.",
+    "problemStatement": "Conventional online converters force users to upload private files to opaque servers and offer no programmatic rate-limited developer tooling.",
     "highlights": [
-      "In-browser client-side file transcoding with WebAssembly ensuring files never leave user machines.",
-      "Multi-format support across video, audio, raster images, and 3D coordinate models.",
-      "Zero server hosting transcode cost with unlimited conversion batching."
+      "Runs supported conversions locally in the browser through WebAssembly and Tesseract.js/Three.js, avoiding file-content uploads across 250+ advertised format combinations.",
+      "Provides a developer portal with API-key management, configurable rate limits (Upstash Redis), and ready-to-run Python, Node.js, Go, and cURL examples.",
+      "Supports external-file imports, developer authentication, and persistent accounts via Neon PostgreSQL, Prisma, and Cloudflare R2."
     ],
-    "solutionArchitecture": "Next.js App Router -> WebAssembly FFmpeg worker -> Three.js format exporter -> TailwindCSS -> Vercel.",
+    "solutionArchitecture": "Next.js & TypeScript -> Client-Side WebAssembly, Tesseract.js & Three.js Workers -> Developer Portal (Neon PostgreSQL, Prisma, Upstash Redis & Cloudflare R2).",
     "techStack": [
       "Next.js",
-      "React",
-      "WebAssembly",
-      "FFmpeg",
-      "Three.js",
       "TypeScript",
-      "TailwindCSS"
+      "WebAssembly",
+      "Tesseract.js",
+      "Three.js",
+      "Neon PostgreSQL",
+      "Prisma",
+      "Cloudflare R2",
+      "Upstash Redis"
     ],
     "keyMetrics": [
       {
-        "label": "Data Privacy",
-        "value": "100% Client-Side"
+        "label": "Format Scope",
+        "value": "250+ Combinations"
       },
       {
-        "label": "Server Transcode Cost",
-        "value": "$0.00"
+        "label": "Local Privacy",
+        "value": "In-Browser WASM"
       },
       {
-        "label": "Supported Formats",
-        "value": "25+ Extensions"
+        "label": "Developer Portal",
+        "value": "API Keys · 4 SDKs"
       }
     ],
     "relatedSkills": [
-      "WebAssembly",
       "Next.js",
-      "React",
-      "Three.js",
-      "TypeScript",
-      "Performance"
+      "TypeScript & JavaScript",
+      "PostgreSQL",
+      "Prisma ORM",
+      "REST API"
     ]
   },
   {
     "id": "linkway",
     "number": "27",
     "title": "LinkWay",
-    "tagline": "Enterprise Bio-Link & Analytics Redirection Platform",
+    "tagline": "Centralized URL-Shortening & Link-Management Platform",
     "category": "Full Stack",
     "status": "Live Demo",
     "importanceLevel": "Level 4",
@@ -1786,35 +1782,32 @@ export const COMPLETED_PROJECTS: Project[] = [
     ],
     "githubUrl": "https://github.com/parth022002/LinkWay",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Enables creators and brands to consolidate multi-channel campaigns into high-converting bio-links with granular click analytics, device telemetry, and dynamic QR routing.",
-    "technicalSummary": "Cloud redirection and bio-link management engine featuring high-speed edge redirects, click analytics logging, and custom brand themes.",
-    "problemStatement": "Creators and marketers struggle to track link conversions across fragmented social profiles without paying exorbitant SaaS subscription fees.",
+    "businessImpact": "Scoped as a centralized link creation and management platform extending beyond single one-off URL shortening workflows.",
+    "technicalSummary": "URL-shortening and centralized link-management web application built on a modern Next.js and React stack; platform scope is documented at the category level pending full implementation audit.",
+    "problemStatement": "Managing growing collections of shortened URLs requires centralized creation and organization rather than scattered one-off short links.",
     "highlights": [
-      "High-speed URL redirection engine resolving custom short links in sub-30ms.",
-      "Real-time analytics dashboard tracking referrer domains, operating systems, and geolocation.",
-      "Customizable mobile-optimized profile landing pages with custom link categories."
+      "Designed as a centralized URL-shortening and link-management hub rather than a single-use shortener.",
+      "Documented strictly within confirmed platform category and intended scope without claiming unverified analytics or latency benchmarks."
     ],
-    "solutionArchitecture": "Next.js App Router -> PostgreSQL analytics storage -> TailwindCSS responsive dashboard -> Vercel edge redirection.",
+    "solutionArchitecture": "Web Interface -> Centralized Link Creation & Redirection Management Scope.",
     "techStack": [
       "Next.js",
       "React",
       "TypeScript",
-      "PostgreSQL",
-      "Prisma",
       "TailwindCSS"
     ],
     "keyMetrics": [
       {
-        "label": "Redirect Resolution",
-        "value": "< 30ms"
+        "label": "Platform Scope",
+        "value": "Link Management"
       },
       {
-        "label": "Click Telemetry",
-        "value": "Real-Time Tracking"
+        "label": "Core Focus",
+        "value": "Centralized URLs"
       },
       {
-        "label": "Mobile Responsiveness",
-        "value": "100%"
+        "label": "Doc Basis",
+        "value": "Verified Scope"
       }
     ],
     "relatedSkills": [
@@ -1831,7 +1824,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "shoesavvy",
     "number": "28",
     "title": "ShoeSavvy",
-    "tagline": "Scalable Full-Stack Footwear E-Commerce Engine & Dynamic Catalog",
+    "tagline": "WordPress E-Commerce Footwear Storefront Project",
     "category": "E-commerce",
     "status": "Case Study",
     "importanceLevel": "Level 5",
@@ -1847,36 +1840,30 @@ export const COMPLETED_PROJECTS: Project[] = [
     ],
     "githubUrl": "https://github.com/parth022002/Wordpress/tree/main/ShoeSavvy",
     "linkedinUrl": "https://lnkd.in/p/dqwnH32S",
-    "businessImpact": "Delivered a full-featured digital storefront with multi-attribute filtering, session-guaranteed cart persistence, and relational inventory synchronization.",
-    "technicalSummary": "Full-stack e-commerce application developed on PHP and MySQL featuring indexed product catalogs, session management, and SQL injection safeguards.",
-    "problemStatement": "Footwear retail stores require fast multi-attribute filtering by brand, size, and price without page lag or inventory discrepancy during concurrent checkouts.",
+    "businessImpact": "Delivered a published WordPress e-commerce storefront within a multi-site portfolio of web projects with repository documentation and storefront capture.",
+    "technicalSummary": "WordPress-based e-commerce website cataloged in the portfolio WordPress repository with verified storefront classification and visual capture.",
+    "problemStatement": "Built to demonstrate end-to-end WordPress storefront publishing and catalog presentation for retail footwear browsing.",
     "highlights": [
-      "Normalized MySQL relational schema with indexing on brand and price attributes.",
-      "Instant category and price filtering delivering sub-1.2s page response speeds.",
-      "ACID-compliant cart transactions with atomic stock updates."
+      "Classified as a WordPress e-commerce storefront in the portfolio README alongside live capture screenshots.",
+      "Documented conservatively to reflect the confirmed storefront platform and category."
     ],
-    "solutionArchitecture": "PHP backend scripts -> Normalized MySQL schema -> JavaScript client filtering -> Apache server.",
+    "solutionArchitecture": "WordPress CMS -> Storefront Theme & Product Pages.",
     "techStack": [
-      "PHP",
-      "MySQL",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Apache",
-      "WordPress"
+      "WordPress",
+      "E-commerce"
     ],
     "keyMetrics": [
       {
-        "label": "Page Load Speed",
-        "value": "< 1.2s"
+        "label": "Platform",
+        "value": "WordPress"
       },
       {
-        "label": "Checkout Steps",
-        "value": "3-Step Flow"
+        "label": "Category",
+        "value": "E-Commerce"
       },
       {
-        "label": "Data Integrity",
-        "value": "ACID Compliant"
+        "label": "Doc Basis",
+        "value": "README Verified"
       }
     ],
     "relatedSkills": [
@@ -1891,7 +1878,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "energizewell",
     "number": "29",
     "title": "EnergizeWell",
-    "tagline": "Health, Fitness & Lifestyle Editorial Portal",
+    "tagline": "WordPress Health & Lifestyle Blog Project",
     "category": "Full Stack",
     "status": "Case Study",
     "importanceLevel": "Level 5",
@@ -1909,35 +1896,30 @@ export const COMPLETED_PROJECTS: Project[] = [
     ],
     "githubUrl": "https://github.com/parth022002/Wordpress/tree/main/EnergizeWell",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Created an engaging digital publication platform driving reader retention through categorized health guides, nutrition calculators, and responsive reading layouts.",
-    "technicalSummary": "Content management portal engineered with modular content layouts, SEO metadata automation, and optimized image compression for lightning-fast reading.",
-    "problemStatement": "Health and wellness publications suffer from high bounce rates when content layouts are cluttered and mobile page load speeds exceed 3 seconds.",
+    "businessImpact": "Delivered a published WordPress health blog website contributing to a portfolio of content-oriented web publications.",
+    "technicalSummary": "WordPress-based blog website cataloged in the portfolio WordPress repository with verified publication classification and screenshot capture.",
+    "problemStatement": "Built to present structured health-focused articles and clean web reading layouts on WordPress.",
     "highlights": [
-      "Responsive editorial layouts optimized for readable typography across mobile and desktop devices.",
-      "Modular article categorization covering nutrition, strength training, and recovery guides.",
-      "Automated SEO metadata tags and OpenGraph cards for viral social sharing."
+      "Classified as a WordPress blog website in the portfolio README with captured site screens.",
+      "Documented conservatively to reflect the verified WordPress platform and blog category."
     ],
-    "solutionArchitecture": "WordPress CMS architecture -> Custom PHP templates -> MySQL database -> Caching & CDN optimization.",
+    "solutionArchitecture": "WordPress CMS -> Editorial Blog Layout & Content Pages.",
     "techStack": [
       "WordPress",
-      "PHP",
-      "MySQL",
-      "CSS3",
-      "JavaScript",
-      "SEO Optimization"
+      "Web Publishing"
     ],
     "keyMetrics": [
       {
-        "label": "Mobile Speed Score",
-        "value": "95 / 100"
+        "label": "Platform",
+        "value": "WordPress"
       },
       {
-        "label": "Content Sections",
-        "value": "6 Categories"
+        "label": "Category",
+        "value": "Health Blog"
       },
       {
-        "label": "SEO Readiness",
-        "value": "100% Meta Coverage"
+        "label": "Doc Basis",
+        "value": "README Verified"
       }
     ],
     "relatedSkills": [
@@ -1952,7 +1934,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "techpulse",
     "number": "30",
     "title": "TechPulse",
-    "tagline": "Technology News, Hardware Benchmarks & Editorial Platform",
+    "tagline": "WordPress Technology Blog & Editorial Website",
     "category": "Full Stack",
     "status": "Case Study",
     "importanceLevel": "Level 5",
@@ -1968,35 +1950,30 @@ export const COMPLETED_PROJECTS: Project[] = [
     ],
     "githubUrl": "https://github.com/parth022002/Wordpress/tree/main/TechPulse",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Engineered a high-throughput tech editorial and review portal delivering hardware comparison benchmarks and breaking tech news to tech enthusiasts.",
-    "technicalSummary": "Digital media platform built with custom WordPress templating, relational MySQL schemas, and fast server-side caching.",
-    "problemStatement": "Technology review sites require structured benchmark comparison tables and fast asset loading to maintain reader trust and ad viewability.",
+    "businessImpact": "Delivered a published WordPress technology blog website showcasing content publishing in the portfolio WordPress collection.",
+    "technicalSummary": "WordPress-based tech blog website cataloged in the portfolio WordPress repository with verified blog classification and visual captures.",
+    "problemStatement": "Built to publish technology-focused web content using WordPress site architecture.",
     "highlights": [
-      "Interactive hardware spec comparison matrices comparing processor, GPU, and memory benchmarks.",
-      "Newsletter lead capture funnel integrated with automated subscriber verification.",
-      "Optimized asset delivery pipeline reducing page payload by 40%."
+      "Classified as a WordPress technology blog in the portfolio README with captured storefront screens.",
+      "Documented conservatively to reflect the verified WordPress platform and blog category."
     ],
-    "solutionArchitecture": "WordPress engine -> PHP template hierarchy -> Relational MySQL -> Apache HTTP server with gzip compression.",
+    "solutionArchitecture": "WordPress CMS -> Technology Blog Layout & Articles.",
     "techStack": [
       "WordPress",
-      "PHP",
-      "MySQL",
-      "JavaScript",
-      "CSS3",
-      "HTML5"
+      "Web Publishing"
     ],
     "keyMetrics": [
       {
-        "label": "Asset Payload Reduction",
-        "value": "40% Cut"
+        "label": "Platform",
+        "value": "WordPress"
       },
       {
-        "label": "Benchmark Tables",
-        "value": "Interactive Specs"
+        "label": "Category",
+        "value": "Tech Blog"
       },
       {
-        "label": "Newsletter Capture",
-        "value": "Automated Lead Funnel"
+        "label": "Doc Basis",
+        "value": "README Verified"
       }
     ],
     "relatedSkills": [
@@ -2011,7 +1988,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "urbanhaven",
     "number": "31",
     "title": "UrbanHaven",
-    "tagline": "Modern Interior Décor & Furniture E-Commerce Storefront",
+    "tagline": "WordPress Interior & Lifestyle E-Commerce Storefront",
     "category": "E-commerce",
     "status": "Case Study",
     "importanceLevel": "Level 5",
@@ -2027,35 +2004,30 @@ export const COMPLETED_PROJECTS: Project[] = [
     ],
     "githubUrl": "https://github.com/parth022002/Wordpress/tree/main/UrbanHaven",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Designed an elegant, minimalist e-commerce showcase for modern home furnishings, increasing average session duration through high-resolution room visualizers.",
-    "technicalSummary": "E-commerce platform featuring curated living collections, dynamic product variations (materials, dimensions, colors), and seamless cart management.",
-    "problemStatement": "Furniture e-commerce requires high-aesthetic imagery and accurate specification sheets without degrading mobile performance or confusing checkout steps.",
+    "businessImpact": "Delivered a WordPress e-commerce storefront within a curated collection of retail and editorial web projects.",
+    "technicalSummary": "WordPress-based e-commerce website cataloged in the portfolio WordPress repository with verified storefront classification and screenshot evidence.",
+    "problemStatement": "Built to present an e-commerce catalog experience on WordPress.",
     "highlights": [
-      "Minimalist, modern editorial layout designed for luxury home furnishings.",
-      "Multi-variable product configuration supporting dimensions, fabrics, and finish options.",
-      "Fast checkout flow with atomic cart synchronization."
+      "Classified as a WordPress e-commerce website in the portfolio README with storefront captures.",
+      "Documented conservatively to reflect the verified WordPress platform and e-commerce category."
     ],
-    "solutionArchitecture": "WooCommerce / WordPress foundation -> Custom PHP layouts -> MySQL transactional persistence -> CSS Grid / Flexbox.",
+    "solutionArchitecture": "WordPress CMS -> E-Commerce Storefront Structure.",
     "techStack": [
       "WordPress",
-      "WooCommerce",
-      "PHP",
-      "MySQL",
-      "CSS3",
-      "JavaScript"
+      "E-commerce"
     ],
     "keyMetrics": [
       {
-        "label": "Image Optimization",
-        "value": "WebP Pipeline"
+        "label": "Platform",
+        "value": "WordPress"
       },
       {
-        "label": "Product Variations",
-        "value": "Multi-Attribute"
+        "label": "Category",
+        "value": "E-Commerce"
       },
       {
-        "label": "Average Session Time",
-        "value": "+45% Higher"
+        "label": "Doc Basis",
+        "value": "README Verified"
       }
     ],
     "relatedSkills": [
@@ -2070,7 +2042,7 @@ export const COMPLETED_PROJECTS: Project[] = [
     "id": "easyshop",
     "number": "32",
     "title": "EazyShop",
-    "tagline": "Multi-Category Retail E-Commerce Portal & Vendor Inventory Hub",
+    "tagline": "WordPress Multi-Category Academic E-Commerce Website",
     "category": "E-commerce",
     "status": "Case Study",
     "importanceLevel": "Level 5",
@@ -2086,35 +2058,30 @@ export const COMPLETED_PROJECTS: Project[] = [
     ],
     "githubUrl": "https://github.com/parth022002/Wordpress/tree/main/Easyshop",
     "linkedinUrl": "https://www.linkedin.com/in/parth--ahuja/details/projects/",
-    "businessImpact": "Built a multi-vendor retail prototype modeling inventory synchronization, categorized product catalogs, and transactional order fulfillment.",
-    "technicalSummary": "Comprehensive academic e-commerce system featuring multi-department catalog browsing, cart operations, customer order tracking, and vendor management.",
-    "problemStatement": "Retail businesses transitioning to digital channels require reliable inventory tracking across multiple product departments with zero ordering discrepancies.",
+    "businessImpact": "Delivered an academic WordPress e-commerce website (EasyShop / EazyShop) demonstrating digital storefront publishing.",
+    "technicalSummary": "Academic WordPress-based e-commerce website listed as EasyShop in the WordPress repository README and EazyShop in the project inventory.",
+    "problemStatement": "Built as an academic web project demonstrating an online storefront layout using WordPress.",
     "highlights": [
-      "Multi-department catalog supporting consumer electronics, apparel, and home essentials.",
-      "Real-time inventory level deduction preventing stock overselling during peak traffic.",
-      "Automated order confirmation and dispatch tracking pipeline."
+      "Classified as a WordPress e-commerce website in the repository README and project inventory.",
+      "Documented conservatively to reflect the confirmed WordPress platform and academic storefront category."
     ],
-    "solutionArchitecture": "WordPress / WooCommerce infrastructure -> PHP controllers -> MySQL database -> Apache web server.",
+    "solutionArchitecture": "WordPress CMS -> Academic E-Commerce Storefront.",
     "techStack": [
       "WordPress",
-      "WooCommerce",
-      "PHP",
-      "MySQL",
-      "JavaScript",
-      "CSS3"
+      "E-commerce"
     ],
     "keyMetrics": [
       {
-        "label": "Department Coverage",
-        "value": "Multi-Category"
+        "label": "Platform",
+        "value": "WordPress"
       },
       {
-        "label": "Order Tracking",
-        "value": "Real-Time Status"
+        "label": "Type",
+        "value": "Academic Storefront"
       },
       {
-        "label": "Stock Accuracy",
-        "value": "100% Synchronized"
+        "label": "Doc Basis",
+        "value": "README Verified"
       }
     ],
     "relatedSkills": [

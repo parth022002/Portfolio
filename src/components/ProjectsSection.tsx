@@ -38,53 +38,6 @@ const getProjectHighlights = (project: Project): string[] => {
     return project.highlights.slice(0, 3);
   }
 
-  const customHighlights: Record<string, string[]> = {
-    proctorshield: [
-      "Real-time WebRTC media streaming with multi-task TensorFlow neural networks.",
-      "Sub-140ms edge inference for face verification, head-pose & audio anomalies.",
-      "99.2% precision automated fraud detection across 1,000+ concurrent test-takers."
-    ],
-    nexspace: [
-      "High-performance social networking platform built with Next.js App Router & TypeScript.",
-      "Client-side optimistic UI state mutations with sub-65ms edge API responses.",
-      "98/100 Lighthouse performance with zero tracker scripts and instant routing."
-    ],
-    "chat-with-pdf": [
-      "Context-grounded enterprise RAG document intelligence powered by LangChain & FAISS.",
-      "Parses, chunks, and vectorizes 100-page complex PDF reports in 3.2 seconds.",
-      "100% cited answers with zero hallucination verification guardrails."
-    ],
-    "spotify-clone": [
-      "Full-scale music streaming architecture with Redux Toolkit global audio state.",
-      "Continuous zero-stutter playback with 3-track ahead predictive preload caching.",
-      "Integrated Stripe customer portal and automated subscription webhooks."
-    ],
-    "echo-assistant": [
-      "Multimodal desktop voice assistant bridging Eel web UI with native Python APIs.",
-      "Speech-to-text NLP dispatcher with 96.8% voice recognition accuracy.",
-      "Sub-350ms OS automation executing 40+ system commands and email drafts."
-    ],
-    taskflow: [
-      "MERN collaborative task platform featuring drag-and-drop Kanban workflows.",
-      "Granular role-based access control (Admin, Manager, Contributor) with JWT auth.",
-      "Sub-45ms task query response supporting 500+ active team collaborators."
-    ],
-    shoesavvy: [
-      "Full-stack e-commerce engine with normalized MySQL relational catalog schema.",
-      "Dynamic instant category filtering and secure server-side session management.",
-      "ACID-compliant checkout with atomic inventory synchronization."
-    ],
-    vchat: [
-      "Encrypted peer-to-peer WebRTC video calling with PHP signaling server.",
-      "STUN/NAT traversal protocol ensuring direct peer streaming across firewalls.",
-      "Sub-80ms end-to-end media latency with adaptive jitter buffer optimization."
-    ]
-  };
-
-  if (customHighlights[project.id]) {
-    return customHighlights[project.id];
-  }
-
   return [
     project.tagline,
     project.technicalSummary,

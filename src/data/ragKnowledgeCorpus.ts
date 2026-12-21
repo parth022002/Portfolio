@@ -90,42 +90,36 @@ Live Demo: https://metrichawk.vercel.app/ | GitHub: https://github.com/parth0220
     sourceLabel: 'MetricHawk Live Application'
   },
 
-  // 4. FLAGSHIP 2: PROCURAX
+  // 4. FLAGSHIP: PROCURAX
   {
     id: 'project-procurax',
     projectId: 'procurax',
     category: 'project',
     title: 'ProcuraX — Agentic AI for Supply Chain & Procurement Decision Intelligence',
     keywords: ['procurax', 'agentic ai', 'supply chain', 'procurement', 'langgraph', 'fastapi', 'bom', 'disruption', 'decision intelligence', 'neon postgres', 'flagship'],
-    content: `ProcuraX is Parth's Level 1 Flagship Agentic AI platform transforming enterprise supply chain resilience into autonomous decision intelligence.
-Problem: Enterprise ERPs are passive record-keepers that trigger alerts only after inventory stockouts occur and factory production lines halt during geopolitical, weather, or supplier disruptions.
+    content: `ProcuraX is Parth's Level 1 Flagship Agentic AI platform transforming supply chain risk management into explainable procurement decision intelligence.
 Solution Architecture:
-- External shock ingestion worker polling real-time market and trade disruption feeds (GDELT, Marketaux, SEC 10-K/Q filings).
-- Predictive disruption scoring model quantifying multi-tier Bill-of-Materials (BOM) inventory runway exposures.
-- Constraint optimization engine balancing supplier switching costs against catastrophic line-down penalties.
-- Hybrid RAG document verification cross-referencing supplier contracts and force majeure clauses.
-- Cryptographic human-in-the-loop approval workflow generating immutable, auditable mitigation action packets.
-Tech Stack: Python, FastAPI (ASGI), LangGraph multi-agent state graphs, Neon Serverless PostgreSQL, Hybrid RAG, React 19, TypeScript, Tailwind CSS.
-Key Metrics: 99.4% disruption signal ingestion recall, < 1.4s optimization solve time, 100% auditable mitigation packets.
+- Integrates external disruption signals, predictive risk assessment, and multi-tier Bill-of-Materials (BOM) analysis to identify supply-chain risks.
+- Executes inventory runway calculations, scenario-based optimization, hybrid RAG grounding, and human-in-the-loop approval workflows for explainable procurement decisions.
+- Delivers executive KPI dashboards assessing revenue exposure, mitigation costs, supplier risks, and operational continuity.
+Tech Stack: Python, FastAPI, LangGraph, Neon PostgreSQL, Hybrid RAG, React 19, TypeScript, Tailwind CSS.
 Live Demo: https://procurax-five.vercel.app/ | GitHub: https://github.com/parth022002/ProcuraX`,
     sourceUrl: 'https://procurax-five.vercel.app/',
     sourceLabel: 'ProcuraX Live Application'
   },
 
-  // 5. FLAGSHIP 3: MARKETSCOPE.IO
+  // 5. FLAGSHIP: MARKETSCOPE.IO
   {
     id: 'project-marketscope',
     projectId: 'marketscope',
     category: 'project',
     title: 'MarketScope.io — AI-Powered Multi-Asset Investment Research & Decision Support',
-    keywords: ['marketscope', 'investment research', 'fintech', 'valuation', 'dupont', 'quantitative', 'stocks', 'financial modeling', 'tradingview', 'flagship'],
-    content: `MarketScope.io is Parth's Level 1 Flagship quantitative investment intelligence platform serving retail and family office equity researchers.
-Problem: Financial analysts waste 15+ hours per equity idea manually aggregating SEC filings, computing ratios, deconstructing ROE, and scraping sentiment across fragmented portals.
+    keywords: ['marketscope', 'investment research', 'fintech', 'valuation', 'dupont', 'quantitative', 'stocks', 'financial modeling', 'twelve data', 'financial modeling prep', 'paper trading', 'flagship'],
+    content: `MarketScope.io is Parth's Level 1 Flagship AI-powered multi-asset investment research and decision-support platform combining market data, financial fundamentals, technical indicators, and sentiment signals.
 Solution Architecture:
-- Institutional scoring engine computing a normalized 0-100 score across 4 pillars: Fundamental Quality (35%), Growth Momentum (25%), Technical Trend (20%), and Market Sentiment (20%).
-- DuPont Analysis module performing 3-stage and 5-stage Return on Equity (ROE) decomposition (tax burden, interest burden, EBIT margin, asset turnover, financial leverage).
-- Automated DCF valuation models, peer multiple comps, interactive TradingView chart widgets, and real-time news sentiment.
-Tech Stack: Next.js, React 19, FastAPI, Python, PostgreSQL, WebSockets, TradingView, TailwindCSS.
+- Quantitative scoring engine weighting fundamental quality (35%), growth momentum (25%), technical trends (20%), and sentiment (20%) into a normalized research score.
+- Combines financial-statement analysis, peer valuation, DuPont analysis, technical screening, interactive charts, cited AI-assisted company research, and virtual paper trading.
+Tech Stack: Next.js, React, FastAPI, Python, PostgreSQL, WebSockets, Twelve Data, Financial Modeling Prep, Gemini, and OpenRouter.
 Live Demo: https://marketscope-two.vercel.app/ | GitHub: https://github.com/parth022002/marketscope`,
     sourceUrl: 'https://marketscope-two.vercel.app/',
     sourceLabel: 'MarketScope.io Live Platform'
@@ -154,48 +148,41 @@ Live Demo: https://kivo-weld-sigma.vercel.app/ | GitHub: https://github.com/part
     id: 'project-proctorshield',
     projectId: 'proctorshield',
     category: 'project',
-    title: 'ProctorShield — Real-Time Remote Exam Proctoring & Computer Vision Invigilation',
-    keywords: ['proctorshield', 'computer vision', 'proctoring', 'exam integrity', 'opencv', 'mediapipe', 'webrtc', 'tensorflow', 'gaze tracking', 'face verification', 'flagship'],
-    content: `ProctorShield is a Level 2 AI exam invigilation system delivering real-time academic integrity verification for distributed remote examinations.
+    title: 'ProctorShield — AI-Powered Real-Time Remote Examination Integrity Platform',
+    keywords: ['proctorshield', 'computer vision', 'proctoring', 'exam integrity', 'mediapipe', 'facemesh', 'webrtc', 'tensorflow', 'flask', 'bayesian'],
+    content: `ProctorShield is a Level 2 AI-powered online proctoring platform delivering real-time examination monitoring and academic integrity safeguards.
 Technical Architecture:
-- Real-time client-side edge computer vision inference running OpenCV, TensorFlow, and MediaPipe FaceMesh models.
-- Continuous multi-face detection, head-pose estimation (yaw, pitch, roll), 3D gaze vector tracking, and acoustic spectral analysis.
-- Sub-140ms edge inference with 45% bandwidth savings via selective keyframe delta streaming and tamper-evident SQLite audit logs.
-Key Metrics: 99.2% precision automated malpractice detection, sub-140ms edge latency, evaluated across 1,000+ test-taker simulations.
+- Built with Flask, TensorFlow, MediaPipe FaceMesh, and WebRTC for real-time exam monitoring.
+- Implements computer-vision anomaly detection and Bayesian risk scoring to flag potentially suspicious examination activities.
 Live Demo: https://proctor-shield-phi.vercel.app/ | GitHub: https://github.com/parth022002/ProctorShield`,
     sourceUrl: 'https://proctor-shield-phi.vercel.app/',
     sourceLabel: 'ProctorShield Live Application'
   },
 
-  // 7. ACADEMIC CAPSTONE: CANTEEN WASTAGE OPTIMIZATION
+  // 8. ACADEMIC CAPSTONE: CANTEEN WASTAGE OPTIMIZATION
   {
     id: 'capstone-canteen-wastage',
     projectId: 'canteen-optimization',
     category: 'experience',
     title: 'Business Analytics Capstone: College Canteen Wastage & Supply Optimization',
-    keywords: ['canteen', 'wastage', 'operations', 'inventory', 'eoq', 'brd', 'jagsom', 'business analytics', 'food waste'],
+    keywords: ['canteen', 'wastage', 'operations', 'inventory', 'brd', 'jagsom', 'business analytics', 'food waste'],
     content: `Conducted at Jagdish Sheth School of Management (JAGSoM).
 Project: College Canteen Inventory, Sales & Wastage Optimization System.
-Overview: AS-IS operational flow audit of daily meal prep and ingredient spoilage. Identified ₹3.96 Lakh annual preventable perishable waste.
-Deliverables:
-- Comprehensive Business Requirements Document (BRD) and optimized TO-BE operational workflows.
-- Economic Order Quantity (EOQ) inventory replenishment models aligned to weekly student meal attendance patterns.
-- Executive KPI dashboard in Excel/Tableau tracking spoilage rates, inventory turnover, and targeted >= 50% food waste reduction.`,
+Overview: Analysed sales, inventory, and food-wastage processes to identify operational inefficiencies, define business requirements, and establish performance KPIs. Identified ₹3.96 lakh in annual wastage and designed optimized AS-IS / TO-BE workflows with inventory controls targeting at least 50% wastage reduction.`,
     sourceUrl: '#projects',
     sourceLabel: 'View Case Study in Projects'
   },
 
-  // 8. ACADEMIC CAPSTONE: BENGALURU METRO QUEUE ANALYSIS
+  // 9. ACADEMIC CAPSTONE: BENGALURU METRO QUEUE ANALYSIS
   {
     id: 'capstone-metro-queue',
     projectId: 'metro-crowd-management',
     category: 'experience',
     title: 'Operations Research: Bengaluru Metro Yellow Line Queue & Crowd Management',
-    keywords: ['metro', 'bengaluru', 'yellow line', 'queue', 'crowd management', 'electronic city', 'operations research', 'throughput'],
+    keywords: ['metro', 'bengaluru', 'yellow line', 'queue', 'crowd management', 'electronic city', 'operations research'],
     content: `Conducted at Jagdish Sheth School of Management (JAGSoM).
-Project: Analysis of Queue & Crowd Management System in Bengaluru Metro Yellow Line (Electronic City Station).
-Overview: Observational peak-hour passenger throughput audit across ticket counters, security checkpoints, and platform dwell intervals.
-Recommendations: Digital QR/NFC ticketing adoption, serpentine queue redesign, peak-hour feeder alignment, projecting a 35% reduction in dwell congestion.`,
+Project: Analysis of Queue & Crowd Management System in Bengaluru Metro Yellow Line.
+Overview: Operations Management study of passenger movement, queuing, and crowd-management challenges with focused observation at Electronic City station during evening peak hours using descriptive research, convenience sampling, passenger interactions, queue observations, and approximate wait-time checks across ticket-counter, security, and platform bottlenecks. Recommends digital ticketing, improved queue layouts, peak-hour staffing, clearer wayfinding, feeder coordination, and sensor/AI-assisted crowd monitoring (noting observational scope and limited sampling duration).`,
     sourceUrl: '#projects',
     sourceLabel: 'View Case Study in Projects'
   },
@@ -292,7 +279,7 @@ Standout AI, Full-Stack & Data Systems: KIVO Intelligence Platform (4-Studio Lan
   }
 ];
 
-// Dynamically index all remaining projects from COMPLETED_PROJECTS so every single one of the 30 systems is searchable
+// Dynamically index all remaining projects from COMPLETED_PROJECTS so every single one of the 32 systems is searchable
 const curatedProjectIds = new Set(CURATED_CHUNKS.map((c) => c.projectId).filter(Boolean));
 const DYNAMIC_PROJECT_CHUNKS: RAGDocumentChunk[] = COMPLETED_PROJECTS.filter(
   (p) => !curatedProjectIds.has(p.id)

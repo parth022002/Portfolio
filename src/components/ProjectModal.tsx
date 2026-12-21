@@ -47,83 +47,14 @@ const BrowserRedirectIcon: React.FC<{ className?: string }> = ({ className = "w-
   </svg>
 );
 
-// Simple, plain-English project summaries and 3 bullet highlights
-const getSimpleProjectDetails = (project: Project) => {
-  const contentMap: Record<string, { summary: string; highlights: { title: string; desc: string }[] }> = {
-    proctorshield: {
-      summary: "ProctorShield is an intelligent online examination proctoring platform that monitors tests in real time using webcam and audio streams. It automatically flags if a student looks away, if multiple people enter the room, or if background conversations occur—ensuring complete academic integrity without expensive human invigilators.",
-      highlights: [
-        { title: "Multi-Face & Gaze Tracking", desc: "Instantly alerts if an unauthorized person appears on screen or if the student turns away from the examination window." },
-        { title: "Sub-140ms Edge Inference", desc: "Lightweight computer vision runs directly with ultra-low latency and zero video buffering." },
-        { title: "Automated Fraud Audit Trail", desc: "Generates institution-ready PDF compliance reports with timestamped infraction screenshots." }
-      ]
-    },
-    nexspace: {
-      summary: "NexSpace is an ultra-fast, modern social networking platform built for creator communities. Unlike bloated modern social media apps, NexSpace loads instantaneously with zero tracker scripts, and lets users share photos, join micro-communities, and chat in real time.",
-      highlights: [
-        { title: "98/100 Lighthouse Performance", desc: "Engineered on Next.js App Router for sub-65ms edge API responses and instant route changes." },
-        { title: "Optimistic Feed Updates", desc: "Likes, comments, and posts appear instantly on the screen before the server response finishes." },
-        { title: "Secure User Spaces", desc: "Built with robust JWT token authentication, granular permissions, and private upload vaults." }
-      ]
-    },
-    "chat-with-pdf": {
-      summary: "Chat With PDF turns massive PDF documents, contracts, and technical manuals into an interactive AI conversational assistant. Instead of skimming hundreds of pages, users can ask questions in plain English and receive instant, verifiable answers backed by exact page citations.",
-      highlights: [
-        { title: "Fast Document Ingestion", desc: "Extracts, chunks, and vectorizes 100-page complex PDF reports in just 3.2 seconds." },
-        { title: "100% Grounded Citations", desc: "Every answer directly cites the exact page number and source paragraph to prevent hallucinations." },
-        { title: "Semantic FAISS Search", desc: "Understands the conceptual meaning of your query even if you use different phrasing." }
-      ]
-    },
-    "spotify-clone": {
-      summary: "A full-scale commercial music streaming platform inspired by Spotify. It delivers continuous, zero-stutter audio playback as you browse albums, create customized playlists, and purchase premium monthly subscriptions via Stripe.",
-      highlights: [
-        { title: "Continuous Audio Stream", desc: "Redux global audio state with 3-track predictive preloading ensures songs never buffer." },
-        { title: "Stripe Recurring Billing", desc: "Integrated subscription customer portal with real-time webhook validation." },
-        { title: "Custom Playlist Studio", desc: "Create, save, and organize personalized song queues and favorite artist libraries." }
-      ]
-    },
-    "echo-assistant": {
-      summary: "EchoAssistant is a multimodal desktop voice assistant that automates computer tasks. Speak naturally into your microphone to launch desktop programs, search the web, compose emails, and control system volume and settings completely hands-free.",
-      highlights: [
-        { title: "High-Accuracy Voice Recognition", desc: "96.8% voice recognition accuracy tuned for natural everyday conversational speech." },
-        { title: "Under-350ms OS Automation", desc: "Executes 40+ system commands, script automations, and file lookups in fractions of a second." },
-        { title: "Visual Dashboard UI", desc: "Clean desktop interface showing live audio equalizer waves and speech transcripts." }
-      ]
-    },
-    taskflow: {
-      summary: "TaskFlow is an intuitive collaborative project management system designed for agile engineering teams. It organizes work into visual drag-and-drop Kanban boards, tracks sprint velocity, and keeps everyone aligned without messy spreadsheets.",
-      highlights: [
-        { title: "Drag-and-Drop Kanban Boards", desc: "Move tasks effortlessly across To-Do, In Progress, and Completed sprint lanes." },
-        { title: "Role-Based Access Control", desc: "Granular user roles (Admin, Manager, Contributor) to keep projects secure and organized." },
-        { title: "Sprint Analytics & Alerts", desc: "Sub-45ms database queries with automated notifications for upcoming deadlines." }
-      ]
-    },
-    shoesavvy: {
-      summary: "ShoeSavvy is an e-commerce shopping platform built for footwear brands. Customers can filter shoes by category, size, and price instantly, manage items in their cart, and checkout with guaranteed stock accuracy.",
-      highlights: [
-        { title: "Instant Category Filtering", desc: "Find the right footwear in seconds with live multi-attribute filtering without full page reloads." },
-        { title: "ACID-Compliant Relational Cart", desc: "MySQL transactional integrity guarantees inventory is atomically updated during checkout." },
-        { title: "Fast & Mobile Friendly", desc: "Optimized page load speed under 1.2 seconds across all mobile and desktop devices." }
-      ]
-    },
-    vchat: {
-      summary: "VChat is a secure, browser-to-browser real-time video conferencing application developed during an internship at CreArt Solutions. It connects teammates with encrypted audio and video using only a web browser, requiring zero downloads or plug-ins.",
-      highlights: [
-        { title: "Low-Latency Direct P2P Video", desc: "Direct WebRTC media streams with sub-80ms latency for smooth face-to-face communication." },
-        { title: "One-Click Room Creation", desc: "Generate instant private meeting rooms and share dynamic links with attendees." },
-        { title: "End-to-End Privacy", desc: "Media streams flow directly between peers without passing through intermediate recording servers." }
-      ]
-    }
-  };
-
-  return contentMap[project.id] || {
-    summary: project.technicalSummary || project.tagline,
-    highlights: (project.highlights || []).slice(0, 3).map((h, i) => ({
-      title: `Key Feature ${i + 1}`,
-      desc: h
-    }))
-  };
-};
+// Simple, plain-English project summaries and 3 bullet highlights sourced directly from verified project data
+const getSimpleProjectDetails = (project: Project) => ({
+  summary: project.technicalSummary || project.tagline,
+  highlights: (project.highlights || []).slice(0, 3).map((h, i) => ({
+    title: `Key Capability ${i + 1}`,
+    desc: h
+  }))
+});
 
 // Categorized Tech Stack Helper
 const categorizeTechStack = (techs: string[]) => {

@@ -269,7 +269,7 @@ ${contextString}
 }
 
 /**
- * Generates aspect-aware, human-sounding answers for ANY of Parth's 30 projects
+ * Generates aspect-aware, human-sounding answers for ANY of Parth's 32 projects
  */
 function buildProjectWorkingResponse(project: Project, query: string, retrievedChunks: RAGDocumentChunk[]): RAGAnswerResult {
   const qLower = query.toLowerCase();
@@ -381,7 +381,7 @@ export function synthesizeLocalGroundedRAGAnswer(
     const liveCount = PORTFOLIO_DATA.projects.filter((p) => p.liveUrl).length;
     const names = level1.map((p) => `**${p.title}** (${p.category})`).join(', ');
     return {
-      text: `I have architected **${PORTFOLIO_DATA.projects.length} verified engineering and analytics systems**, including **${liveCount} live deployed applications** and **28+ open-source GitHub repositories**.\n\nAt the top tier, my **${level1.length} Level 1 Flagships** are ${names}. Across the broader portfolio, I have shipped specialized builds in Generative AI & Computer Vision (*ProctorShield*, *FoodCue*, *RewindVerse*, *NeuroSync AI*), Full-Stack SaaS (*Madirae & Co*, *UNNATI*, *Velixo*, *TalentForge*, *NexSpace*), and Business Strategy.\n\nJust ask me *"How does MetricHawk work?"* or mention any project name and I can break down its exact architecture, tech stack, and metrics!`,
+      text: `I have architected **${PORTFOLIO_DATA.projects.length} verified engineering and analytics systems**, including **${liveCount} live deployed applications** and **30 open-source GitHub repositories**.\n\nAt the top tier, my **${level1.length} Level 1 Flagships** are ${names}. Across the broader portfolio, I have shipped specialized builds in Generative AI & Computer Vision (*KIVO Intelligence Platform*, *ProctorShield*, *FoodCue*, *RewindVerse*, *NeuroSync AI*), Full-Stack SaaS (*Madirae & Co*, *UNNATI*, *Velixo*, *TalentForge*, *MaskedMind*, *API HealthLab*, *NexSpace*), and Business Strategy.\n\nJust ask me *"How does OpsTrail AI work?"* or mention any project name and I can break down its exact architecture, tech stack, and verified scope!`,
       sourceLink: { label: 'Browse All 32 Projects', url: '#projects' },
       suggestedFollowUps: [
         'How does OpsTrail AI work?',
@@ -394,7 +394,7 @@ export function synthesizeLocalGroundedRAGAnswer(
   }
 
   // 2. Tech-Filtered Project Lookup (e.g. "Which projects use FastAPI / PostgreSQL / Next.js?")
-  const stackMatch = qLower.match(/\b(fastapi|postgresql|next\.js|angular|duckdb|pandera|simpy|langgraph|pgvector|redis|tensorflow|opencv|webrtc|python|react|pytorch)\b/i);
+  const stackMatch = qLower.match(/\b(fastapi|postgresql|next\.js|angular|duckdb|pandera|simpy|langgraph|pgvector|redis|tensorflow|opencv|webrtc|python|react|pytorch|three\.js|flask|mediapipe|drizzle|prisma|socket\.io|livekit|workers)\b/i);
   if (stackMatch && (qLower.includes('project') || qLower.includes('built with') || qLower.includes('which'))) {
     const tech = stackMatch[1].toLowerCase();
     const matchingProjects = PORTFOLIO_DATA.projects.filter(
