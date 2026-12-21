@@ -68,7 +68,7 @@ Write a crisp 2-sentence executive pitch explaining why I am a strong fit, citin
     // Deterministic grounded summary when external LLM key is not set
     const projNames = topProjects.slice(0, 2).map((p) => p.title.split('—')[0].trim()).join(' and ');
     const skillSample = matchedSkills.slice(0, 4).join(', ');
-    const deterministicSummary = `With my dual B.E. in Computer Science and PGDM in Business Analytics from JAGSoM, I align directly with your requirements in ${skillSample || 'analytics and AI systems'}. My hands-on builds like ${projNames || 'MetricHawk and ProcuraX'} alongside ${topCerts[0]?.title || '93 verified credentials'} demonstrate ready-on-day-one execution.`;
+    const deterministicSummary = `With my dual B.E. in Computer Science and PGDM in Business Analytics from JAGSoM, I align directly with your requirements in ${skillSample || 'analytics and AI systems'}. My hands-on builds like ${projNames || 'MetricHawk and ProcuraX'} alongside ${topCerts[0]?.title || '95 verified credentials'} demonstrate ready-on-day-one execution.`;
 
     return res.status(200).json({
       executiveSummary: deterministicSummary,

@@ -22,7 +22,7 @@ const CURATED_CHUNKS: RAGDocumentChunk[] = [
     content: `Parth Ahuja is a Full-Stack AI Engineer and Business Analytics Strategist based in Bengaluru, India.
 He bridges high-performance systems engineering (Python, FastAPI, LangGraph, React 19, Next.js 15, PyTorch, OpenCV, PostgreSQL) with quantitative data-driven product strategy.
 He holds a dual background: a Post Graduate Diploma in Management (PGDM) in Business Analytics from Jagdish Sheth School of Management (JAGSoM, Bengaluru) and a Bachelor of Engineering (B.E.) in Computer Science.
-Parth has architected and verified 32 production-grade engineering and analytics systems, earned 93 unique deduplicated certifications (ranked across 20 High-Impact, 60 Core, and 13 Foundation tiers), and authored an empirical FinTech research paper (R² = 0.856).
+Parth has architected and verified 32 production-grade engineering and analytics systems, earned 95 unique deduplicated certifications (ranked across 21 High-Impact, 61 Core, and 13 Foundation tiers), and authored an empirical FinTech research paper (R² = 0.856).
 He is open to full-time engineering, analytics, and product roles worldwide (Onsite, Hybrid, Remote, or relocation).
 Email: parth022002@gmail.com | LinkedIn: https://www.linkedin.com/in/parth--ahuja/ | GitHub: https://github.com/parth022002 | Linktree: https://linktr.ee/parthahuja | Resume: /resume.pdf`,
     sourceUrl: 'https://www.linkedin.com/in/parth--ahuja/',
@@ -208,7 +208,7 @@ Key Contributions:
     category: 'skills',
     title: '100 Ranked Competencies & Full Technical Stack Inventory',
     keywords: ['skills', 'tech stack', 'python', 'fastapi', 'langgraph', 'langchain', 'react', 'next.js', 'typescript', 'pytorch', 'opencv', 'sql', 'power bi', 'tableau', 'excel', 'rag', 'product management', 'agile'],
-    content: `Parth maintains 100 ranked, evidence-backed competencies cross-referenced against 32 projects and 93 verified certificates:
+    content: `Parth maintains 100 ranked, evidence-backed competencies cross-referenced against 32 projects and 95 verified certificates:
 - Top Ranked Competencies (#1–#10): Business Analysis (#1), Data Analysis (#2), SQL (#3), Microsoft Excel (#4), Requirements Gathering (#5), Stakeholder Management (#6), Power BI (#7), Python (#8), Project Management (#9), Business Intelligence (#10).
 - AI, ML & Agents: LangGraph, LangChain, RAG & Vector Search (FAISS), MCP, CrewAI, AutoGen, PyTorch, TensorFlow, OpenCV, MediaPipe, Causal Inference (CUPED, CUPAC, mSPRT, SRM++), Fader-Hardie sBG LTV.
 - Full-Stack & Cloud: Next.js 15, React 19, TypeScript, FastAPI (ASGI), Node.js, PostgreSQL (Row-Level Security, Neon), MongoDB, Prisma ORM, WebRTC, Google Cloud Platform (GCP), Vercel.
@@ -221,16 +221,16 @@ Key Contributions:
   {
     id: 'certifications-overview',
     category: 'certificate',
-    title: '93 Verified Professional Certifications (Importance Ranked & Deduplicated)',
-    keywords: ['certifications', 'certificates', 'credentials', 'ibm', 'microsoft', 'power bi', 'pl-300', 'anthropic', 'pmi', 'google', 'oracle', 'mckinsey', 'linkedin', 'hackerrank', 'tata', 'amazon', 'coursera'],
-    content: `Parth has earned 93 unique verified professional certifications (20 High-Impact, 60 Core, 13 Foundation) across 5 domains, ordered by importance and directly linked to portfolio skills:
+    title: '95 Verified Professional Certifications (Importance Ranked & Deduplicated)',
+    keywords: ['certifications', 'certificates', 'credentials', 'ibm', 'microsoft', 'power bi', 'pl-300', 'anthropic', 'pmi', 'google', 'oracle', 'mckinsey', 'linkedin', 'hackerrank', 'tata', 'deloitte', 'forage', 'cyber', 'forensic', 'amazon', 'coursera'],
+    content: `Parth has earned 95 unique verified professional certifications (21 High-Impact, 61 Core, 13 Foundation) across 5 domains, ordered by importance and directly linked to portfolio skills:
 1. AI & Generative AI (22): IBM RAG and Agentic AI Professional Certificate (10-course), Anthropic AI Fluency: Framework & Foundations, Oracle Cloud Infrastructure Generative AI Professional, Accenture LearnVantage National AI Olympiad (NAIO) 2026 Advanced Category, IBM RAG & Agentic AI Capstone, LangGraph/CrewAI/AutoGen/BeeAI, MCP AI Agents, NVIDIA AI for All, Microsoft Generative AI.
 2. Product & Project Management (20): IBM AI Product Manager Professional Certificate (10-course), IBM Product Manager Professional Certificate (7-course), Google Project Management Professional Certificate (7-course), Aha! Product Management Professional Certificate, PMI Generative AI Overview for Project Managers, AIPMM CPM prep, Agile & Scrum.
-3. Data & BI Analytics (20): Microsoft Power BI Data Analyst Professional Certificate (8-course PL-300), Tata GenAI Powered Data Analytics & Data Visualisation Simulations, HackerRank SQL (Advanced), Amazon Ads Academy Certifications (Sponsored, Video, Campaign Planning, Foundations), Packt Data Cloud Consultant (Data 360), Power BI DAX/ETL/Data Modeling, Google Analytics.
-4. Software Engineering (22): IBM AI Developer Professional Certificate (10-course), HackerRank Software Engineer Certification, Google Cloud Fundamentals: Core Infrastructure, Python & Flask AI Applications, NVIDIA Networking, Hackathons.
+3. Data & BI Analytics (21): Microsoft Power BI Data Analyst Professional Certificate (8-course PL-300), Deloitte Data Analytics Job Simulation via Forage (data analysis & forensic technology), Tata GenAI Powered Data Analytics & Data Visualisation Simulations, HackerRank SQL (Advanced), Amazon Ads Academy Certifications (Sponsored, Video, Campaign Planning, Foundations), Packt Data Cloud Consultant (Data 360), Power BI DAX/ETL/Data Modeling, Google Analytics.
+4. Software Engineering (23): IBM AI Developer Professional Certificate (10-course), HackerRank Software Engineer Certification, Google Cloud Fundamentals: Core Infrastructure, Deloitte Cyber Job Simulation via Forage (cyber security), Python & Flask AI Applications, NVIDIA Networking, Hackathons.
 5. Leadership & Extra-Curricular (9): McKinsey.org Forward Program, Asian Paints Trailblazers 2026 Masterclass & Brand Trivia Quiz, TCS iON Young Professional, Kanyathon 2026.`,
     sourceUrl: '#certificates',
-    sourceLabel: 'Inspect 93 Certificates'
+    sourceLabel: 'Inspect 95 Certificates'
   },
 
   // 12. WHY HIRE PARTH
@@ -242,7 +242,7 @@ Key Contributions:
     content: `Why Parth Ahuja stands out for High-Impact AI, Product Analytics, and Full-Stack Engineering teams:
 1. Rare Dual Competency: Combines Computer Science Engineering with a PGDM in Business Analytics (JAGSoM, Bengaluru). Writes production FastAPI/Next.js/LangGraph code AND models causal A/B tests, LTV retention, econometric PLS-SEM, and executive BRDs.
 2. Proven Builder Track Record: 32 verified systems shipped (24 live production demos, 30 GitHub repositories), led by OpsTrail AI (Local-First Process Mining & LangGraph), MetricHawk (Next.js 15 + FastAPI experiment governance), ProcuraX (Agentic Supply Chain AI), MarketScope.io (Quant Valuation), KIVO Intelligence Platform (4-Studio CRAG AI Workspace), and ProctorShield (WebRTC Computer Vision).
-3. Verified Academic & Industry Credentials: 93 deduplicated certifications across IBM, Microsoft (PL-300 Power BI), Google, Anthropic, PMI, Oracle, HackerRank, and McKinsey, plus a published FinTech empirical research paper (R² = 0.856).
+3. Verified Academic & Industry Credentials: 95 deduplicated certifications across IBM, Microsoft (PL-300 Power BI), Deloitte (Forage), Google, Anthropic, PMI, Oracle, HackerRank, and McKinsey, plus a published FinTech empirical research paper (R² = 0.856).
 4. Immediate Availability: Ready to contribute on day one across Bengaluru, hybrid, or global remote teams.`,
     sourceUrl: '#contact',
     sourceLabel: 'Contact Parth Directly'

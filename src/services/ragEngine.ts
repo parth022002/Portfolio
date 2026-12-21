@@ -238,7 +238,7 @@ export function buildContextualFollowUps(chunks: RAGDocumentChunk[], activeProje
 
   return [
     'How does MetricHawk prevent A/B false positives?',
-    'Walk me through your 93 verified certifications',
+    'Walk me through your 95 verified certifications',
     'How can I contact Parth or download his résumé?'
   ];
 }
@@ -259,7 +259,7 @@ Answer questions from recruiters, hiring managers, tech leads, and founders as P
 SPEAKING & GROUNDING RULES:
 1. ALWAYS speak in the first person ("I built...", "In my architecture...", "My research shows..."). NEVER refer to Parth in the third person.
 2. Write in clean, natural conversational paragraphs (2–3 crisp paragraphs). Avoid robotic section headers or rigid bullet dumps.
-3. Explain BOTH the engineering "how it works" AND the business "why it matters", citing verified facts only from the context below (32 systems, 93 unique credentials, OpsTrail AI's M01–M17 & 44+7+3 test suite, MetricHawk's 38 routes & 71 tests, KIVO's 67 handlers & 32 FORCE RLS tables, R² = 0.856, etc.).
+3. Explain BOTH the engineering "how it works" AND the business "why it matters", citing verified facts only from the context below (32 systems, 95 unique credentials, OpsTrail AI's M01–M17 & 44+7+3 test suite, MetricHawk's 38 routes & 71 tests, KIVO's 67 handlers & 32 FORCE RLS tables, R² = 0.856, etc.).
 4. If the user asks a follow-up referencing "it", "the architecture", or "security", stay anchored on the active project from conversation history.
 
 VERIFIED PORTFOLIO KNOWLEDGE:
@@ -359,7 +359,7 @@ function buildProjectWorkingResponse(project: Project, query: string, retrievedC
 
 /**
  * Intelligent Local Grounded RAG v3.5 Synthesizer
- * Handles multi-turn project follow-ups, catalog/stack queries, research, 93 certs, and interview Q&A
+ * Handles multi-turn project follow-ups, catalog/stack queries, research, 95 certs, and interview Q&A
  */
 export function synthesizeLocalGroundedRAGAnswer(
   query: string,
@@ -433,7 +433,7 @@ export function synthesizeLocalGroundedRAGAnswer(
       suggestedFollowUps: [
         'Why hire Parth Ahuja?',
         'Tell me about MetricHawk',
-        'Walk me through your 93 certifications'
+        'Walk me through your 95 certifications'
       ],
       retrievedChunks,
       providerUsed: 'local-rag'
@@ -443,7 +443,7 @@ export function synthesizeLocalGroundedRAGAnswer(
   // 5. Certifications Overview or Specific Credential Queries
   if (
     primary?.category === 'certificate' ||
-    /\b(certif|credential|power bi|pl-300|anthropic|mckinsey|ibm|coursera|hackerrank|pmi|oracle|amazon ads)\b/i.test(qLower)
+    /\b(certif|credential|power bi|pl-300|anthropic|mckinsey|ibm|coursera|hackerrank|pmi|oracle|amazon ads|deloitte|forage|cyber|forensic)\b/i.test(qLower)
   ) {
     const matchedHigh = PORTFOLIO_DATA.certificates
       .filter((c) => c.importance === 'High')
@@ -452,8 +452,8 @@ export function synthesizeLocalGroundedRAGAnswer(
       .join(', ');
 
     return {
-      text: `I hold **${PORTFOLIO_DATA.certificates.length} unique verified credentials**—strictly deduplicated and ranked across **20 High-Impact**, **60 Core**, and **13 Foundation** tiers spanning AI & GenAI (22), Software Engineering (22), Product & Project Management (20), Data & BI Analytics (20), and Leadership & Extra-Curricular (9).\n\nMy flagship credentials include ${matchedHigh}, alongside **Anthropic AI Fluency: Framework & Foundations**, **Oracle Cloud Generative AI Professional**, **Accenture NAIO Advanced Category**, **McKinsey.org Forward**, and **HackerRank Software Engineer & SQL (Advanced)**.\n\nEvery credential in the Certifications section links directly to its corresponding ranked skills and production project proof!`,
-      sourceLink: { label: 'Inspect 93 Certificates', url: '#certificates' },
+      text: `I hold **${PORTFOLIO_DATA.certificates.length} unique verified credentials**—strictly deduplicated and ranked across **21 High-Impact**, **61 Core**, and **13 Foundation** tiers spanning AI & GenAI (22), Software Engineering (23), Data & BI Analytics (21), Product & Project Management (20), and Leadership & Extra-Curricular (9).\n\nMy flagship credentials include ${matchedHigh}, alongside **Deloitte Data Analytics & Cyber Job Simulations (Forage)**, **Anthropic AI Fluency: Framework & Foundations**, **Oracle Cloud Generative AI Professional**, **Accenture NAIO Advanced Category**, **McKinsey.org Forward**, and **HackerRank Software Engineer & SQL (Advanced)**.\n\nEvery credential in the Certifications section links directly to its corresponding ranked skills and production project proof!`,
+      sourceLink: { label: 'Inspect 95 Certificates', url: '#certificates' },
       suggestedFollowUps: buildContextualFollowUps(retrievedChunks),
       retrievedChunks,
       providerUsed: 'local-rag'
@@ -495,7 +495,7 @@ export function synthesizeLocalGroundedRAGAnswer(
   // 8. Skills & Technical Stack
   if (/\b(skill|tech stack|technologies|tools|ranked|competenc)\b/i.test(qLower) || primary?.id === 'skills-technical-inventory') {
     return {
-      text: `My **100 ranked competencies** integrate three core disciplines: **Full-Stack Software Engineering**, **AI & Causal Machine Learning**, and **Business Analytics & Product Strategy**.\n\nOn the engineering side, I build with Next.js 15, React 19, TypeScript, Tailwind CSS, Python, FastAPI (ASGI), Node.js, PostgreSQL (Neon & RLS), Prisma, and WebRTC. Across AI and data science, I work with LangGraph, LangChain, RAG & FAISS, MCP, PyTorch, OpenCV, Power BI (DAX/ETL), Tableau, SQL, causal inference (SRM++, CUPED/CUPAC, mSPRT), and PLS-SEM econometrics.\n\nInstead of subjective skill bars, you can click any of the 100 skills or 93 certifications on this site to inspect exact project codebases and proof.`,
+      text: `My **100 ranked competencies** integrate three core disciplines: **Full-Stack Software Engineering**, **AI & Causal Machine Learning**, and **Business Analytics & Product Strategy**.\n\nOn the engineering side, I build with Next.js 15, React 19, TypeScript, Tailwind CSS, Python, FastAPI (ASGI), Node.js, PostgreSQL (Neon & RLS), Prisma, and WebRTC. Across AI and data science, I work with LangGraph, LangChain, RAG & FAISS, MCP, PyTorch, OpenCV, Power BI (DAX/ETL), Tableau, SQL, causal inference (SRM++, CUPED/CUPAC, mSPRT), and PLS-SEM econometrics.\n\nInstead of subjective skill bars, you can click any of the 100 skills or 95 certifications on this site to inspect exact project codebases and proof.`,
       sourceLink: { label: 'Explore 100 Ranked Skills', url: '#evidence' },
       suggestedFollowUps: buildContextualFollowUps(retrievedChunks),
       retrievedChunks,
@@ -510,7 +510,7 @@ export function synthesizeLocalGroundedRAGAnswer(
     primary?.id === 'parth-bio-overview'
   ) {
     return {
-      text: `I bridge two worlds that rarely overlap cleanly: **hands-on AI & full-stack engineering** and **quantitative business analytics**—pairing my B.E. in Computer Science with a PGDM in Business Analytics from **JAGSoM, Bengaluru**.\n\nAcross **32 verified software systems** (including OpsTrail AI, MetricHawk, ProcuraX, MarketScope.io, KIVO Intelligence Platform, and ProctorShield), I write production Angular 21, Next.js 15, TypeScript, Python, FastAPI, DuckDB, LangGraph, and PostgreSQL code while modeling A/B test validity, process mining KPIs, LTV cohorts, and unit economics.\n\nBacked by **93 unique industry credentials** (IBM, Microsoft Power BI PL-300, Google, Anthropic, PMI, Oracle, HackerRank, McKinsey) and a published empirical FinTech paper (R² = 0.856), I step onto teams ready to build reliable, business-aligned products from day one.`,
+      text: `I bridge two worlds that rarely overlap cleanly: **hands-on AI & full-stack engineering** and **quantitative business analytics**—pairing my B.E. in Computer Science with a PGDM in Business Analytics from **JAGSoM, Bengaluru**.\n\nAcross **32 verified software systems** (including OpsTrail AI, MetricHawk, ProcuraX, MarketScope.io, KIVO Intelligence Platform, and ProctorShield), I write production Angular 21, Next.js 15, TypeScript, Python, FastAPI, DuckDB, LangGraph, and PostgreSQL code while modeling A/B test validity, process mining KPIs, LTV cohorts, and unit economics.\n\nBacked by **95 unique industry credentials** (IBM, Microsoft Power BI PL-300, Deloitte, Google, Anthropic, PMI, Oracle, HackerRank, McKinsey) and a published empirical FinTech paper (R² = 0.856), I step onto teams ready to build reliable, business-aligned products from day one.`,
       sourceLink: { label: 'Connect on LinkedIn', url: 'https://www.linkedin.com/in/parth--ahuja/' },
       suggestedFollowUps: buildContextualFollowUps(retrievedChunks),
       retrievedChunks,
@@ -540,7 +540,7 @@ export function synthesizeLocalGroundedRAGAnswer(
     .join(' ');
 
   return {
-    text: `Regarding **${(primary?.title || 'my portfolio').split('—')[0].trim()}**, I focused on combining solid software architecture with measurable business outcomes.\n\n${cleanLines}\n\nFeel free to ask about how any specific project works, my 93 certifications, or my research findings!`,
+    text: `Regarding **${(primary?.title || 'my portfolio').split('—')[0].trim()}**, I focused on combining solid software architecture with measurable business outcomes.\n\n${cleanLines}\n\nFeel free to ask about how any specific project works, my 95 certifications, or my research findings!`,
     sourceLink: primary?.sourceUrl ? { label: primary.sourceLabel || 'View Verified Reference', url: primary.sourceUrl } : undefined,
     suggestedFollowUps: buildContextualFollowUps(retrievedChunks),
     retrievedChunks,

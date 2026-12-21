@@ -11,7 +11,7 @@ const ROTATING_PROMPTS = [
   { icon: '🛤️', text: 'OpsTrail AI' },
   { icon: '🦅', text: 'MetricHawk AI' },
   { icon: '🧬', text: 'KIVO CRAG AI' },
-  { icon: '🏆', text: '93 Credentials' },
+  { icon: '🏆', text: '95 Credentials' },
 ];
 
 export const FloatingAIButton: React.FC<FloatingAIButtonProps> = ({ onClick }) => {

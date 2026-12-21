@@ -261,7 +261,7 @@ export async function askParthCopilot(options: CopilotQueryOptions): Promise<RAG
 }
 
 /**
- * Analyzes a Job Description across all 100 ranked skills, 32 projects, and 93 certificates
+ * Analyzes a Job Description across all 100 ranked skills, 32 projects, and 95 certificates
  * and queries /api/jd-match for backend AI executive alignment commentary
  */
 export async function analyzeJobDescription(jdText: string): Promise<JDAnalysisOutput> {
@@ -339,7 +339,7 @@ export async function analyzeJobDescription(jdText: string): Promise<JDAnalysisO
     }));
 
   const finalSkills = matchedSkills.length > 0 ? matchedSkills : ['BUSINESS ANALYTICS', 'PYTHON', 'SQL', 'AI SYSTEMS'];
-  let executiveSummary = `With my dual B.E. in Computer Science and PGDM in Business Analytics from JAGSoM, I align directly with your needs in ${finalSkills.slice(0, 4).join(', ')}. My production deployments like ${topProjects[0]?.title.split('—')[0].trim() || 'MetricHawk'} and ${topCerts[0]?.title || '93 verified credentials'} prove ready-on-day-one execution.`;
+  let executiveSummary = `With my dual B.E. in Computer Science and PGDM in Business Analytics from JAGSoM, I align directly with your needs in ${finalSkills.slice(0, 4).join(', ')}. My production deployments like ${topProjects[0]?.title.split('—')[0].trim() || 'MetricHawk'} and ${topCerts[0]?.title || '95 verified credentials'} prove ready-on-day-one execution.`;
   let providerUsed = 'local-rag';
 
   try {

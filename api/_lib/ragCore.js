@@ -15,8 +15,8 @@ export const PORTFOLIO_SUMMARY = {
     projects: 32,
     liveDemos: 24,
     githubRepos: 30,
-    certificates: 93,
-    highImpactCertificates: 20,
+    certificates: 95,
+    highImpactCertificates: 21,
     rankedSkills: 100,
     researchPapers: 1,
   },
@@ -48,7 +48,7 @@ export function classifyIntent(query = '') {
   if (q.includes('research') || q.includes('paper') || q.includes('pls-sem') || q.includes('utaut') || q.includes('retail investor')) {
     return 'research_paper';
   }
-  if (q.includes('certif') || q.includes('credential') || q.includes('power bi') || q.includes('pl-300') || q.includes('anthropic') || q.includes('mckinsey')) {
+  if (q.includes('certif') || q.includes('credential') || q.includes('power bi') || q.includes('pl-300') || q.includes('anthropic') || q.includes('mckinsey') || q.includes('deloitte') || q.includes('forage')) {
     return 'certifications';
   }
   if (q.includes('intern') || q.includes('oasis') || q.includes('creart') || q.includes('internsavy') || q.includes('experience') || q.includes('education') || q.includes('jagsom')) {

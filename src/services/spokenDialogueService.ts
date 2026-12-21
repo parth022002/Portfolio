@@ -6,7 +6,7 @@
 
 const PRESET_HUMAN_DIALOGUES: Record<string, string> = {
   pitch:
-    "Hi, I am Parth Ahuja, a Full-Stack AI Engineer with a PGDM in Business Analytics from JagSom. I build production Agentic AI, process and product intelligence, and CRAG platforms like OpsTrail AI, MetricHawk, ProcuraX, Kivo, and ProctorShield, backed by thirty-two verified systems and ninety-three industry certifications.",
+    "Hi, I am Parth Ahuja, a Full-Stack AI Engineer with a PGDM in Business Analytics from JagSom. I build production Agentic AI, process and product intelligence, and CRAG platforms like OpsTrail AI, MetricHawk, ProcuraX, Kivo, and ProctorShield, backed by thirty-two verified systems and ninety-five industry certifications.",
   fallback:
     "I have engineered thirty-two verified systems across Process Intelligence, Product Intelligence, Generative AI, Full-Stack applications, and Business Analytics. Feel free to explore any project or ask how its architecture works."
 };
