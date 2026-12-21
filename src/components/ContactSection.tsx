@@ -15,6 +15,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { ThreeUIStreamBackdrop } from './ThreeUIWrappers';
 
 export const ContactSection: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -111,7 +112,10 @@ export const ContactSection: React.FC = () => {
   )}`;
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 relative">
+    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 relative overflow-hidden">
+      {/* ThreeUI Stream Convergence WebGL Shader Backdrop */}
+      <ThreeUIStreamBackdrop className="absolute inset-0 z-0 opacity-65" />
+
       {/* Background ambient lighting */}
       <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[450px] bg-gradient-to-tr from-sky-600/10 via-indigo-600/10 to-teal-500/5 rounded-full blur-[140px] pointer-events-none" />
 

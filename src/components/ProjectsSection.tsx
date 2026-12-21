@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, Github, ArrowRight, Layers, ChevronDown, ChevronUp, Plus, Linkedin, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PORTFOLIO_DATA, Project } from '../data/portfolioData';
@@ -52,8 +52,26 @@ const ProjectCard: React.FC<{
   onSelectProject: (project: Project) => void;
 }> = ({ project, idx, onSelectProject }) => {
   const [photoIndex, setPhotoIndex] = useState(0);
+  const cardElRef = useRef<HTMLDivElement>(null);
   const images = project.images && project.images.length > 0 ? project.images : [project.img];
   const hasMultiple = images.length > 1;
+
+  const handleSpatialMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = cardElRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    el.style.setProperty('--gx', `${Math.round(nx * 100)}%`);
+    el.style.setProperty('--gy', `${Math.round(ny * 100)}%`);
+    el.style.transform = `perspective(950px) rotateX(${((ny - 0.5) * -5.5).toFixed(2)}deg) rotateY(${((nx - 0.5) * 5.5).toFixed(2)}deg) translateY(-5px)`;
+  };
+
+  const handleSpatialLeave = () => {
+    const el = cardElRef.current;
+    if (!el) return;
+    el.style.transform = '';
+  };
 
   const nextPhoto = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -69,13 +87,15 @@ const ProjectCard: React.FC<{
 
   return (
     <motion.div
+      ref={cardElRef}
       key={project.id}
       initial={{ opacity: 0, y: 35 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay: idx * 0.08 }}
-      whileHover={{ y: -6 }}
-      className="group rounded-2xl overflow-hidden border border-white/5 hover:border-sky-500/40 bg-[#0A0E17]/80 hover:bg-[#0A0E17] transition-all duration-300 flex flex-col justify-between shadow-xl glow-hover"
+      onMouseMove={handleSpatialMove}
+      onMouseLeave={handleSpatialLeave}
+      className="relative threeui-spatial-card group rounded-2xl overflow-hidden border border-white/10 hover:border-sky-500/45 bg-[#0A0E17]/85 hover:bg-[#0A0E17] transition-all duration-300 flex flex-col justify-between shadow-xl glow-hover backdrop-blur-md"
     >
       {/* Top Image Preview & Quick Actions */}
       <div>

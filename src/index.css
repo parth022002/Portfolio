@@ -119,6 +119,52 @@ html {
   transform: translateY(-3px);
 }
 
+/* Scoped ThreeUI WebGL background container overrides (keeps deep space palette seamless) */
+.threeui-background {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent !important;
+}
+
+.threeui-background > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Spatial 3D card tilt + cursor-reactive specular sheen */
+.threeui-spatial-card {
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.threeui-spatial-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    420px circle at var(--gx, 50%) var(--gy, 25%),
+    rgba(56, 189, 248, 0.14),
+    rgba(129, 140, 248, 0.06) 40%,
+    transparent 70%
+  );
+}
+
+.threeui-spatial-card:hover::before {
+  opacity: 1;
+}
+
 /* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;

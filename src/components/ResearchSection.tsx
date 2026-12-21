@@ -14,6 +14,7 @@ import {
   Activity
 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { ThreeUIRibbonBackdrop } from './ThreeUIWrappers';
 
 interface ResearchSectionProps {
   onSelectProjectById?: (id: string) => void;
@@ -25,7 +26,10 @@ export const ResearchSection: React.FC<ResearchSectionProps> = () => {
   const downloadUrl = paper?.downloadUrl || reportUrl;
 
   return (
-    <section id="research" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 relative">
+    <section id="research" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5 relative overflow-hidden">
+      {/* ThreeUI Pointer-Reactive Ribbon WebGL Shader Backdrop */}
+      <ThreeUIRibbonBackdrop className="absolute inset-0 z-0 opacity-60" />
+
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-sky-600/10 via-indigo-600/10 to-emerald-600/5 rounded-full blur-[120px] pointer-events-none" />
 

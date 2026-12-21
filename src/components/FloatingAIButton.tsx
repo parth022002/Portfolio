@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, ArrowRight } from 'lucide-react';
+import { ThreeUIEnergyOrbCore } from './ThreeUIWrappers';
 
 interface FloatingAIButtonProps {
   onClick: () => void;
@@ -103,18 +104,27 @@ export const FloatingAIButton: React.FC<FloatingAIButtonProps> = ({ onClick }) =
           <span className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-sky-300 shadow-[0_0_10px_#38bdf8] border border-white" />
         </div>
 
-        {/* 4. Glassmorphic Core Container */}
+        {/* 4. Glassmorphic Core Container with Live ThreeUI Energy Orb */}
         <div className="relative w-full h-full rounded-full bg-gradient-to-tr from-violet-600 via-indigo-600 to-sky-500 p-[2px] flex items-center justify-center shadow-inner overflow-hidden">
           {/* Inner holographic dark gradient backdrop */}
-          <div className="w-full h-full rounded-full bg-[#0c101d] flex items-center justify-center relative group-hover:bg-[#11172a] transition-colors">
+          <div className="w-full h-full rounded-full bg-[#0c101d] flex items-center justify-center relative group-hover:bg-[#11172a] transition-colors overflow-hidden">
+            {/* ThreeUI GLSL Plasma Energy Orb Core */}
+            <ThreeUIEnergyOrbCore
+              className="absolute inset-0 scale-150 opacity-85"
+              hue={195}
+              speed={1.25}
+              scale={1.1}
+              opacity={0.9}
+            />
+
             {/* Ambient center flare */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-violet-600/30 via-indigo-500/20 to-sky-400/30 blur-sm pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-violet-600/20 via-indigo-500/15 to-sky-400/25 blur-sm pointer-events-none" />
 
             {/* AI Sparkles Logo Icon */}
-            <Sparkles className="w-6 h-6 text-sky-300 group-hover:text-white transition-colors duration-300 animate-spin-slow drop-shadow-[0_0_8px_rgba(56,189,248,0.7)]" />
+            <Sparkles className="relative z-10 w-6 h-6 text-white transition-colors duration-300 animate-spin-slow drop-shadow-[0_0_10px_rgba(56,189,248,0.85)]" />
 
             {/* Subtle holographic scanline */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_50%,rgba(0,0,0,0.3)_51%)] bg-[size:100%_3px] pointer-events-none opacity-20" />
+            <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_50%,rgba(0,0,0,0.28)_51%)] bg-[size:100%_3px] pointer-events-none opacity-20" />
           </div>
         </div>
 

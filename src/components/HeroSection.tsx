@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Volume2, VolumeX, Play, Pause, ArrowDown, Mail, Download, Sparkles, ChevronDown } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { ThreeUIOrbitalBackdrop, ThreeUIEnergyOrbCore } from './ThreeUIWrappers';
 
 export const HeroSection: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -118,19 +119,24 @@ export const HeroSection: React.FC = () => {
     };
   }, []);
 
-  // 3D Card tilt state
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  // 3D Card tilt & cursor specular glare state
+  const [tilt, setTilt] = useState({ x: 0, y: 0, gx: 50, gy: 30 });
 
   const handleCardMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: y * -14, y: x * 14 });
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    setTilt({
+      x: (ny - 0.5) * -14,
+      y: (nx - 0.5) * 14,
+      gx: Math.round(nx * 100),
+      gy: Math.round(ny * 100),
+    });
   }, []);
 
   const handleCardMouseLeave = useCallback(() => {
-    setTilt({ x: 0, y: 0 });
+    setTilt({ x: 0, y: 0, gx: 50, gy: 30 });
   }, []);
 
   const togglePlay = useCallback(() => {
@@ -156,9 +162,12 @@ export const HeroSection: React.FC = () => {
   }, []);
 
   return (
-    <section id="hero" className="relative pt-10 sm:pt-14 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-[85vh] flex flex-col justify-center">
+    <section id="hero" className="relative pt-10 sm:pt-14 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-[85vh] flex flex-col justify-center overflow-hidden">
+      {/* ThreeUI Interactive 3D Fibonacci Orbital Sphere & Orbit Rings */}
+      <ThreeUIOrbitalBackdrop className="absolute -inset-x-10 -top-6 -bottom-10 z-0 opacity-85" />
+
       {/* Main Split Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center my-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center my-auto relative z-10">
         {/* Left Side: Animated Text & Story with Framer Motion */}
         <motion.div
           initial={{ opacity: 0, x: -35 }}
@@ -166,6 +175,17 @@ export const HeroSection: React.FC = () => {
           transition={{ duration: 0.8, ease: 'easeOut' }}
           className="lg:col-span-7 space-y-6 text-left order-2 lg:order-1"
         >
+          {/* Spatial ThreeUI Status Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.6 }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/75 border border-sky-400/25 backdrop-blur-xl text-[11px] font-mono text-sky-300 shadow-[0_0_24px_rgba(56,189,248,0.12)]"
+          >
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
+            <span>32 Systems • 95 Credentials • 3D Spatial AI Portfolio</span>
+          </motion.div>
+
           {/* Animated Main Headline */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -283,14 +303,23 @@ export const HeroSection: React.FC = () => {
           </motion.div>
         </motion.div>
 
-        {/* Right Side: 3D Interactive Avatar Video Card with Cursor Tilt (Appears first on phone view) */}
+        {/* Right Side: 3D Interactive Avatar Video Card with ThreeUI Halo & Cursor Tilt (Appears first on phone view) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.92, x: 35 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut', delay: 0.3 }}
-          className="lg:col-span-5 w-full max-w-lg mx-auto lg:max-w-none order-1 lg:order-2"
+          className="lg:col-span-5 w-full max-w-lg mx-auto lg:max-w-none order-1 lg:order-2 relative"
           style={{ perspective: 1200 }}
         >
+          {/* ThreeUI Plasma Energy Orb Halo behind the 3D Presenter Card */}
+          <ThreeUIEnergyOrbCore
+            className="hidden sm:block absolute -inset-12 -z-10 opacity-45 blur-[2px] rounded-full"
+            hue={195}
+            speed={0.85}
+            scale={1.08}
+            opacity={0.7}
+          />
+
           <div
             ref={cardRef}
             onMouseMove={handleCardMouseMove}
@@ -299,8 +328,22 @@ export const HeroSection: React.FC = () => {
               transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
               transition: 'transform 0.15s ease-out',
             }}
-            className="relative rounded-2xl p-2.5 bg-gradient-to-b from-white/15 via-white/5 to-transparent border border-white/10 shadow-2xl backdrop-blur-md group hover:border-sky-500/30 transition-shadow duration-300"
+            className="relative rounded-2xl p-2.5 bg-gradient-to-b from-white/15 via-white/5 to-transparent border border-white/15 shadow-[0_24px_64px_rgba(0,0,0,0.65),0_0_40px_rgba(56,189,248,0.12)] backdrop-blur-md group hover:border-sky-400/45 transition-shadow duration-300 overflow-hidden"
           >
+            {/* Dynamic Cursor Specular Glare Overlay */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"
+              style={{
+                background: `radial-gradient(360px circle at ${tilt.gx}% ${tilt.gy}%, rgba(56,189,248,0.16), transparent 65%)`,
+              }}
+            />
+
+            {/* Spatial Corner Targeting Brackets */}
+            <span aria-hidden="true" className="absolute top-1.5 left-1.5 w-3 h-3 border-t-2 border-l-2 border-sky-400/60 rounded-tl pointer-events-none z-20" />
+            <span aria-hidden="true" className="absolute top-1.5 right-1.5 w-3 h-3 border-t-2 border-r-2 border-sky-400/60 rounded-tr pointer-events-none z-20" />
+            <span aria-hidden="true" className="absolute bottom-1.5 left-1.5 w-3 h-3 border-b-2 border-l-2 border-indigo-400/60 rounded-bl pointer-events-none z-20" />
+            <span aria-hidden="true" className="absolute bottom-1.5 right-1.5 w-3 h-3 border-b-2 border-r-2 border-indigo-400/60 rounded-br pointer-events-none z-20" />
             {/* Top Indicator Bar with Animated Name & Equalizer */}
             <div className="flex items-center justify-between px-3 py-2 text-xs text-zinc-400 mb-1">
               <div className="flex items-center gap-2">
@@ -478,7 +521,7 @@ export const HeroSection: React.FC = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.2 }}
-        className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-12 sm:mt-16 pt-8 border-t border-white/10 max-w-5xl mx-auto w-full"
+        className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-12 sm:mt-16 pt-8 border-t border-white/10 max-w-5xl mx-auto w-full relative z-10"
       >
         {PORTFOLIO_DATA.personal.stats.map((stat, idx) => (
           <motion.div
@@ -502,7 +545,7 @@ export const HeroSection: React.FC = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1, duration: 0.8 }}
-        className="flex flex-col items-center justify-center mt-12 sm:mt-16"
+        className="flex flex-col items-center justify-center mt-12 sm:mt-16 relative z-10"
       >
         <button
           onClick={() => {
