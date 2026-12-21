@@ -209,7 +209,7 @@ class SpeechService {
 
       // Chrome speech timeout workaround (keepalive ping)
       const keepAliveTimer = setInterval(() => {
-        if (!this.synth || !this.isSpeakingInternal) {
+        if (!this.synth || !this.isSpeakingInternal || !this.currentUtterance) {
           clearInterval(keepAliveTimer);
           return;
         }

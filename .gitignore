@@ -28,7 +28,12 @@ dist-ssr
 .env.local
 .env.*.local
 
-# Temporary scratch files
+# Temporary scratch files & runtime logs
+.playwright-mcp/
+.vercel
+*.tsbuildinfo
+*.bak
+*.tmp
 scratch_analyze.py
 inspect_details.py
 inspect_more.py

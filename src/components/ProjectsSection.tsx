@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, ArrowRight, Layers, ChevronDown, ChevronUp, Plus, Linkedin, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Github, ArrowRight, Layers, ChevronDown, ChevronUp, Linkedin, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PORTFOLIO_DATA, Project } from '../data/portfolioData';
 
 interface ProjectsSectionProps {

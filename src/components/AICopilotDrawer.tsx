@@ -28,8 +28,7 @@ import {
   ChatMessage,
   JDAnalysisOutput
 } from '../services/aiService';
-import { ParthAIAvatar } from './ParthAIAvatar';
-import { AIMeshState } from './ParthAIMesh';
+import { ParthAIAvatar, AIMeshState } from './ParthAIAvatar';
 import { speechService } from '../services/speechService';
 import { synthesizeHumanSpokenResponse } from '../services/spokenDialogueService';
 

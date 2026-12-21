@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Briefcase, Rocket, Cpu, BookOpen, Award } from 'lucide-react';
+import { Briefcase, Rocket, Cpu, BookOpen, Award } from 'lucide-react';
 
 interface TickerItem {
   type: 'ROLE' | 'PROJECT' | 'TECH' | 'RESEARCH' | 'MILESTONE';

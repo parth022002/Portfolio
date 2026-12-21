@@ -46,7 +46,6 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
   // Render individual timeline card
   const renderTimelineCard = (item: JourneyItem, index: number, isEven: boolean) => {
     const isExperience = item.type === 'experience';
-    const accentColor = isExperience ? 'rose' : 'sky';
     const borderHover = isExperience ? 'hover:border-rose-400/40' : 'hover:border-sky-400/40';
     const glowShadow = isExperience
       ? 'hover:shadow-[0_0_30px_rgba(251,113,133,0.15)]'

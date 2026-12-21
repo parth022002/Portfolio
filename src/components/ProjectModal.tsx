@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Layers,
-  ArrowRight,
   TrendingUp,
   AlertCircle,
   Cpu,

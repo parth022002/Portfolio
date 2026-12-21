@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Volume2, VolumeX, Sparkles, Square } from 'lucide-react';
-import { AIMeshState } from './ParthAIMesh';
+
+export type AIMeshState = 'idle' | 'listening' | 'thinking' | 'speaking';
 
 interface ParthAIAvatarProps {
   state: AIMeshState;

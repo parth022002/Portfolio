@@ -58,7 +58,6 @@ export const StarfieldCanvas: React.FC = () => {
     let rotY = 0;
 
     // Scroll tracking
-    let scrollY = window.scrollY;
     let lastScrollY = window.scrollY;
     let scrollVelocity = 0;
 
@@ -73,7 +72,6 @@ export const StarfieldCanvas: React.FC = () => {
       const currentY = window.scrollY;
       scrollVelocity = (currentY - lastScrollY) * 0.06;
       lastScrollY = currentY;
-      scrollY = currentY;
     };
 
     const handleResize = () => {
